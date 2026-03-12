@@ -1,8 +1,12 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ══════════════════════════════════════════════════════════
+# GYAN 2.0 — .gitignore
+# Stack: Next.js 16 / React 19 / Supabase / Tailwind CSS
+# Deployment: Vercel
+# ══════════════════════════════════════════════════════════
 
-# dependencies
-/node_modules
-/.pnp
+# ── Node.js Dependencies ─────────────────────────────────
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +14,63 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# ── Next.js Build Output ─────────────────────────────────
+.next/
+out/
+build/
+dist/
 
-# next.js
-/.next/
-/out/
+# ── Environment Variables (secrets — never commit) ───────
+.env
+.env.*
+!.env.example
 
-# production
-/build
+# ── Vercel ────────────────────────────────────────────────
+.vercel/
 
-# misc
-.DS_Store
-*.pem
+# ── TypeScript ────────────────────────────────────────────
+*.tsbuildinfo
+next-env.d.ts
 
-# debug
+# ── Testing & Coverage ───────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Debug Logs ────────────────────────────────────────────
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ── OS-Specific Files ────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# vercel
-.vercel
+# ── IDE / Editor Files ───────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ── Certificates & Keys (never commit private keys) ──────
+*.pem
+*.key
+
+# ── PHP Legacy (from GYAN 1.0 — safe to keep) ────────────
+vendor/
+*.log
+.phpunit.result.cache
+
+# ── Misc ──────────────────────────────────────────────────
+*.tgz
+.cache/
+
+# ── Internal Audit & Dev Notes (never commit) ────────────
+# Security reports, bug trackers, and prompt files expose
+# vulnerabilities and internal processes to anyone with repo access.
+security_vulnerability.md
+test-bugs-fix.md
+prompt for security

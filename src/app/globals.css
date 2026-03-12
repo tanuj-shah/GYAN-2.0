@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
+/* =====================================================
+   GYAN DESIGN TOKENS — Tailwind v4 @theme
+   ===================================================== */
+@theme {
+  --color-primary: #DC143C;
+  --color-secondary: #003893;
+  --color-gold: #D4AF37;
+  --color-charcoal: #1A1A1A;
+  --color-sky-start: #FFFCF5;
+  --color-sky-mid: #FBF7EB;
+  --color-sky-end: #F5ECD6;
+  --color-primary-dark: #B01030;
+  --color-primary-light: #FF4D6D;
+  --color-secondary-dark: #002866;
+  --color-secondary-light: #1F57B3;
+  --color-accent: #059669;
+  --color-accent-light: #34D399;
+  --font-sans: 'Comic Sans MS', 'Comic Sans', cursive;
+  --font-display: 'Comic Sans MS', 'Comic Sans', cursive;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-heading: 'Times New Roman', Times, serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --crimson: #DC143C;
+  --royal-blue: #003893;
+  --gold: #D4AF37;
+  --charcoal: #1A1A1A;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+  --sky-start: #FFFCF5;
+  --sky-mid: #FBF7EB;
+  --sky-end: #F5ECD6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+  color: var(--charcoal);
+  background-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+}
+
+.font-serif { font-family: "Playfair Display", Georgia, serif; }
+
+.site-bg {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #FFFCF5 0%, #FBF7EB 60%, #F5ECD6 100%) !important;
+  background-color: #FBF7EB !important;
+  background-repeat: repeat, no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+.no-site-bg { background: white !important; }
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-hairline {
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  height: 32px;
+  margin: 0 24px;
+}
+
+.pillar-card {
+  position: relative;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background-color 0.5s ease;
+}
+.pillar-card:last-child { border-right: none; }
+.pillar-card:hover { background-color: #000; color: white; }
+.pillar-card:hover h3,
+.pillar-card:hover p,
+.pillar-card:hover a { color: white !important; z-index: 10; position: relative; }
+.pillar-bg { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; z-index: 0; }
+.pillar-card:hover .pillar-bg { opacity: 0.4; }
+
+.text-gold    { color: var(--gold); }
+.text-crimson { color: var(--crimson); }
+.text-royal   { color: var(--royal-blue); }
+.bg-crimson   { background-color: var(--crimson); }
+.bg-royal     { background-color: var(--royal-blue); }
+.bg-gold      { background-color: var(--gold); }
+
+.pill-btn {
+  border: 1px solid var(--crimson);
+  color: var(--crimson);
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  transition: all 0.4s ease;
+}
+.pill-btn:hover { background-color: var(--crimson); color: white; box-shadow: 0 0 15px rgba(220,20,60,0.4); }
+.shadow-glow    { box-shadow: 0 0 15px rgba(220, 20, 60, 0.3); }
+.shadow-premium { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); }
+.shadow-card    { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); }
+.shadow-soft    { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03); }
+
+.badge-pending   { background: #fef3c7; color: #92400e; }
+.badge-approved  { background: #d1fae5; color: #065f46; }
+.badge-rejected  { background: #fee2e2; color: #991b1b; }
+.badge-active    { background: #d1fae5; color: #065f46; }
+.badge-suspended { background: #fee2e2; color: #991b1b; }
+.badge-submitted { background: #dbeafe; color: #1e40af; }
+.badge-review    { background: #fef3c7; color: #92400e; }
+
+.flash-success { background: #d1fae5; border-left: 4px solid #10b981; color: #065f46; }
+.flash-error   { background: #fee2e2; border-left: 4px solid #ef4444; color: #991b1b; }
+.flash-warning { background: #fef3c7; border-left: 4px solid #f59e0b; color: #92400e; }
+.flash-info    { background: #dbeafe; border-left: 4px solid #3b82f6; color: #1e40af; }
+
+/* Animation utilities from PHP Tailwind config */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes slideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-fade-in { animation: fadeIn 0.5s ease-out; }
+.animate-slide-up { animation: slideUp 0.6s ease-out; }
+
+/* FlashMessage toast animation */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes shrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+.flash-enter {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+/* =====================================================
+   CURSOR VISIBILITY FIX — from PHP header.php
+   Forces cursor: auto on desktop to fix disappearing pointer
+   ===================================================== */
+@media (hover: hover) and (pointer: fine) {
+  html, body, * { cursor: auto !important; }
+  a, button, [role="button"], .cursor-pointer,
+  .swiper-button-next, .swiper-button-prev,
+  .swiper-pagination-bullet { cursor: pointer !important; }
+  .cursor-grab { cursor: grab !important; }
+  .cursor-grabbing { cursor: grabbing !important; }
+}
+
+/* =====================================================
+   SCROLL PERFORMANCE — from PHP performance.css
+   ===================================================== */
+.group, article { contain: layout style; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }
