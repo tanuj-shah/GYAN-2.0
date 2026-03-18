@@ -178,7 +178,7 @@ export default function BlogsTable({ pending, approved, rejected }: BlogsTablePr
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link
                       href={`/admin/blogs/${blog.id}`}
-                      className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#003893]/10 text-[#003893] hover:bg-[#003893]/20 transition-colors"
+                      className="text-xs font-bold px-3 py-1.5 rounded-lg bg-secondary/10 text-secondary hover:bg-secondary/20 transition-colors"
                     >
                       View
                     </Link>

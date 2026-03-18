@@ -6,6 +6,7 @@
 
 import PageHero from '@/components/ui/PageHero'
 import Link from 'next/link'
+import { ORG_EMAIL } from '@/lib/constants'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ export default function DonatePage() {
 
             {/* Left: Info + Impact */}
             <div>
-              <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">
+              <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">
                 Why Donate
               </span>
               <h2 className="text-3xl md:text-4xl font-black text-gray-900 uppercase tracking-tighter mb-6">
@@ -57,7 +58,7 @@ export default function DonatePage() {
               <div className="space-y-3">
                 {IMPACT_ITEMS.map(({ amount, impact }) => (
                   <div key={amount} className="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-                    <span className="text-lg font-black text-[#DC143C] w-16 flex-shrink-0">{amount}</span>
+                    <span className="text-lg font-black text-primary w-16 flex-shrink-0">{amount}</span>
                     <span className="text-gray-600 text-sm">{impact}</span>
                   </div>
                 ))}
@@ -66,7 +67,7 @@ export default function DonatePage() {
 
             {/* Right: Donation Card */}
             <div>
-              <div className="bg-white rounded-[2.5rem] border-[3px] border-[#8B0000] shadow-xl p-10">
+              <div className="bg-white rounded-[2.5rem] border-[3px] border-maroon shadow-xl p-10">
                 {/* Organization Info */}
                 <div className="text-center mb-8 pb-8 border-b border-gray-100">
                   <h3 className="text-2xl font-black text-gray-900 uppercase tracking-tight mb-2">IRD Nepal</h3>
@@ -77,13 +78,13 @@ export default function DonatePage() {
                 {/* Contact info */}
                 <div className="space-y-3 mb-8 text-sm text-gray-600">
                   <div className="flex items-center gap-3">
-                    <svg className="w-4 h-4 text-[#DC143C] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
-                    <span>gyan@ird.com.np</span>
+                    <span>{ORG_EMAIL}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <svg className="w-4 h-4 text-[#DC143C] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
@@ -118,7 +119,7 @@ export default function DonatePage() {
                 <p className="text-sm text-gray-500 mb-3">Interested in a larger partnership?</p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[#DC143C] font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors"
+                  className="inline-flex items-center gap-2 text-primary font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors"
                 >
                   Partner With GYAN
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

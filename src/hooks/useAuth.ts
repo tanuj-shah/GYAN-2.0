@@ -28,13 +28,20 @@ export function useAuth() {
         .eq('user_id', userId)
         .single()
 
+      // If profile doesn't exist (deleted or missing), treat as unauthenticated
+      // to prevent creating a fake AuthUser with default role/status.
+      if (!profile) {
+        setUser(null)
+        return
+      }
+
       const appUser: AuthUser = {
         id: userId,
         email,
-        full_name: profile?.full_name ?? '',
-        role: profile?.role ?? 'user',
-        status: profile?.status ?? 'pending',
-        photo_url: profile?.photo_url ?? null,
+        full_name: profile.full_name ?? '',
+        role: profile.role ?? 'user',
+        status: profile.status ?? 'pending',
+        photo_url: profile.photo_url ?? null,
       }
       setUser(appUser)
     }

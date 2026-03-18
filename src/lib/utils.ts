@@ -48,11 +48,16 @@ export function formatDate(dateStr: string): string {
 }
 
 /**
- * Format with time (e.g. "March 10, 2026 at 3:00 PM")
+ * Format with time and timezone (e.g. "March 10, 2026 at 3:00 PM EST")
+ * Appends the runtime timezone abbreviation so users know which timezone
+ * the displayed time refers to.
  */
 export function formatDateTime(dateStr: string): string {
   try {
-    return format(new Date(dateStr), 'MMMM d, yyyy \'at\' h:mm a')
+    const date = new Date(dateStr)
+    const formatted = format(date, "MMMM d, yyyy 'at' h:mm a")
+    const tzAbbr = date.toLocaleTimeString('en-US', { timeZoneName: 'short' }).split(' ').pop() || ''
+    return tzAbbr ? `${formatted} ${tzAbbr}` : formatted
   } catch {
     return dateStr
   }
@@ -164,6 +169,41 @@ export function generateFilename(originalName: string): string {
 // ─── Validation ────────────────────────────────────────────────────────────
 
 /**
+ * Validate that a URL uses http: or https: protocol.
+ * Rejects javascript:, data:, and other dangerous schemes.
+ * Used for social links, registration URLs, and any user-provided external URLs.
+ */
+export function isValidHttpUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    return ['http:', 'https:'].includes(parsed.protocol)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Validate password strength.
+ * Requirements: at least 8 characters, one uppercase, one lowercase, one number.
+ * Returns an error message string if invalid, or null if valid.
+ */
+export function validatePassword(password: string): string | null {
+  if (password.length < 8) {
+    return 'Password must be at least 8 characters.'
+  }
+  if (!/[A-Z]/.test(password)) {
+    return 'Password must contain at least one uppercase letter.'
+  }
+  if (!/[a-z]/.test(password)) {
+    return 'Password must contain at least one lowercase letter.'
+  }
+  if (!/[0-9]/.test(password)) {
+    return 'Password must contain at least one number.'
+  }
+  return null
+}
+
+/**
  * Validate email format.
  */
 export function isValidEmail(email: string): boolean {
@@ -179,6 +219,20 @@ export function isSupabaseStorageUrl(url: string): boolean {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   if (!supabaseUrl) return false
   return url.startsWith(supabaseUrl + '/storage/v1/object/')
+}
+
+/**
+ * Validate that a URL path ends with an allowed image extension.
+ * Blocks SVG (XSS risk via embedded JavaScript), HTML, executables, etc.
+ * Used for server-side validation of image URLs in public storage buckets.
+ */
+export function hasAllowedImageExtension(url: string): boolean {
+  try {
+    const pathname = new URL(url).pathname.toLowerCase()
+    return /\.(jpg|jpeg|png|webp)$/.test(pathname)
+  } catch {
+    return false
+  }
 }
 
 /**

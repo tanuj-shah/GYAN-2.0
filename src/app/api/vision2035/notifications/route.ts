@@ -5,6 +5,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { logRouteError } from '@/lib/logger'
 
 export async function GET() {
   try {
@@ -25,7 +26,7 @@ export async function GET() {
 
     return NextResponse.json({ success: true, data: data ?? [] })
   } catch (err) {
-    console.error('[notifications GET]', err)
+    logRouteError('notifications GET', err)
     return NextResponse.json({ success: false, message: 'Server error.' }, { status: 500 })
   }
 }
@@ -53,7 +54,7 @@ export async function PATCH(request: Request) {
 
     return NextResponse.json({ success: true, message: 'Marked as read.' })
   } catch (err) {
-    console.error('[notifications PATCH]', err)
+    logRouteError('notifications PATCH', err)
     return NextResponse.json({ success: false, message: 'Server error.' }, { status: 500 })
   }
 }

@@ -50,6 +50,14 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
         />
       </head>
+      {/*
+        suppressHydrationWarning is required for nonce-based CSP.
+        The middleware generates a unique nonce per request (see middleware.ts).
+        The server-rendered nonce value differs from what the client sees during
+        hydration, causing a mismatch. This attribute tells React to expect that
+        difference on <body> — it does NOT mask other hydration issues.
+        See: https://nextjs.org/docs/app/building-your-application/configuring/content-security-policy
+      */}
       <body className="antialiased" suppressHydrationWarning>
         {/*
           AuthProvider initializes Supabase auth state globally.

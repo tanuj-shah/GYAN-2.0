@@ -135,7 +135,7 @@ export default async function DashboardPage() {
               {profile?.full_name ?? 'Member'}
             </h1>
             {profile?.profession && (
-              <p className="text-[#DC143C] font-bold text-sm mt-1 uppercase tracking-wide">{profile.profession}</p>
+              <p className="text-primary font-bold text-sm mt-1 uppercase tracking-wide">{profile.profession}</p>
             )}
           </div>
           <NotificationBell />
@@ -151,19 +151,19 @@ export default async function DashboardPage() {
                 <p className="text-4xl font-black text-gray-900 mt-1">{profileStrength}%</p>
               </div>
               <div className="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center">
-                <svg className="w-7 h-7 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
             </div>
             <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#DC143C] to-[#8B0000] rounded-full transition-all"
+                className="h-full bg-gradient-to-r from-primary to-maroon rounded-full transition-all"
                 style={{ width: `${profileStrength}%` }}
               />
             </div>
             {profileStrength < 100 && (
-              <Link href="/edit-profile" className="text-xs text-[#DC143C] font-bold mt-3 block hover:underline">
+              <Link href="/edit-profile" className="text-xs text-primary font-bold mt-3 block hover:underline">
                 Complete your profile →
               </Link>
             )}
@@ -178,12 +178,12 @@ export default async function DashboardPage() {
                 <p className="text-xs text-gray-400 mt-1">Blog posts submitted</p>
               </div>
               <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center">
-                <svg className="w-7 h-7 text-[#003893]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-7 h-7 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </div>
             </div>
-            <Link href="/blog/create" className="text-xs text-[#003893] font-bold mt-3 block hover:underline">
+            <Link href="/blog/create" className="text-xs text-secondary font-bold mt-3 block hover:underline">
               Write a new story →
             </Link>
           </div>
@@ -219,7 +219,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/vision-2035"
-            className="bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all flex-shrink-0"
+            className="bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all flex-shrink-0"
           >
             Contribute Now
           </Link>
@@ -232,7 +232,7 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden">
             <div className="flex items-center justify-between px-6 py-5 border-b border-gray-50">
               <h2 className="font-black text-gray-900 text-sm uppercase tracking-widest">Vision Proposals</h2>
-              <Link href="/vision-2035" className="text-xs font-bold text-[#DC143C] hover:underline">View All</Link>
+              <Link href="/vision-2035" className="text-xs font-bold text-primary hover:underline">View All</Link>
             </div>
             {proposals.length > 0 ? (
               <div className="divide-y divide-gray-50">
@@ -261,7 +261,7 @@ export default async function DashboardPage() {
                   </svg>
                 </div>
                 <p className="text-sm text-gray-400 mb-3">No proposals yet.</p>
-                <Link href="/vision-2035" className="text-xs font-black text-[#DC143C] uppercase tracking-widest hover:underline">
+                <Link href="/vision-2035" className="text-xs font-black text-primary uppercase tracking-widest hover:underline">
                   Submit Your First Proposal
                 </Link>
               </div>
@@ -272,7 +272,7 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden">
             <div className="flex items-center justify-between px-6 py-5 border-b border-gray-50">
               <h2 className="font-black text-gray-900 text-sm uppercase tracking-widest">Editorial Works</h2>
-              <Link href="/blog/create" className="text-xs font-bold text-[#003893] hover:underline">Submit New</Link>
+              <Link href="/blog/create" className="text-xs font-bold text-secondary hover:underline">Submit New</Link>
             </div>
             {blogs.length > 0 ? (
               <div className="divide-y divide-gray-50">
@@ -296,7 +296,7 @@ export default async function DashboardPage() {
                   </svg>
                 </div>
                 <p className="text-sm text-gray-400 mb-3">No stories published yet.</p>
-                <Link href="/blog/create" className="text-xs font-black text-[#003893] uppercase tracking-widest hover:underline">
+                <Link href="/blog/create" className="text-xs font-black text-secondary uppercase tracking-widest hover:underline">
                   Write Your First Story
                 </Link>
               </div>
@@ -311,7 +311,7 @@ export default async function DashboardPage() {
             {/* Current session — always first */}
             <div className="flex gap-4">
               <div className="flex flex-col items-center">
-                <div className="w-10 h-10 bg-[#DC143C] rounded-full flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                   <span className="w-3 h-3 bg-white rounded-full animate-pulse" />
                 </div>
                 {milestones.length > 0 && <div className="w-0.5 flex-1 bg-gray-100 mt-2" />}

@@ -47,7 +47,7 @@ export default function EventsList({ initialEvents }: EventsListProps) {
     }
   }
 
-  const selectCls = 'px-3 py-2 text-xs font-bold border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#003893]/20'
+  const selectCls = 'px-3 py-2 text-xs font-bold border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-secondary/20'
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -102,7 +102,7 @@ export default function EventsList({ initialEvents }: EventsListProps) {
               <div className="flex items-center gap-1 flex-shrink-0">
                 <Link
                   href={`/admin/events/${event.id}/edit`}
-                  className="p-1.5 text-gray-400 hover:text-[#003893] hover:bg-[#003893]/10 rounded-lg transition-colors"
+                  className="p-1.5 text-gray-400 hover:text-secondary hover:bg-secondary/10 rounded-lg transition-colors"
                   title="Edit"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -99,9 +99,9 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
   return (
     <aside className="hidden lg:flex flex-col w-72 min-h-screen bg-white border-r border-gray-100 sticky top-0 h-screen overflow-y-auto">
       {/* Admin badge + User Card */}
-      <div className="p-6 border-b border-gray-100 bg-[#003893]/5">
+      <div className="p-6 border-b border-gray-100 bg-secondary/5">
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-[10px] font-black bg-[#003893] text-white px-2 py-0.5 rounded-full uppercase tracking-widest">
+          <span className="text-[10px] font-black bg-secondary text-white px-2 py-0.5 rounded-full uppercase tracking-widest">
             Admin Panel
           </span>
         </div>
@@ -112,10 +112,10 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
               alt={user.full_name}
               width={52}
               height={52}
-              className="w-[52px] h-[52px] rounded-2xl object-cover ring-2 ring-[#003893]/20"
+              className="w-[52px] h-[52px] rounded-2xl object-cover ring-2 ring-secondary/20"
             />
           ) : (
-            <div className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#003893] to-[#002060] flex items-center justify-center text-white font-black text-lg flex-shrink-0">
+            <div className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-secondary to-navy flex items-center justify-center text-white font-black text-lg flex-shrink-0">
               {initials}
             </div>
           )}
@@ -142,7 +142,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
               href={href}
               className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-200 ${
                 isActive
-                  ? 'bg-[#003893] text-white shadow-[0_4px_12px_rgba(0,56,147,0.3)]'
+                  ? 'bg-secondary text-white shadow-[0_4px_12px_rgba(0,56,147,0.3)]'
                   : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
               }`}
             >
@@ -169,7 +169,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
         </Link>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-red-50 hover:text-[#DC143C] transition-all text-left"
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-red-50 hover:text-primary transition-all text-left"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}

@@ -10,6 +10,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { validatePassword } from '@/lib/utils'
 
 export default function ResetPasswordPage() {
   const router = useRouter()
@@ -27,8 +28,9 @@ export default function ResetPasswordPage() {
       setError('Passwords do not match.')
       return
     }
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters.')
+    const passwordError = validatePassword(password)
+    if (passwordError) {
+      setError(passwordError)
       return
     }
 
@@ -56,7 +58,7 @@ export default function ResetPasswordPage() {
       <div className="max-w-md mx-auto px-6 relative z-10">
         <div className="bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 p-10 overflow-hidden">
           <div className="text-center mb-10">
-            <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">
+            <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">
               Securing Your Account
             </span>
             <h2 className="text-3xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-4">
@@ -81,7 +83,7 @@ export default function ResetPasswordPage() {
               <input
                 type="password" id="password" required
                 value={password} onChange={e => setPassword(e.target.value)}
-                className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:border-[#DC143C] focus:ring-0 transition-colors font-medium bg-gray-50 focus:bg-white"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:border-primary focus:ring-0 transition-colors font-medium bg-gray-50 focus:bg-white"
                 placeholder="Create a strong password"
               />
               <p className="text-xs text-gray-500 mt-2">Minimum 8 characters</p>
@@ -95,7 +97,7 @@ export default function ResetPasswordPage() {
               <input
                 type="password" id="password_confirm" required
                 value={passwordConfirm} onChange={e => setPasswordConfirm(e.target.value)}
-                className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:border-[#DC143C] focus:ring-0 transition-colors font-medium bg-gray-50 focus:bg-white"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:border-primary focus:ring-0 transition-colors font-medium bg-gray-50 focus:bg-white"
                 placeholder="Confirm your password"
               />
             </div>
@@ -122,7 +124,7 @@ export default function ResetPasswordPage() {
 
             <div className="pt-4">
               <button type="submit" disabled={isLoading}
-                className="w-full bg-[#DC143C] hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest py-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-primary hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest py-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">

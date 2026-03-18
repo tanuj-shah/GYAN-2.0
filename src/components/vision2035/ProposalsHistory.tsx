@@ -56,7 +56,7 @@ export default function ProposalsHistory({ userId }: Props) {
       <div className="p-4">
         {loading ? (
           <div className="py-8 flex justify-center">
-            <div className="w-5 h-5 border-2 border-[#003893] border-t-transparent rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
           </div>
         ) : proposals.length === 0 ? (
           <div className="py-8 text-center">

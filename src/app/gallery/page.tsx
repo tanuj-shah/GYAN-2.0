@@ -24,29 +24,42 @@ interface EventWithImages extends Event {
 export default async function GalleryPage() {
   const supabase = await createClient()
 
-  // Fetch all events ordered by event date
-  const { data: eventsRaw } = await supabase
-    .from('events')
-    .select('id, title, slug, description, event_date, image_url, location, event_status, registration_enabled, registration_url, registration_deadline, posted_date, created_at')
-    .order('event_date', { ascending: false })
+  // Fetch events and ALL gallery images in parallel (2 queries instead of N+1)
+  const [eventsRes, imagesRes] = await Promise.all([
+    supabase
+      .from('events')
+      .select('id, title, slug, description, event_date, image_url, location, event_status, registration_enabled, registration_url, registration_deadline, posted_date, created_at')
+      .order('event_date', { ascending: false }),
+    supabase
+      .from('gallery_images')
+      .select('id, event_id, title, image_url, uploaded_at')
+      .order('uploaded_at', { ascending: true }),
+  ])
 
-  const events = (eventsRaw ?? []) as Event[]
+  const events = (eventsRes.data ?? []) as Event[]
+  const allImages = (imagesRes.data ?? []) as GalleryImage[]
 
-  // For each event, fetch up to 4 preview gallery images
-  const eventsWithImages: EventWithImages[] = await Promise.all(
-    events.map(async event => {
-      const { data: images } = await supabase
-        .from('gallery_images')
-        .select('id, event_id, title, image_url, uploaded_at')
-        .eq('event_id', event.id)
-        .limit(4)
+  // Group images by event_id and take first 4 per event
+  const imagesByEvent = new Map<number, GalleryImage[]>()
+  for (const img of allImages) {
+    const eventId = img.event_id
+    if (eventId == null) continue
+    if (!imagesByEvent.has(eventId)) {
+      imagesByEvent.set(eventId, [])
+    }
+    const group = imagesByEvent.get(eventId)!
+    if (group.length < 4) {
+      group.push(img)
+    }
+  }
 
-      return { ...event, preview_images: (images ?? []) as GalleryImage[] }
-    })
-  )
-
-  // Only show events that have gallery images
-  const eventsWithGallery = eventsWithImages.filter(e => e.preview_images.length > 0)
+  // Attach preview images to events; only keep events that have gallery images
+  const eventsWithGallery: EventWithImages[] = events
+    .filter(event => imagesByEvent.has(event.id) && imagesByEvent.get(event.id)!.length > 0)
+    .map(event => ({
+      ...event,
+      preview_images: imagesByEvent.get(event.id) ?? [],
+    }))
 
   return (
     <div className="min-h-screen">
@@ -74,7 +87,7 @@ export default async function GalleryPage() {
                   {/* Album header */}
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                     <div>
-                      <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-2 block">
+                      <span className="text-primary font-black uppercase tracking-widest text-xs mb-2 block">
                         {new Date(event.event_date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
                       </span>
                       <h2 className="text-2xl md:text-3xl font-black text-gray-900 uppercase tracking-tighter">
@@ -88,7 +101,7 @@ export default async function GalleryPage() {
                     </div>
                     <Link
                       href={`/gallery/${event.id}`}
-                      className="flex items-center gap-2 text-[#DC143C] font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors flex-shrink-0"
+                      className="flex items-center gap-2 text-primary font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors flex-shrink-0"
                     >
                       Explore Gallery
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

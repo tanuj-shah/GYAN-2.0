@@ -107,7 +107,7 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
     }
   }
 
-  const inputCls = 'w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#003893]/20 focus:border-[#003893] transition-all bg-gray-50 focus:bg-white'
+  const inputCls = 'w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all bg-gray-50 focus:bg-white'
   const labelCls = 'block text-xs font-black text-gray-700 uppercase tracking-widest mb-2'
 
   return (
@@ -123,7 +123,7 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
               onClick={() => setMode(m)}
               className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
                 mode === m
-                  ? 'bg-[#003893] text-white'
+                  ? 'bg-secondary text-white'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -180,7 +180,7 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
           </div>
           <div className="w-full bg-gray-100 rounded-full h-2">
             <div
-              className="bg-[#003893] h-2 rounded-full transition-all duration-300"
+              className="bg-secondary h-2 rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -192,7 +192,7 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
         <button
           type="submit"
           disabled={uploading || files.length === 0}
-          className="flex-1 bg-[#003893] hover:bg-[#002060] text-white font-black text-sm uppercase tracking-widest py-3 rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+          className="flex-1 bg-secondary hover:bg-navy text-white font-black text-sm uppercase tracking-widest py-3 rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
         >
           {uploading ? (
             <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">

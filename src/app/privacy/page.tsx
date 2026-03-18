@@ -4,6 +4,7 @@
  */
 
 import PageHero from '@/components/ui/PageHero'
+import { ORG_EMAIL } from '@/lib/constants'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -85,8 +86,8 @@ export default function PrivacyPolicyPage() {
           <p className="text-gray-600 leading-relaxed mb-4">
             If you have any questions about this Privacy Policy or wish to exercise your data rights,
             please contact us at{' '}
-            <a href="mailto:gyan@ird.com.np" className="text-[#4169E1] hover:underline">
-              gyan@ird.com.np
+            <a href={`mailto:${ORG_EMAIL}`} className="text-royal hover:underline">
+              {ORG_EMAIL}
             </a>.
           </p>
         </div>

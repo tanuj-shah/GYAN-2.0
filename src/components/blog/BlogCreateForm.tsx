@@ -104,7 +104,7 @@ export default function BlogCreateForm({ userId }: Props) {
         {/* Title */}
         <div>
           <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">
-            Blog Title <span className="text-[#DC143C]">*</span>
+            Blog Title <span className="text-primary">*</span>
           </label>
           <input
             type="text"
@@ -112,7 +112,7 @@ export default function BlogCreateForm({ userId }: Props) {
             onChange={e => setTitle(e.target.value)}
             placeholder="An inspiring headline..."
             maxLength={255}
-            className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-900 font-semibold placeholder-gray-300 transition-colors"
+            className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-900 font-semibold placeholder-gray-300 transition-colors"
             required
           />
           <p className="text-xs text-gray-300 mt-1 text-right">{title.length}/255</p>
@@ -129,7 +129,7 @@ export default function BlogCreateForm({ userId }: Props) {
             placeholder="A brief summary shown in blog listings..."
             maxLength={300}
             rows={2}
-            className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-700 placeholder-gray-300 transition-colors resize-none"
+            className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-700 placeholder-gray-300 transition-colors resize-none"
           />
           <p className="text-xs text-gray-300 mt-1 text-right">{excerpt.length}/300</p>
         </div>
@@ -154,7 +154,7 @@ export default function BlogCreateForm({ userId }: Props) {
         {/* Content Editor */}
         <div>
           <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">
-            Content <span className="text-[#DC143C]">*</span>
+            Content <span className="text-primary">*</span>
           </label>
           <TipTapEditor
             content={content}
@@ -172,7 +172,7 @@ export default function BlogCreateForm({ userId }: Props) {
           <button
             type="submit"
             disabled={submitting}
-            className="px-8 py-3 bg-[#DC143C] text-white font-black uppercase tracking-widest text-xs rounded-xl hover:bg-[#8B0000] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            className="px-8 py-3 bg-primary text-white font-black uppercase tracking-widest text-xs rounded-xl hover:bg-maroon disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
           >
             {submitting ? (
               <>

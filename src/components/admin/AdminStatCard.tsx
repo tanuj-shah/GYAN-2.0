@@ -28,8 +28,8 @@ export default function AdminStatCard({
             <p className="text-3xl font-black text-gray-900">{value}</p>
             {pulse && (value as number) > 0 && (
               <span className="flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-[#DC143C] opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#DC143C]" />
+                <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-primary" />
               </span>
             )}
           </div>

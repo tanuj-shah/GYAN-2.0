@@ -54,7 +54,7 @@ export default function ContactForm() {
         {/* Name */}
         <div>
           <label htmlFor="name" className="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">
-            Full Name <span className="text-[#DC143C]">*</span>
+            Full Name <span className="text-primary">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -66,7 +66,7 @@ export default function ContactForm() {
               id="name" name="name" type="text" required
               value={form.name} onChange={handleChange}
               placeholder="Your full name"
-              className="block w-full pl-11 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm"
+              className="block w-full pl-11 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
             />
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function ContactForm() {
         {/* Email */}
         <div>
           <label htmlFor="email" className="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">
-            Email Address <span className="text-[#DC143C]">*</span>
+            Email Address <span className="text-primary">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -86,7 +86,7 @@ export default function ContactForm() {
               id="email" name="email" type="email" required
               value={form.email} onChange={handleChange}
               placeholder="your@email.com"
-              className="block w-full pl-11 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm"
+              className="block w-full pl-11 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
             />
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function ContactForm() {
       {/* Subject */}
       <div>
         <label htmlFor="subject" className="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">
-          Subject <span className="text-[#DC143C]">*</span>
+          Subject <span className="text-primary">*</span>
         </label>
         <div className="relative">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -107,7 +107,7 @@ export default function ContactForm() {
             id="subject" name="subject" type="text" required
             value={form.subject} onChange={handleChange}
             placeholder="What is this about?"
-            className="block w-full pl-11 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm"
+            className="block w-full pl-11 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
           />
         </div>
       </div>
@@ -115,20 +115,20 @@ export default function ContactForm() {
       {/* Message */}
       <div>
         <label htmlFor="message" className="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">
-          Message <span className="text-[#DC143C]">*</span>
+          Message <span className="text-primary">*</span>
         </label>
         <textarea
           id="message" name="message" required rows={6}
           value={form.message} onChange={handleChange}
           placeholder="Tell us how we can help you..."
-          className="block w-full px-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm resize-none"
+          className="block w-full px-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm resize-none"
         />
       </div>
 
       {/* Submit */}
       <button
         type="submit" disabled={isLoading}
-        className="w-full flex justify-center items-center gap-2 py-4 px-6 bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-sm rounded-2xl shadow-lg transition-all transform active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full flex justify-center items-center gap-2 py-4 px-6 bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-sm rounded-2xl shadow-lg transition-all transform active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isLoading ? (
           <>

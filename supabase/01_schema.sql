@@ -74,6 +74,9 @@ CREATE TABLE IF NOT EXISTS public.blogs (
 );
 
 -- ── 6. news ───────────────────────────────────────────────────────────────────
+-- ⚠️  DEPRECATED / ORPHANED: This table is not referenced by any application code.
+-- It was part of the original schema but no feature was implemented for it.
+-- Decision: Keep for now. If no news feature is built by next release, DROP this table.
 CREATE TABLE IF NOT EXISTS public.news (
   id              BIGSERIAL PRIMARY KEY,
   title           TEXT NOT NULL,

@@ -49,7 +49,7 @@ export default function BlogSubmissionHistory({ userId }: Props) {
       <div className="p-4">
         {loading ? (
           <div className="py-8 flex justify-center">
-            <div className="w-5 h-5 border-2 border-[#DC143C] border-t-transparent rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           </div>
         ) : blogs.length === 0 ? (
           <div className="py-8 text-center">

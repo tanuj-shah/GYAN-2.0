@@ -16,8 +16,23 @@ import { useAuthStore } from '@/store/authStore'
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
+  // Validate redirect target to prevent open redirect attacks.
+  // Decode first to catch encoded bypass attempts (e.g. /%2F%2Fevil.com).
   const raw = searchParams.get('redirectTo') || ''
-  const redirectTo = raw.startsWith('/') && !raw.startsWith('//') ? raw : '/dashboard'
+  let redirectTo = '/dashboard'
+  try {
+    const decoded = decodeURIComponent(raw)
+    if (
+      decoded.startsWith('/') &&
+      !decoded.startsWith('//') &&
+      !decoded.startsWith('/\\') &&
+      !decoded.includes(':')
+    ) {
+      redirectTo = decoded
+    }
+  } catch {
+    // Malformed URI — use default
+  }
   const errorParam = searchParams.get('error')
 
   const resetParam = searchParams.get('reset')
@@ -38,6 +53,22 @@ function LoginForm() {
     e.preventDefault()
     setIsLoading(true)
     setError(null)
+
+    // Rate-limit check: call server endpoint before attempting auth
+    try {
+      const rateRes = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      if (rateRes.status === 429) {
+        setError('Too many login attempts. Please try again later.')
+        setIsLoading(false)
+        return
+      }
+    } catch {
+      // If rate-limit check fails (e.g. network), allow login attempt to proceed
+    }
 
     const supabase = createClient()
     const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
@@ -114,9 +145,9 @@ function LoginForm() {
         {/* Header text */}
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8">
           <div className="inline-flex items-center justify-center space-x-2 mb-6">
-            <div className="h-1 w-8 bg-[#DC143C]" />
-            <p className="text-xs font-bold text-[#DC143C] uppercase tracking-widest">Gateway to Legacy</p>
-            <div className="h-1 w-8 bg-[#DC143C]" />
+            <div className="h-1 w-8 bg-primary" />
+            <p className="text-xs font-bold text-primary uppercase tracking-widest">Gateway to Legacy</p>
+            <div className="h-1 w-8 bg-primary" />
           </div>
           <h2 className="text-4xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-4">
             Global Login
@@ -166,7 +197,7 @@ function LoginForm() {
                     id="email" type="email" autoComplete="email" required
                     placeholder="your.name@global.com"
                     value={email} onChange={e => setEmail(e.target.value)}
-                    className="block w-full pl-11 pr-4 py-4 bg-gray-50/50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm"
+                    className="block w-full pl-11 pr-4 py-4 bg-gray-50/50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                   />
                 </div>
               </div>
@@ -186,12 +217,12 @@ function LoginForm() {
                     id="password" type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password" required placeholder="••••••••"
                     value={password} onChange={e => setPassword(e.target.value)}
-                    className="block w-full pl-11 pr-12 py-4 bg-gray-50/50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm"
+                    className="block w-full pl-11 pr-12 py-4 bg-gray-50/50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-[#DC143C] transition-colors focus:outline-none"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-primary transition-colors focus:outline-none"
                   >
                     {showPassword ? (
                       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -211,12 +242,12 @@ function LoginForm() {
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center">
                   <input id="remember_me" type="checkbox"
-                    className="h-4 w-4 text-[#DC143C] focus:ring-[#DC143C] border-gray-300 rounded-lg cursor-pointer" />
+                    className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded-lg cursor-pointer" />
                   <label htmlFor="remember_me" className="ml-2 block text-xs font-bold text-gray-600 uppercase tracking-wider cursor-pointer">
                     Remember Me
                   </label>
                 </div>
-                <Link href="/auth/forgot-password" className="text-xs font-bold text-[#DC143C] hover:text-red-700 uppercase tracking-wider transition-colors">
+                <Link href="/auth/forgot-password" className="text-xs font-bold text-primary hover:text-red-700 uppercase tracking-wider transition-colors">
                   Forgot Password?
                 </Link>
               </div>
@@ -225,7 +256,7 @@ function LoginForm() {
               <div className="pt-2">
                 <button
                   type="submit" disabled={isLoading}
-                  className="w-full flex justify-center items-center gap-2 py-4 px-6 border border-transparent rounded-2xl shadow-lg text-sm font-black text-white bg-[#DC143C] hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#DC143C] transform active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full flex justify-center items-center gap-2 py-4 px-6 border border-transparent rounded-2xl shadow-lg text-sm font-black text-white bg-primary hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transform active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
@@ -246,7 +277,7 @@ function LoginForm() {
               <div className="text-center pt-4">
                 <p className="text-xs font-medium text-gray-500">
                   New to the Alliance?{' '}
-                  <Link href="/auth/register" className="text-[#DC143C] font-bold hover:underline">
+                  <Link href="/auth/register" className="text-primary font-bold hover:underline">
                     Request Access
                   </Link>
                 </p>
@@ -261,7 +292,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#DC143C]" /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>}>
       <LoginForm />
     </Suspense>
   )

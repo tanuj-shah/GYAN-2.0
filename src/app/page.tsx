@@ -36,9 +36,9 @@ const PILLARS = [
     title: 'Connect',
     description:
       'Bridging the gap between global Nepali youth to foster collaboration, share resources, and build a powerful, united network.',
-    iconColor: 'text-[#DC143C]',
+    iconColor: 'text-primary',
     borderColor: 'border-red-100',
-    hoverBg: 'group-hover:bg-[#DC143C] group-hover:text-white',
+    hoverBg: 'group-hover:bg-primary group-hover:text-white',
     icon: (
       <path
         strokeLinecap="round"
@@ -51,9 +51,9 @@ const PILLARS = [
     title: 'Inspire',
     description:
       'Empowering the next generation through visionary mentorship and professional guidance from established global leaders.',
-    iconColor: 'text-[#003893]',
+    iconColor: 'text-secondary',
     borderColor: 'border-blue-100',
-    hoverBg: 'group-hover:bg-[#003893] group-hover:text-white',
+    hoverBg: 'group-hover:bg-secondary group-hover:text-white',
     icon: (
       <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
     ),
@@ -78,14 +78,14 @@ const TESTIMONIALS = [
     name: 'Priya Adhikari',
     title: 'Entrepreneur',
     image: '/img/person_1.png',
-    bubbleBg: 'bg-[#DC143C]',
+    bubbleBg: 'bg-primary',
   },
   {
     quote: 'The network here is unparalleled. I found my co-founder through a GYAN community event in Kathmandu.',
     name: 'Aarav Sharma',
     title: 'Tech Lead',
     image: '/img/person_2.png',
-    bubbleBg: 'bg-[#003893]',
+    bubbleBg: 'bg-secondary',
   },
   {
     quote:
@@ -93,7 +93,7 @@ const TESTIMONIALS = [
     name: 'Bibek Thapa',
     title: 'Social Worker',
     image: '/img/person_3.png',
-    bubbleBg: 'bg-[#D4AF37]',
+    bubbleBg: 'bg-gold',
   },
   {
     quote: 'As a student abroad, GYAN gave me a sense of belonging and purpose. The educational resources are top-notch.',
@@ -161,7 +161,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12">
             {STATS.map(({ value, label }) => (
               <div key={label} className="text-center group">
-                <div className="text-5xl md:text-7xl font-black text-gray-900 mb-2 group-hover:text-[#DC143C] transition-colors tabular-nums">
+                <div className="text-5xl md:text-7xl font-black text-gray-900 mb-2 group-hover:text-primary transition-colors tabular-nums">
                   {value}
                 </div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">{label}</p>
@@ -175,7 +175,7 @@ export default async function HomePage() {
       <section className="py-16 md:py-32 overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">How we work</span>
+            <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">How we work</span>
             <div className="flex justify-center my-6">
               <Image src="/img/Tree.webp" alt="GYAN Tree" width={112} height={112} className="h-20 md:h-28 w-auto object-contain" />
             </div>
@@ -183,7 +183,7 @@ export default async function HomePage() {
           </div>
           <div className="grid md:grid-cols-3 gap-10 relative z-10">
             {PILLARS.map(({ title, description, iconColor, borderColor, hoverBg, icon }) => (
-              <div key={title} className="bg-white p-12 rounded-[2.5rem] shadow-sm border-[3px] border-[#8B0000] hover:shadow-2xl transition-all duration-500 group">
+              <div key={title} className="bg-white p-12 rounded-[2.5rem] shadow-sm border-[3px] border-maroon hover:shadow-2xl transition-all duration-500 group">
                 <div className={`w-16 h-16 bg-white border ${borderColor} ${iconColor} rounded-2xl flex items-center justify-center mb-8 ${hoverBg} transition-all duration-500`}>
                   <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     {icon}
@@ -198,25 +198,25 @@ export default async function HomePage() {
       </section>
 
       {/* ── Latest Events ──────────────────────────────────── */}
-      <section className="py-12 md:py-24 relative overflow-hidden">
+      <section className="py-16 md:py-24 relative overflow-hidden bg-slate-50/50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <span className="text-[#003893] font-black uppercase tracking-widest text-xs mb-4 block">Connect &amp; Engage</span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Latest Events</h2>
-            <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-lg">Join us at our upcoming gatherings and make an impact.</p>
+            <span className="text-blue-600 font-bold uppercase tracking-widest text-xs mb-4 block">Connect &amp; Engage</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Latest Events</h2>
+            <p className="text-slate-500 mt-4 max-w-2xl mx-auto text-lg">Join us at our upcoming gatherings and make an impact.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {events.length > 0 ? (
               events.map(event => <EventCard key={event.id} event={event} />)
             ) : (
               <div className="col-span-full text-center py-12">
-                <p className="text-gray-400 text-lg">No upcoming events at the moment.</p>
+                <p className="text-slate-400 text-lg">No upcoming events at the moment.</p>
               </div>
             )}
           </div>
           {events.length > 0 && (
-            <div className="mt-12 text-center">
-              <Link href="/events" className="inline-flex items-center gap-2 text-[#003893] font-black uppercase tracking-widest text-xs hover:text-[#DC143C] transition-colors">
+            <div className="mt-14 text-center">
+              <Link href="/events" className="inline-flex items-center gap-2 text-blue-600 font-semibold uppercase tracking-wider text-sm hover:text-blue-700 transition-colors">
                 View All Events
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -228,23 +228,23 @@ export default async function HomePage() {
       </section>
 
       {/* ── Latest Insights (Blogs) ─────────────────────────── */}
-      <section className="py-12 md:py-24 relative overflow-hidden">
+      <section className="py-16 md:py-24 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-16 text-center">
-            <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">Knowledge Hub</span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Latest Insights</h2>
+            <span className="text-rose-600 font-bold uppercase tracking-widest text-xs mb-4 block">Knowledge Hub</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Latest Insights</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogsForCards.length > 0 ? (
               blogsForCards.map(blog => <BlogCard key={blog.id} blog={blog} />)
             ) : (
               <div className="col-span-full text-center py-12">
-                <p className="text-gray-400 text-lg">Our thought leaders are writing updates.</p>
+                <p className="text-slate-400 text-lg">Our thought leaders are writing updates.</p>
               </div>
             )}
           </div>
-          <div className="mt-10 text-center md:hidden">
-            <Link href="/blog" className="inline-flex items-center text-[#DC143C] font-bold uppercase tracking-widest text-xs gap-2">
+          <div className="mt-14 text-center">
+            <Link href="/blog" className="inline-flex items-center text-rose-600 font-semibold uppercase tracking-wider text-sm gap-2 hover:text-rose-700 transition-colors">
               Read All Stories
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -258,12 +258,12 @@ export default async function HomePage() {
       <section className="py-12 md:py-24 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-20">
-            <span className="text-[#D4AF37] font-black uppercase tracking-widest text-xs mb-4 block">Community Voices</span>
+            <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">Community Voices</span>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Impact Stories</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {TESTIMONIALS.map(({ quote, name, title, image, bubbleBg }) => (
-              <div key={name} className="bg-white rounded-2xl p-8 border-[3px] border-[#8B0000] relative group hover:shadow-xl transition-all">
+              <div key={name} className="bg-white rounded-2xl p-8 border-[3px] border-maroon relative group hover:shadow-xl transition-all">
                 <div className={`absolute -top-6 left-8 w-12 h-12 ${bubbleBg} text-white rounded-full flex items-center justify-center text-3xl shadow-lg leading-none font-serif`}>
                   &ldquo;
                 </div>
@@ -296,7 +296,7 @@ export default async function HomePage() {
             Join our Global Alliance of Nepalis and be part of the most influential youth network shaping the future of our nation.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <Link href="/auth/register" className="bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-12 py-6 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all transform active:scale-95">
+            <Link href="/auth/register" className="bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-12 py-6 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all transform active:scale-95">
               Become a Member
             </Link>
             <Link href="/contact" className="bg-white text-gray-900 hover:bg-gray-100 font-black uppercase tracking-widest text-xs px-12 py-6 rounded-2xl shadow-xl transition-all">

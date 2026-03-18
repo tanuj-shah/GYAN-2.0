@@ -60,7 +60,7 @@ export default async function EventGalleryPage({ params }: Props) {
 
         {/* ── Breadcrumb ─────────────────────────────────────── */}
         <nav className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-widest mb-10">
-          <Link href="/gallery" className="hover:text-[#DC143C] transition-colors">Gallery</Link>
+          <Link href="/gallery" className="hover:text-primary transition-colors">Gallery</Link>
           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
@@ -69,7 +69,7 @@ export default async function EventGalleryPage({ params }: Props) {
 
         {/* ── Header ─────────────────────────────────────────── */}
         <div className="mb-12">
-          <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-3 block">
+          <span className="text-primary font-black uppercase tracking-widest text-xs mb-3 block">
             {new Date(event.event_date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </span>
           <h1 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter mb-4">
@@ -87,7 +87,7 @@ export default async function EventGalleryPage({ params }: Props) {
                 <span className="text-gray-300">·</span>
                 <Link
                   href={`/events/${event.slug}`}
-                  className="text-xs font-black text-[#003893] hover:text-blue-800 uppercase tracking-widest transition-colors"
+                  className="text-xs font-black text-secondary hover:text-blue-800 uppercase tracking-widest transition-colors"
                 >
                   View Event →
                 </Link>
@@ -103,7 +103,7 @@ export default async function EventGalleryPage({ params }: Props) {
         <div className="mt-16 pt-8 border-t border-gray-100">
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-2 text-[#DC143C] font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors"
+            className="inline-flex items-center gap-2 text-primary font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

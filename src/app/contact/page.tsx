@@ -6,6 +6,7 @@
 
 import PageHero from '@/components/ui/PageHero'
 import ContactForm from '@/components/contact/ContactForm'
+import { ORG_EMAIL } from '@/lib/constants'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 const INFO_CARDS = [
   {
     title: 'Email Us',
-    value: 'gyan@ird.com.np',
+    value: ORG_EMAIL,
     sub: 'We respond within 24 hours',
     icon: (
       <path
@@ -27,7 +28,7 @@ const INFO_CARDS = [
         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
       />
     ),
-    color: 'text-[#DC143C]',
+    color: 'text-primary',
     bg: 'bg-red-50',
   },
   {
@@ -50,7 +51,7 @@ const INFO_CARDS = [
         />
       </>
     ),
-    color: 'text-[#003893]',
+    color: 'text-secondary',
     bg: 'bg-blue-50',
   },
   {
@@ -112,7 +113,7 @@ export default function ContactPage() {
 
             {/* Left: Info */}
             <div>
-              <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">
+              <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">
                 Reach Out
               </span>
               <h2 className="text-3xl md:text-4xl font-black text-gray-900 uppercase tracking-tighter mb-4">
@@ -149,7 +150,7 @@ export default function ContactPage() {
                       key={name}
                       href={href}
                       aria-label={name}
-                      className="w-12 h-12 bg-gray-100 hover:bg-[#DC143C] text-gray-500 hover:text-white rounded-xl flex items-center justify-center transition-all duration-300"
+                      className="w-12 h-12 bg-gray-100 hover:bg-primary text-gray-500 hover:text-white rounded-xl flex items-center justify-center transition-all duration-300"
                     >
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         {icon}
@@ -162,7 +163,7 @@ export default function ContactPage() {
 
             {/* Right: Contact Form */}
             <div>
-              <div className="bg-white rounded-[2.5rem] border-[3px] border-[#8B0000] shadow-xl p-10">
+              <div className="bg-white rounded-[2.5rem] border-[3px] border-maroon shadow-xl p-10">
                 <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight mb-2">Send a Message</h3>
                 <p className="text-gray-500 text-sm mb-8">Fill in the form and we&apos;ll get back to you as soon as possible.</p>
                 <ContactForm />

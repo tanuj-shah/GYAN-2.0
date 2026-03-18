@@ -63,7 +63,7 @@ export default async function AdminBlogPreviewPage({ params }: Props) {
       <div className="mb-6">
         <Link
           href="/admin/blogs"
-          className="inline-flex items-center gap-2 text-xs font-black text-[#003893] hover:text-blue-800 uppercase tracking-widest transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-black text-secondary hover:text-blue-800 uppercase tracking-widest transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -74,7 +74,7 @@ export default async function AdminBlogPreviewPage({ params }: Props) {
 
       {/* Header */}
       <div className="mb-8">
-        <p className="text-xs font-black text-[#003893] uppercase tracking-widest mb-2">Admin Panel</p>
+        <p className="text-xs font-black text-secondary uppercase tracking-widest mb-2">Admin Panel</p>
         <h1 className="text-3xl font-black text-gray-900">Blog Preview</h1>
         <p className="text-gray-500 mt-1 font-medium">Review the full post before approving or rejecting.</p>
       </div>
@@ -118,11 +118,11 @@ export default async function AdminBlogPreviewPage({ params }: Props) {
                 alt={authorName}
                 width={40}
                 height={40}
-                className="w-10 h-10 rounded-full object-cover ring-2 ring-[#DC143C]"
+                className="w-10 h-10 rounded-full object-cover ring-2 ring-primary"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-[#DC143C]/10 flex items-center justify-center ring-2 ring-[#DC143C]/20">
-                <svg className="w-5 h-5 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center ring-2 ring-primary/20">
+                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
@@ -138,9 +138,9 @@ export default async function AdminBlogPreviewPage({ params }: Props) {
         <div
           className="p-8 prose prose-lg prose-gray max-w-none
             prose-headings:font-black prose-headings:tracking-tight prose-headings:text-gray-900
-            prose-a:text-[#DC143C] prose-a:no-underline hover:prose-a:underline
-            prose-strong:text-gray-900 prose-blockquote:border-[#DC143C]
-            prose-img:rounded-2xl prose-code:text-[#DC143C] prose-code:bg-red-50 prose-code:px-1 prose-code:rounded"
+            prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+            prose-strong:text-gray-900 prose-blockquote:border-primary
+            prose-img:rounded-2xl prose-code:text-primary prose-code:bg-red-50 prose-code:px-1 prose-code:rounded"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(blog.content) }}
         />
       </div>

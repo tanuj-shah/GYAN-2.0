@@ -72,7 +72,7 @@ export default async function EventsPage({
               href="/events"
               className={`px-8 py-5 text-xs font-black uppercase tracking-widest border-b-[3px] transition-all ${
                 activeTab === 'upcoming'
-                  ? 'border-[#DC143C] text-[#DC143C] shadow-glow'
+                  ? 'border-primary text-primary shadow-glow'
                   : 'border-transparent text-gray-400 hover:text-gray-700'
               }`}
             >
@@ -82,7 +82,7 @@ export default async function EventsPage({
               href="/events?tab=past"
               className={`px-8 py-5 text-xs font-black uppercase tracking-widest border-b-[3px] transition-all ${
                 activeTab === 'past'
-                  ? 'border-[#003893] text-[#003893]'
+                  ? 'border-secondary text-secondary'
                   : 'border-transparent text-gray-400 hover:text-gray-700'
               }`}
             >
@@ -97,18 +97,18 @@ export default async function EventsPage({
 
           {/* ── Spotlight Event (first upcoming only) ──────────── */}
           {activeTab === 'upcoming' && spotlight && (
-            <div className="grid md:grid-cols-2 gap-0 rounded-[2.5rem] overflow-hidden border-[3px] border-[#8B0000] shadow-2xl">
+            <div className="grid md:grid-cols-2 gap-0 rounded-[2.5rem] overflow-hidden border-[3px] border-maroon shadow-2xl">
               {/* Image */}
               <div className="relative aspect-[4/3] md:aspect-auto min-h-[300px]">
                 <Image
-                  src={spotlight.image_url || '/img/hero_1.png'}
+                  src={spotlight.image_url || '/img/mountain.webp'}
                   alt={spotlight.title}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
-                <div className="absolute top-6 left-6 bg-[#DC143C] text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full">
+                <div className="absolute top-6 left-6 bg-primary text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full">
                   Featured Event
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default async function EventsPage({
                   </h2>
                   {spotlight.location && (
                     <div className="flex items-center gap-2 text-gray-500 text-sm mb-4">
-                      <svg className="w-4 h-4 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
@@ -144,7 +144,7 @@ export default async function EventsPage({
 
                 <Link
                   href={`/events/${spotlight.slug}`}
-                  className="inline-flex items-center gap-2 bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all w-fit"
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all w-fit"
                 >
                   Explore Details
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

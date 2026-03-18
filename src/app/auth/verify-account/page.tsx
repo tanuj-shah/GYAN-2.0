@@ -172,7 +172,7 @@ function VerifyAccountForm() {
       <div className="max-w-md mx-auto px-6 relative z-10">
         <div className="bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 p-10 overflow-hidden">
           <div className="text-center mb-10">
-            <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">
+            <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">
               Security Verification
             </span>
             <h2 className="text-3xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-4">
@@ -186,7 +186,7 @@ function VerifyAccountForm() {
           {/* Email icon */}
           <div className="flex justify-center mb-8">
             <div className="w-24 h-24 bg-red-50 rounded-full flex items-center justify-center">
-              <svg className="h-12 w-12 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-12 w-12 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
@@ -197,7 +197,7 @@ function VerifyAccountForm() {
               We&apos;ve sent a verification email to:
             </p>
             {(emailFromUrl || email) && (
-              <p className="text-[#DC143C] font-black text-lg">{emailFromUrl || email}</p>
+              <p className="text-primary font-black text-lg">{emailFromUrl || email}</p>
             )}
             <p className="text-gray-500 text-sm leading-relaxed">
               Enter the <strong>8-digit code</strong> from the email below, or click the
@@ -215,7 +215,7 @@ function VerifyAccountForm() {
                 type="email" id="email"
                 value={email} onChange={e => setEmail(e.target.value)}
                 required
-                className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:border-[#DC143C] focus:ring-0 transition-colors font-medium bg-gray-50 focus:bg-white"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:border-primary focus:ring-0 transition-colors font-medium bg-gray-50 focus:bg-white"
                 placeholder="john@example.com"
               />
             </div>
@@ -238,7 +238,7 @@ function VerifyAccountForm() {
                       value={digit}
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
-                      className="w-9 h-11 sm:w-10 sm:h-12 text-center text-lg font-black border-2 border-gray-200 rounded-lg focus:border-[#DC143C] focus:ring-0 transition-colors bg-gray-50 focus:bg-white text-gray-900"
+                      className="w-9 h-11 sm:w-10 sm:h-12 text-center text-lg font-black border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-0 transition-colors bg-gray-50 focus:bg-white text-gray-900"
                       aria-label={`Digit ${i + 1}`}
                     />
                     {i === 3 && <div className="w-3 sm:w-4 flex justify-center text-gray-300 font-bold text-lg">-</div>}
@@ -248,7 +248,7 @@ function VerifyAccountForm() {
             </div>
 
             <button type="submit" disabled={isVerifying}
-              className="w-full bg-[#DC143C] hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest py-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mb-6"
+              className="w-full bg-primary hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest py-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mb-6"
             >
               {isVerifying ? (
                 <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
@@ -276,7 +276,7 @@ function VerifyAccountForm() {
               'You\'ll be redirected to your dashboard',
             ].map((step, i) => (
               <div key={i} className="flex items-start gap-3">
-                <div className="w-6 h-6 bg-[#DC143C] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black">
+                <div className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black">
                   {i + 1}
                 </div>
                 <p className="text-gray-600 text-sm font-medium pt-0.5">{step}</p>
@@ -288,12 +288,12 @@ function VerifyAccountForm() {
             <p className="text-gray-500 font-medium text-sm">
               Didn&apos;t receive the email?{' '}
               <button type="button" onClick={handleResend} disabled={isResending}
-                className="text-[#DC143C] font-bold uppercase tracking-widest text-xs hover:underline ml-1 disabled:opacity-50">
+                className="text-primary font-bold uppercase tracking-widest text-xs hover:underline ml-1 disabled:opacity-50">
                 {isResending ? 'Sending...' : 'Resend Email'}
               </button>
             </p>
             <p className="text-gray-400 text-xs mt-3">
-              <Link href="/auth/login" className="hover:text-[#DC143C]">Back to Login</Link>
+              <Link href="/auth/login" className="hover:text-primary">Back to Login</Link>
             </p>
           </div>
         </div>
@@ -304,7 +304,7 @@ function VerifyAccountForm() {
 
 export default function VerifyAccountPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#DC143C]" /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>}>
       <VerifyAccountForm />
     </Suspense>
   )

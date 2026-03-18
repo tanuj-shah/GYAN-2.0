@@ -5,13 +5,45 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { countWords, isSupabaseStorageUrl } from '@/lib/utils'
+import { rateLimit } from '@/lib/rate-limit'
 import { NextResponse } from 'next/server'
+import { logRouteError } from '@/lib/logger'
 import DOMPurify from 'isomorphic-dompurify'
+import type { ProposalCategory, ProposalDelegation } from '@/types'
 
 const MAX_WORDS = 600
 
+const VALID_CATEGORIES: ProposalCategory[] = [
+  'Policy Recommendations',
+  'Local issue/grievance',
+  'Technical solution',
+  'Visionary Concept',
+  'Other',
+]
+
+const VALID_DELEGATIONS: ProposalDelegation[] = [
+  'Ministry of Finance',
+  'National Planning Commission',
+  'Municipality',
+  'Local Level',
+  'Other',
+]
+const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024 // 10 MB
+const ALLOWED_ATTACHMENT_MIMES = [
+  'application/pdf',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'text/csv',
+  'image/png',
+  'image/jpeg',
+]
+
 export async function POST(request: Request) {
   try {
+    // Rate limit: 5 requests per minute per IP
+    const limited = await rateLimit(request, { prefix: 'vision-submit', limit: 5, window: '1 m' })
+    if (limited) return limited
+
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
@@ -34,11 +66,11 @@ export async function POST(request: Request) {
     if (!title?.trim()) {
       return NextResponse.json({ success: false, message: 'Title is required.' }, { status: 400 })
     }
-    if (!category) {
-      return NextResponse.json({ success: false, message: 'Category is required.' }, { status: 400 })
+    if (!category || !VALID_CATEGORIES.includes(category)) {
+      return NextResponse.json({ success: false, message: 'Invalid or missing category.' }, { status: 400 })
     }
-    if (!delegation) {
-      return NextResponse.json({ success: false, message: 'Target delegation is required.' }, { status: 400 })
+    if (!delegation || !VALID_DELEGATIONS.includes(delegation)) {
+      return NextResponse.json({ success: false, message: 'Invalid or missing target delegation.' }, { status: 400 })
     }
     if (!priority || !['Low', 'Medium', 'High'].includes(priority)) {
       return NextResponse.json({ success: false, message: 'Invalid priority.' }, { status: 400 })
@@ -73,6 +105,14 @@ export async function POST(request: Request) {
         ) {
           return NextResponse.json({ success: false, message: 'Invalid attachment data.' }, { status: 400 })
         }
+        // Validate MIME type against allowlist
+        if (!ALLOWED_ATTACHMENT_MIMES.includes(att.mime_type)) {
+          return NextResponse.json({ success: false, message: 'File type not allowed. Accepted: PDF, Excel, CSV, PNG, JPG.' }, { status: 400 })
+        }
+        // Validate file size
+        if (att.size > MAX_ATTACHMENT_SIZE) {
+          return NextResponse.json({ success: false, message: 'File too large (max 10 MB per file).' }, { status: 400 })
+        }
       }
     }
 
@@ -101,7 +141,7 @@ export async function POST(request: Request) {
       data: { id: data.id },
     })
   } catch (err) {
-    console.error('[vision2035/submit]', err)
+    logRouteError('vision2035/submit', err)
     return NextResponse.json({ success: false, message: 'Server error. Please try again.' }, { status: 500 })
   }
 }

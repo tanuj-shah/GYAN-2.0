@@ -15,7 +15,7 @@ interface BlogCardProps {
   }
 }
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80'
+const FALLBACK_IMAGE = '/img/insight.png'
 
 export default function BlogCard({ blog }: BlogCardProps) {
   const excerpt = blog.excerpt || generateExcerpt(blog.content, 100)
@@ -23,54 +23,61 @@ export default function BlogCard({ blog }: BlogCardProps) {
   const imgSrc = blog.featured_image || FALLBACK_IMAGE
 
   return (
-    <article className="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border-[3px] border-[#8B0000] overflow-hidden flex flex-col h-full">
+    <article className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 overflow-hidden flex flex-col h-full transform hover:-translate-y-1">
       {/* Image */}
-      <div className="relative h-44 overflow-hidden">
+      <div className="relative h-48 overflow-hidden flex-shrink-0">
         <Image
           src={imgSrc}
           alt={blog.title}
           fill
-          className="object-cover transform group-hover:scale-110 transition-transform duration-700"
+          className="object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
+        <div className="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors duration-500" />
         {/* Editorial badge */}
-        <div className="absolute top-3 left-3 z-10">
-          <span className="bg-[#D4AF37] text-gray-900 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-full">Editorial</span>
+        <div className="absolute top-4 left-4 z-10">
+          <span className="bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-sm">
+            Editorial
+          </span>
         </div>
       </div>
 
       {/* Body */}
-      <div className="p-5 flex-1 flex flex-col">
-        <div className="flex items-center text-xs text-gray-400 font-bold uppercase tracking-wider mb-4 gap-3">
-          <span className="text-[#4169E1] font-black uppercase tracking-widest">Thought Leadership</span>
-          <span className="w-1 h-1 bg-gray-300 rounded-full" />
-          <span className="text-[#DC143C]">{formatDate(blog.created_at)}</span>
-          <span className="w-1 h-1 bg-gray-300 rounded-full" />
-          {blog.author_name && <span>{blog.author_name}</span>}
-          <span className="w-1 h-1 bg-gray-300 rounded-full" />
+      <div className="p-6 flex-1 flex flex-col">
+        <div className="flex flex-wrap items-center text-[11px] text-slate-500 font-medium mb-4 gap-x-3 gap-y-2">
+          <span className="text-blue-600 font-semibold tracking-wide">Thought Leadership</span>
+          <span className="w-1 h-1 bg-slate-300 rounded-full" />
+          <span>{formatDate(blog.created_at)}</span>
+          <span className="w-1 h-1 bg-slate-300 rounded-full" />
+          {blog.author_name && <span className="text-slate-700 font-medium">{blog.author_name}</span>}
+          <span className="w-1 h-1 bg-slate-300 rounded-full" />
           <span>{readTime} min read</span>
         </div>
 
-        <h3 className="text-lg font-black text-gray-900 mb-3 leading-tight group-hover:text-[#DC143C] transition-colors line-clamp-2">
+        <h3 className="text-xl font-semibold text-slate-900 mb-3 leading-tight group-hover:text-blue-600 transition-colors line-clamp-2">
           <Link href={`/blog/${blog.slug}`}>{blog.title}</Link>
         </h3>
 
-        <p className="text-gray-500 text-sm mb-4 line-clamp-2 leading-relaxed flex-1">
+        <p className="text-slate-500 text-sm mb-6 line-clamp-2 leading-relaxed flex-1">
           {excerpt}
         </p>
 
-        <Link
-          href={`/blog/${blog.slug}`}
-          className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-gray-900 border-b-2 border-gray-200 hover:border-[#DC143C] pb-1 transition-all"
-        >
-          Read Article
-          <span className="inline-block group-hover:rotate-[360deg] transition-transform duration-500">
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        <div className="mt-auto">
+          <Link
+            href={`/blog/${blog.slug}`}
+            className="inline-flex items-center text-blue-600 font-semibold text-sm group-hover:text-blue-700 transition-colors"
+          >
+            Read Article
+            <svg
+              className="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-          </span>
-        </Link>
+          </Link>
+        </div>
       </div>
     </article>
   )

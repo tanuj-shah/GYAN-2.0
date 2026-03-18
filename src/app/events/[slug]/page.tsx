@@ -75,7 +75,7 @@ export default async function EventPage({ params }: Props) {
       {/* ── Hero Header ──────────────────────────────────────── */}
       <div className="relative h-[50vh] md:h-[60vh] overflow-hidden">
         <Image
-          src={event.image_url || '/img/hero_1.png'}
+          src={event.image_url || '/img/mountain.webp'}
           alt={event.title}
           fill
           className="object-cover"
@@ -86,7 +86,7 @@ export default async function EventPage({ params }: Props) {
 
         {/* Status badge */}
         <div className="absolute top-6 left-6">
-          <span className={`text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full ${isPast ? 'bg-gray-700 text-gray-200' : 'bg-[#DC143C] text-white'}`}>
+          <span className={`text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full ${isPast ? 'bg-gray-700 text-gray-200' : 'bg-primary text-white'}`}>
             {isPast ? 'Past Event' : 'Upcoming Event'}
           </span>
         </div>
@@ -111,14 +111,14 @@ export default async function EventPage({ params }: Props) {
           </h1>
           <div className="flex flex-wrap gap-6 text-white/70 text-sm">
             <div className="flex items-center gap-2">
-              <svg className="w-4 h-4 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
               {formatDate(event.event_date)}
             </div>
             {event.location && (
               <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -157,7 +157,7 @@ export default async function EventPage({ params }: Props) {
                     <h2 className="text-2xl font-black text-gray-900 uppercase tracking-tight">Gallery</h2>
                     <Link
                       href={`/gallery/${event.id}`}
-                      className="text-xs font-black text-[#DC143C] hover:text-red-700 uppercase tracking-widest flex items-center gap-1"
+                      className="text-xs font-black text-primary hover:text-red-700 uppercase tracking-widest flex items-center gap-1"
                     >
                       View All
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -229,7 +229,7 @@ export default async function EventPage({ params }: Props) {
 
             {/* ── Right: Registration Card ──────────────────────── */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 bg-white rounded-[2rem] border-[3px] border-[#8B0000] shadow-xl overflow-hidden">
+              <div className="sticky top-24 bg-white rounded-[2rem] border-[3px] border-maroon shadow-xl overflow-hidden">
                 {/* Dark header */}
                 <div className={`px-8 py-5 ${isPast ? 'bg-gray-700' : 'bg-gray-900'}`}>
                   <h3 className="text-sm font-black text-white uppercase tracking-widest">
@@ -255,7 +255,7 @@ export default async function EventPage({ params }: Props) {
                         </div>
                         <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-[#DC143C] rounded-full transition-all"
+                            className="h-full bg-primary rounded-full transition-all"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -267,7 +267,7 @@ export default async function EventPage({ params }: Props) {
                 {/* Event meta */}
                 <div className="space-y-4 mb-8">
                   <div className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-[#DC143C] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                     <div>
@@ -278,7 +278,7 @@ export default async function EventPage({ params }: Props) {
                   </div>
                   {event.location && (
                     <div className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-[#DC143C] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
@@ -312,7 +312,7 @@ export default async function EventPage({ params }: Props) {
                     href={event.registration_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full text-center bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all"
+                    className="block w-full text-center bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all"
                   >
                     Register Now
                   </a>
@@ -323,7 +323,7 @@ export default async function EventPage({ params }: Props) {
                 ) : isPast && gallery.length > 0 ? (
                   <Link
                     href={`/gallery/${event.id}`}
-                    className="block w-full text-center bg-[#003893] hover:bg-blue-900 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all"
+                    className="block w-full text-center bg-secondary hover:bg-blue-900 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all"
                   >
                     View Gallery
                   </Link>

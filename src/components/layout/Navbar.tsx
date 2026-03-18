@@ -22,13 +22,14 @@ import NepaliDate from 'nepali-date-converter'
 import { createClient } from '@/lib/supabase/client'
 import { useAuthStore } from '@/store/authStore'
 import NotificationBell from '@/components/dashboard/NotificationBell'
+import { ORG_EMAIL } from '@/lib/constants'
 
 function getNepaliDate(): string {
   try {
     const nepDate = new NepaliDate(new Date())
     return `${nepDate.format('MMMM DD, YYYY')} BS`
   } catch {
-    return 'B.S. Date'
+    return ''
   }
 }
 
@@ -72,7 +73,7 @@ export default function Navbar() {
       <header className="w-full z-50 fixed top-0 transition-transform duration-300 font-sans" id="main-header">
 
         {/* ── TIER 1: Top Utility Bar ─────────────────────────────────── */}
-        <div className="bg-[#003893] text-white h-[35px] border-b border-white/10 overflow-hidden">
+        <div className="bg-secondary text-white h-[35px] border-b border-white/10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div className="flex justify-between items-center h-full text-xs font-bold uppercase tracking-wider">
               {/* Left: Nepali date + Global Hub */}
@@ -93,11 +94,11 @@ export default function Navbar() {
               </div>
               {/* Right: Email + Connect */}
               <div className="flex items-center space-x-4">
-                <a href="mailto:gyan@ird.com.np" className="hover:text-red-300 transition-colors">
-                  gyan@ird.com.np
+                <a href={`mailto:${ORG_EMAIL}`} className="hover:text-red-300 transition-colors">
+                  {ORG_EMAIL}
                 </a>
                 <span className="hidden sm:inline">|</span>
-                <a href="tel:+977" className="hidden sm:inline hover:text-red-300 transition-colors">Connect Globally</a>
+                <span className="hidden sm:inline">Connect Globally</span>
               </div>
             </div>
           </div>
@@ -113,12 +114,10 @@ export default function Navbar() {
                 <Image src="/img/GYAN_Logo.png" alt="GYAN Logo" width={70} height={70}
                   className="h-[40px] lg:h-[70px] w-auto object-contain" />
                 <div className="ml-[15px] flex flex-col justify-center">
-                  <span className="font-bold text-[18px] lg:text-[24px] text-[#DC143C] leading-none tracking-tight group-hover:opacity-90 transition-opacity"
-                    style={{ fontFamily: "'Times New Roman', Times, serif" }}>
+                  <span className="font-heading font-bold text-[18px] lg:text-[24px] text-primary leading-none tracking-tight group-hover:opacity-90 transition-opacity">
                     GYAN
                   </span>
-                  <span className="font-bold text-[10px] lg:text-[13px] text-[#7F8C8D] leading-tight hidden sm:block"
-                    style={{ fontFamily: "'Times New Roman', Times, serif" }}>
+                  <span className="font-heading font-bold text-[10px] lg:text-[13px] text-[#7F8C8D] leading-tight hidden sm:block">
                     Global Youth Alliance for Nepal
                   </span>
                 </div>
@@ -127,7 +126,7 @@ export default function Navbar() {
               {/* Mobile hamburger */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden p-2 text-gray-600 hover:text-[#DC143C] focus:outline-none"
+                className="lg:hidden p-2 text-gray-600 hover:text-primary focus:outline-none"
                 aria-label="Toggle Navigation"
               >
                 {mobileOpen ? (
@@ -147,24 +146,22 @@ export default function Navbar() {
                   const isActive = pathname === href || (href !== '/' && pathname.startsWith(href))
                   return (
                     <Link key={name} href={href}
-                      className={`text-[15px] font-bold relative group py-2 transition-all duration-300 ${isActive ? 'text-[#4169E1]' : 'text-[#2C3E50] hover:text-[#4169E1]'}`}
-                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                      className={`font-heading text-[15px] font-bold relative group py-2 transition-all duration-300 ${isActive ? 'text-royal' : 'text-[#2C3E50] hover:text-royal'}`}
                     >
                       {name}
-                      <span className={`absolute bottom-0 left-0 h-[3px] bg-[#4169E1] transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                      <span className={`absolute bottom-0 left-0 h-[3px] bg-royal transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
                     </Link>
                   )
                 })}
               </nav>
 
               {/* Desktop Action Buttons */}
-              <div className="hidden lg:flex items-center space-x-[12px]">
+              <div className="hidden lg:flex items-center gap-[10px] flex-shrink-0">
                 {user ? (
                   <>
                     <NotificationBell />
                     <Link href="/dashboard"
-                      className="inline-flex items-center text-[14px] font-bold text-[#2C3E50] hover:text-[#4169E1] transition-colors"
-                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                      className="font-heading inline-flex items-center whitespace-nowrap text-[14px] font-bold text-[#2C3E50] hover:text-royal transition-colors"
                     >
                       <svg className="w-[18px] h-[18px] mr-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -173,8 +170,7 @@ export default function Navbar() {
                     </Link>
                     {user.role === 'admin' && (
                       <Link href="/admin"
-                        className="inline-flex items-center text-[14px] font-bold text-[#003893] hover:text-[#4169E1] transition-colors"
-                        style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                        className="font-heading inline-flex items-center whitespace-nowrap text-[14px] font-bold text-secondary hover:text-royal transition-colors"
                       >
                         <svg className="w-[18px] h-[18px] mr-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -184,8 +180,7 @@ export default function Navbar() {
                       </Link>
                     )}
                     <button onClick={handleLogout}
-                      className="inline-flex items-center text-[14px] font-bold text-[#DC143C] hover:text-red-700 transition-colors"
-                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                      className="font-heading inline-flex items-center whitespace-nowrap text-[14px] font-bold text-primary hover:text-red-700 transition-colors"
                     >
                       <svg className="w-[18px] h-[18px] mr-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -196,8 +191,7 @@ export default function Navbar() {
                 ) : (
                   <>
                     <Link href="/auth/login"
-                      className="inline-flex items-center text-[14px] font-bold text-[#2C3E50] hover:text-[#4169E1] transition-colors"
-                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                      className="font-heading inline-flex items-center text-[14px] font-bold text-[#2C3E50] hover:text-royal transition-colors"
                     >
                       <svg className="w-[18px] h-[18px] mr-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -205,8 +199,7 @@ export default function Navbar() {
                       Log in
                     </Link>
                     <Link href="/auth/register"
-                      className="bg-[#4169E1] hover:bg-[#2e55c6] text-white font-bold text-[14px] px-[24px] py-[10px] rounded-full transition-all duration-300 transform hover:-translate-y-[2px] hover:shadow-[0_4px_12px_rgba(65,105,225,0.3)]"
-                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                      className="font-heading bg-royal hover:bg-[#2e55c6] text-white font-bold text-[14px] px-[24px] py-[10px] rounded-full transition-all duration-300 transform hover:-translate-y-[2px] hover:shadow-[0_4px_12px_rgba(65,105,225,0.3)]"
                     >
                       Join GYAN
                     </Link>
@@ -214,8 +207,7 @@ export default function Navbar() {
                 )}
                 {/* Donate button — always visible */}
                 <Link href="/donate"
-                  className="bg-[#d62828] text-white hover:bg-[#b52222] font-bold text-[14px] px-[20px] py-[8px] rounded-full transition-all duration-300 flex items-center"
-                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  className="font-heading bg-donate text-white hover:bg-donate-dark font-bold text-[14px] px-[20px] py-[8px] rounded-full transition-all duration-300 flex items-center"
                 >
                   <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -242,8 +234,8 @@ export default function Navbar() {
           {/* Drawer */}
           <nav className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-white shadow-2xl flex flex-col h-full overflow-y-auto">
             <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-              <span className="font-bold text-xl text-[#DC143C]">Menu</span>
-              <button onClick={() => setMobileOpen(false)} className="text-gray-500 hover:text-red-500 transition-colors">
+              <span className="font-bold text-xl text-primary">Menu</span>
+              <button onClick={() => setMobileOpen(false)} className="text-gray-500 hover:text-red-500 transition-colors" aria-label="Close menu">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -255,7 +247,7 @@ export default function Navbar() {
                 const isActive = pathname === href || (href !== '/' && pathname.startsWith(href))
                 return (
                   <Link key={name} href={href}
-                    className={`block text-lg font-bold py-3 border-b border-gray-100 transition-colors ${isActive ? 'text-[#DC143C]' : 'text-gray-800 hover:text-[#DC143C]'}`}
+                    className={`block text-lg font-bold py-3 border-b border-gray-100 transition-colors ${isActive ? 'text-primary' : 'text-gray-800 hover:text-primary'}`}
                   >
                     {name}
                   </Link>
@@ -270,7 +262,7 @@ export default function Navbar() {
                       <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">Notifications</span>
                     </div>
                     <Link href="/dashboard"
-                      className="flex items-center text-lg font-bold text-gray-800 hover:text-[#DC143C] transition-colors"
+                      className="flex items-center text-lg font-bold text-gray-800 hover:text-primary transition-colors"
                     >
                       <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -279,7 +271,7 @@ export default function Navbar() {
                     </Link>
                     {user.role === 'admin' && (
                       <Link href="/admin"
-                        className="flex items-center text-lg font-bold text-[#003893] hover:text-[#DC143C] transition-colors"
+                        className="flex items-center text-lg font-bold text-secondary hover:text-primary transition-colors"
                       >
                         <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -300,7 +292,7 @@ export default function Navbar() {
                 ) : (
                   <>
                     <Link href="/auth/login"
-                      className="flex items-center text-lg font-bold text-gray-800 hover:text-[#DC143C] transition-colors"
+                      className="flex items-center text-lg font-bold text-gray-800 hover:text-primary transition-colors"
                     >
                       <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -308,14 +300,14 @@ export default function Navbar() {
                       Log in
                     </Link>
                     <Link href="/auth/register"
-                      className="block w-full text-center bg-[#DC143C] hover:bg-red-700 text-white font-bold text-lg px-6 py-3 rounded-xl transition-all shadow-lg"
+                      className="block w-full text-center bg-primary hover:bg-red-700 text-white font-bold text-lg px-6 py-3 rounded-xl transition-all shadow-lg"
                     >
                       Join GYAN
                     </Link>
                   </>
                 )}
                 <Link href="/donate"
-                  className="w-full text-center bg-[#d62828] hover:bg-[#b52222] text-white font-bold text-lg px-6 py-3 rounded-xl transition-all shadow-lg flex items-center justify-center"
+                  className="w-full text-center bg-donate hover:bg-donate-dark text-white font-bold text-lg px-6 py-3 rounded-xl transition-all shadow-lg flex items-center justify-center"
                 >
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -335,7 +327,7 @@ export default function Navbar() {
                     Dashboard
                   </Link>
                   <button onClick={handleLogout}
-                    className="flex items-center justify-center w-full py-3 px-4 rounded-xl border border-[#DC143C] text-[#DC143C] font-bold hover:bg-[#DC143C] hover:text-white transition-colors"
+                    className="flex items-center justify-center w-full py-3 px-4 rounded-xl border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors"
                   >
                     Logout
                   </button>
@@ -348,14 +340,14 @@ export default function Navbar() {
                     Log in
                   </Link>
                   <Link href="/auth/register"
-                    className="flex items-center justify-center w-full py-3 px-4 rounded-xl bg-[#DC143C] text-white font-bold shadow-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center justify-center w-full py-3 px-4 rounded-xl bg-primary text-white font-bold shadow-lg hover:bg-red-700 transition-colors"
                   >
                     Join GYAN
                   </Link>
                 </>
               )}
               <Link href="/donate"
-                className="flex items-center justify-center w-full py-3 px-4 rounded-xl bg-[#d62828] text-white font-bold hover:bg-[#b52222] transition-colors"
+                className="flex items-center justify-center w-full py-3 px-4 rounded-xl bg-donate text-white font-bold hover:bg-donate-dark transition-colors"
               >
                 Support Us
               </Link>

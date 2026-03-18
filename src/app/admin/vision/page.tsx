@@ -52,7 +52,7 @@ export default async function AdminVisionPage() {
   return (
     <div className="p-6 md:p-10 max-w-7xl mx-auto">
       <div className="mb-8">
-        <p className="text-xs font-black text-[#003893] uppercase tracking-widest mb-2">Admin Panel</p>
+        <p className="text-xs font-black text-secondary uppercase tracking-widest mb-2">Admin Panel</p>
         <h1 className="text-3xl font-black text-gray-900">Vision 2035 Proposals</h1>
         <p className="text-gray-500 mt-1 font-medium">
           Review and update the status of community proposals.

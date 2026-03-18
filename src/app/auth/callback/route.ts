@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { logAuthEvent } from '@/lib/audit'
 
 /**
  * Auth Callback Route — handles PKCE code exchange
@@ -11,7 +12,25 @@ import { createClient } from '@/lib/supabase/server'
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/dashboard'
+
+  // Validate the redirect target to prevent open redirect attacks.
+  // Must be a relative path (starts with '/'), must not start with '//' (protocol-relative),
+  // and must not contain backslash or encoded sequences that browsers may interpret as absolute URLs.
+  const rawNext = searchParams.get('next') ?? '/dashboard'
+  let next = '/dashboard'
+  try {
+    const decoded = decodeURIComponent(rawNext)
+    if (
+      decoded.startsWith('/') &&
+      !decoded.startsWith('//') &&
+      !decoded.startsWith('/\\') &&
+      !decoded.includes(':')
+    ) {
+      next = decoded
+    }
+  } catch {
+    // Malformed URI — use default
+  }
 
   if (code) {
     const supabase = await createClient()
@@ -20,6 +39,16 @@ export async function GET(request: Request) {
     if (!error) {
       // Check if user profile needs activation (new signup)
       const { data: { user } } = await supabase.auth.getUser()
+
+      // Audit log: successful auth callback (email verification or password reset)
+      const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+        || request.headers.get('x-real-ip')
+        || 'unknown'
+      logAuthEvent('auth.callback_success', user?.id ?? null, {
+        ip,
+        email: user?.email,
+      })
+
       if (user) {
         const { data: profile } = await supabase
           .from('profiles')
@@ -28,10 +57,15 @@ export async function GET(request: Request) {
           .single()
 
         if (profile?.status === 'pending') {
-          await supabase
+          const { error: activateError } = await supabase
             .from('profiles')
             .update({ status: 'active' })
             .eq('user_id', user.id)
+
+          if (activateError) {
+            console.error('[auth/callback] Failed to activate profile:', activateError.message)
+            // Don't block the redirect — user can still be activated by admin or retry
+          }
         }
       }
 

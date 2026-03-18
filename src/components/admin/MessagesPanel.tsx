@@ -74,7 +74,7 @@ export default function MessagesPanel({ messages: initial }: MessagesPanelProps)
       {messages.map(msg => (
         <div
           key={msg.id}
-          className={`bg-white rounded-2xl shadow-sm border transition-all ${msg.status === 'new' ? 'border-[#003893]/20' : 'border-gray-100'}`}
+          className={`bg-white rounded-2xl shadow-sm border transition-all ${msg.status === 'new' ? 'border-secondary/20' : 'border-gray-100'}`}
         >
           <div className="p-6">
             {/* Header row */}
@@ -107,7 +107,7 @@ export default function MessagesPanel({ messages: initial }: MessagesPanelProps)
               </span>
               <a
                 href={`mailto:${msg.email}`}
-                className="flex items-center gap-1.5 text-[#003893] hover:underline"
+                className="flex items-center gap-1.5 text-secondary hover:underline"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -124,7 +124,7 @@ export default function MessagesPanel({ messages: initial }: MessagesPanelProps)
               {msg.message.length > 200 && (
                 <button
                   onClick={() => setExpanded(e => ({ ...e, [msg.id]: !e[msg.id] }))}
-                  className="mt-2 text-xs font-bold text-[#003893] hover:underline"
+                  className="mt-2 text-xs font-bold text-secondary hover:underline"
                 >
                   {expanded[msg.id] ? 'Show less' : 'Read more'}
                 </button>
@@ -137,7 +137,7 @@ export default function MessagesPanel({ messages: initial }: MessagesPanelProps)
                 <button
                   onClick={() => markRead(msg.id)}
                   disabled={loading[msg.id]}
-                  className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#003893]/10 text-[#003893] hover:bg-[#003893]/20 transition-colors disabled:opacity-50"
+                  className="text-xs font-bold px-3 py-1.5 rounded-lg bg-secondary/10 text-secondary hover:bg-secondary/20 transition-colors disabled:opacity-50"
                 >
                   Mark as Read
                 </button>

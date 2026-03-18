@@ -98,10 +98,10 @@ export default async function BlogPage() {
                 <div className="mb-24">
                   <div className="flex items-center gap-4 mb-8">
                     <div className="h-px flex-1 bg-gray-100" />
-                    <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs">Featured Article</span>
+                    <span className="text-primary font-black uppercase tracking-widest text-xs">Featured Article</span>
                     <div className="h-px flex-1 bg-gray-100" />
                   </div>
-                  <div className="grid md:grid-cols-2 gap-0 rounded-[2.5rem] overflow-hidden border-[3px] border-[#8B0000] shadow-2xl">
+                  <div className="grid md:grid-cols-2 gap-0 rounded-[2.5rem] overflow-hidden border-[3px] border-maroon shadow-2xl">
                     {/* Image */}
                     <div className="relative min-h-[300px] md:min-h-[450px]">
                       <Image
@@ -117,7 +117,7 @@ export default async function BlogPage() {
                     {/* Content */}
                     <div className="bg-white p-10 md:p-14 flex flex-col justify-center">
                       {/* Master Story badge */}
-                      <span className="inline-block bg-[#D4AF37] text-gray-900 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-6 w-fit">Master Story</span>
+                      <span className="inline-block bg-gold text-gray-900 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-6 w-fit">Master Story</span>
                       {/* Author */}
                       <div className="flex items-center gap-3 mb-6">
                         {featured.authorProfile?.photo_url ? (
@@ -126,11 +126,11 @@ export default async function BlogPage() {
                             alt={featured.authorProfile.full_name || ''}
                             width={40}
                             height={40}
-                            className="w-10 h-10 rounded-full object-cover ring-2 ring-[#DC143C]"
+                            className="w-10 h-10 rounded-full object-cover ring-2 ring-primary"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-[#DC143C]/10 flex items-center justify-center">
-                            <svg className="w-5 h-5 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                            <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                           </div>
@@ -164,7 +164,7 @@ export default async function BlogPage() {
 
                       <Link
                         href={`/blog/${featured.slug}`}
-                        className="inline-flex items-center gap-2 bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all w-fit"
+                        className="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all w-fit"
                       >
                         Immerse in Story
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -195,7 +195,7 @@ export default async function BlogPage() {
 
               {/* ── Newsletter Signup ───────────────────────────── */}
               <div className="mt-24 bg-gray-900 rounded-[2.5rem] p-12 md:p-16 text-center">
-                <span className="text-[#D4AF37] font-black uppercase tracking-widest text-xs mb-4 block">Stay Updated</span>
+                <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">Stay Updated</span>
                 <h3 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter mb-4">
                   Join the Alliance Insider
                 </h3>

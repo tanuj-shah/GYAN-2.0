@@ -117,7 +117,7 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
     }
   }
 
-  const selectCls = 'px-3 py-2 text-xs font-bold border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#003893]/20'
+  const selectCls = 'px-3 py-2 text-xs font-bold border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-secondary/20'
 
   return (
     <>
@@ -189,7 +189,7 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => openModal(p)}
-                        className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#003893]/10 text-[#003893] hover:bg-[#003893]/20 transition-colors"
+                        className="text-xs font-bold px-3 py-1.5 rounded-lg bg-secondary/10 text-secondary hover:bg-secondary/20 transition-colors"
                       >
                         View
                       </button>
@@ -268,7 +268,7 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
                         key={i}
                         href={att.url ? `/api/admin/vision/attachment?url=${encodeURIComponent(att.url)}` : '#'}
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm text-[#003893] hover:underline"
+                        className="flex items-center gap-2 text-sm text-secondary hover:underline"
                       >
                         <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
@@ -286,7 +286,7 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
                 <select
                   value={editStatus}
                   onChange={e => setEditStatus(e.target.value as ProposalStatus)}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-bold bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#003893]/20 focus:border-[#003893]"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-bold bg-gray-50 focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary"
                 >
                   {ALL_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
@@ -295,12 +295,12 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
                   onChange={e => setAdminNotes(e.target.value)}
                   rows={3}
                   placeholder="Admin notes (optional, visible to submitter)"
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#003893]/20 focus:border-[#003893] resize-none"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary resize-none"
                 />
                 <button
                   onClick={handleSaveStatus}
                   disabled={saving}
-                  className="w-full bg-[#003893] hover:bg-[#002060] text-white font-black text-sm py-3 rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full bg-secondary hover:bg-navy text-white font-black text-sm py-3 rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {saving ? (
                     <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -312,7 +312,7 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
                 <a
                   href={`/api/admin/vision/download?proposal_id=${viewing.id}`}
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 border border-[#003893] text-[#003893] hover:bg-[#003893]/5 font-black text-sm py-3 rounded-xl transition-all"
+                  className="w-full flex items-center justify-center gap-2 border border-secondary text-secondary hover:bg-secondary/5 font-black text-sm py-3 rounded-xl transition-all"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

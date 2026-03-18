@@ -11,6 +11,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { validatePassword } from '@/lib/utils'
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -30,8 +31,9 @@ export default function RegisterPage() {
       setError('Passwords do not match.')
       return
     }
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters.')
+    const passwordError = validatePassword(password)
+    if (passwordError) {
+      setError(passwordError)
       return
     }
 
@@ -86,9 +88,9 @@ export default function RegisterPage() {
             Initiate Your Legacy
           </h1>
           <div className="mt-4 flex items-center justify-center space-x-4">
-            <div className="h-1 w-12 bg-[#DC143C]" />
-            <p className="text-lg font-medium text-[#DC143C]/80 uppercase tracking-widest">Member Journey</p>
-            <div className="h-1 w-12 bg-[#DC143C]" />
+            <div className="h-1 w-12 bg-primary" />
+            <p className="text-lg font-medium text-primary/80 uppercase tracking-widest">Member Journey</p>
+            <div className="h-1 w-12 bg-primary" />
           </div>
           <p className="mt-8 max-w-2xl mx-auto text-xl text-gray-500 leading-relaxed">
             Step into a curated ecosystem of Nepal&apos;s most influential innovators and professional leaders.
@@ -103,7 +105,7 @@ export default function RegisterPage() {
           <div className="lg:grid lg:grid-cols-2">
             {/* Left: Why Join */}
             <div className="p-6 md:p-20 flex flex-col justify-center">
-              <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-6 block">The Advantage</span>
+              <span className="text-primary font-black uppercase tracking-widest text-xs mb-6 block">The Advantage</span>
               <h2 className="text-4xl font-black text-gray-900 mb-8 uppercase tracking-tighter leading-none">
                 Why Join the Global Alliance?
               </h2>
@@ -122,11 +124,11 @@ export default function RegisterPage() {
             <div className="relative min-h-[400px] lg:min-h-full p-8 md:p-10 flex items-center">
               <div className="w-full">
                 <div className="mb-8">
-                  <span className="text-[#DC143C] font-bold uppercase tracking-wider text-xs mb-2 block">Join GYAN</span>
+                  <span className="text-primary font-bold uppercase tracking-wider text-xs mb-2 block">Join GYAN</span>
                   <h2 className="text-3xl font-extrabold text-gray-900 mb-3">Create Your Account</h2>
                   <p className="text-gray-600 text-sm">
                     Already a member?{' '}
-                    <Link href="/auth/login" className="text-[#DC143C] font-semibold hover:underline">Sign in here</Link>
+                    <Link href="/auth/login" className="text-primary font-semibold hover:underline">Sign in here</Link>
                   </p>
                 </div>
 
@@ -146,7 +148,7 @@ export default function RegisterPage() {
                     <input id="name" type="text" autoComplete="name" required
                       placeholder="Enter your full name"
                       value={fullName} onChange={e => setFullName(e.target.value)}
-                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
+                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
                     />
                   </div>
 
@@ -158,7 +160,7 @@ export default function RegisterPage() {
                     <input id="email" type="email" autoComplete="email" required
                       placeholder="your.email@example.com"
                       value={email} onChange={e => setEmail(e.target.value)}
-                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
+                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
                     />
                     <p className="text-xs text-gray-500 mt-1">One account per email address allowed</p>
                   </div>
@@ -171,7 +173,7 @@ export default function RegisterPage() {
                     <input id="password" type="password" required
                       placeholder="Create a strong password"
                       value={password} onChange={e => setPassword(e.target.value)}
-                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
+                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
                     />
                     <p className="text-xs text-gray-500 mt-1">Minimum 8 characters recommended</p>
                   </div>
@@ -184,14 +186,14 @@ export default function RegisterPage() {
                     <input id="password_confirm" type="password" required
                       placeholder="Confirm your password"
                       value={passwordConfirm} onChange={e => setPasswordConfirm(e.target.value)}
-                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
+                      className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
                     />
                   </div>
 
                   {/* Submit */}
                   <div className="pt-4">
                     <button type="submit" disabled={isLoading}
-                      className="w-full flex justify-center items-center gap-2 py-3.5 px-6 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-[#DC143C] hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#DC143C] transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full flex justify-center items-center gap-2 py-3.5 px-6 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-primary hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isLoading ? (
                         <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
@@ -212,9 +214,9 @@ export default function RegisterPage() {
                   <div className="pt-2 text-center">
                     <p className="text-xs text-gray-500">
                       By signing up, you agree to our{' '}
-                      <a href="/terms" target="_blank" className="text-[#DC143C] hover:underline">Terms</a>{' '}
+                      <a href="/terms" target="_blank" className="text-primary hover:underline">Terms</a>{' '}
                       and{' '}
-                      <a href="/privacy" target="_blank" className="text-[#DC143C] hover:underline">Privacy Policy</a>
+                      <a href="/privacy" target="_blank" className="text-primary hover:underline">Privacy Policy</a>
                     </p>
                   </div>
                 </form>

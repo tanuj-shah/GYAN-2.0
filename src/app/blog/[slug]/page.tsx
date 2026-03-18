@@ -87,11 +87,11 @@ export default async function BlogViewPage({ params }: Props) {
         {/* ── Breadcrumb ─────────────────────────────────────── */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
           <nav className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-widest">
-            <Link href="/" className="hover:text-[#DC143C] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-            <Link href="/blog" className="hover:text-[#DC143C] transition-colors">Blog</Link>
+            <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
@@ -105,7 +105,7 @@ export default async function BlogViewPage({ params }: Props) {
           <header className="mb-10">
             {/* Category badge */}
             <div className="mb-4">
-              <span className="bg-[#DC143C]/10 text-[#DC143C] text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full">
+              <span className="bg-primary/10 text-primary text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full">
                 Community Insights
               </span>
             </div>
@@ -122,11 +122,11 @@ export default async function BlogViewPage({ params }: Props) {
                   alt={authorName}
                   width={48}
                   height={48}
-                  className="w-12 h-12 rounded-full object-cover ring-2 ring-[#DC143C]"
+                  className="w-12 h-12 rounded-full object-cover ring-2 ring-primary"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-[#DC143C]/10 flex items-center justify-center ring-2 ring-[#DC143C]/30">
-                  <svg className="w-6 h-6 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center ring-2 ring-primary/30">
+                  <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
@@ -162,9 +162,9 @@ export default async function BlogViewPage({ params }: Props) {
           <div
             className="prose prose-lg prose-gray max-w-none
               prose-headings:font-black prose-headings:tracking-tight prose-headings:text-gray-900
-              prose-a:text-[#DC143C] prose-a:no-underline hover:prose-a:underline
-              prose-strong:text-gray-900 prose-blockquote:border-[#DC143C] prose-blockquote:text-gray-600
-              prose-img:rounded-2xl prose-code:text-[#DC143C] prose-code:bg-red-50 prose-code:px-1 prose-code:rounded"
+              prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+              prose-strong:text-gray-900 prose-blockquote:border-primary prose-blockquote:text-gray-600
+              prose-img:rounded-2xl prose-code:text-primary prose-code:bg-red-50 prose-code:px-1 prose-code:rounded"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(blog.content) }}
           />
 
@@ -180,8 +180,8 @@ export default async function BlogViewPage({ params }: Props) {
                   className="w-16 h-16 rounded-full object-cover flex-shrink-0"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-full bg-[#DC143C]/10 flex items-center justify-center flex-shrink-0">
-                  <svg className="w-8 h-8 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
@@ -189,11 +189,11 @@ export default async function BlogViewPage({ params }: Props) {
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Written by</p>
                 <h3 className="font-black text-gray-900 text-lg">{authorName}</h3>
-                {authorProfession && <p className="text-sm text-[#DC143C] font-bold mb-2">{authorProfession}</p>}
+                {authorProfession && <p className="text-sm text-primary font-bold mb-2">{authorProfession}</p>}
                 {authorBio && <p className="text-sm text-gray-600 leading-relaxed">{authorBio}</p>}
                 <Link
                   href="/directory"
-                  className="inline-flex items-center gap-1 mt-3 text-xs font-black text-[#003893] hover:text-blue-800 uppercase tracking-widest transition-colors"
+                  className="inline-flex items-center gap-1 mt-3 text-xs font-black text-secondary hover:text-blue-800 uppercase tracking-widest transition-colors"
                 >
                   View Profile →
                 </Link>
@@ -234,7 +234,7 @@ export default async function BlogViewPage({ params }: Props) {
           <div className="mt-10">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-[#DC143C] font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors"
+              className="inline-flex items-center gap-2 text-primary font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

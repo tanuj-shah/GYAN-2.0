@@ -19,7 +19,7 @@ const PROGRAMS = [
   {
     title: 'Global Youth Leadership Program',
     badge: 'Flagship',
-    badgeColor: 'bg-[#DC143C]',
+    badgeColor: 'bg-primary',
     description:
       'A transformative 6-month mentorship initiative pairing emerging Nepali leaders with established global professionals. Participants gain access to workshops, one-on-one mentorship, and an international network that opens doors to career-defining opportunities.',
     features: [
@@ -28,14 +28,14 @@ const PROGRAMS = [
       'International networking events',
       'Certificate of completion',
     ],
-    image: '/img/hero_1.png',
-    accentColor: 'text-[#DC143C]',
-    borderColor: 'border-[#8B0000]',
+    image: '/img/mountain.webp',
+    accentColor: 'text-primary',
+    borderColor: 'border-maroon',
   },
   {
     title: 'Tech for Nepal',
     badge: 'Innovation',
-    badgeColor: 'bg-[#003893]',
+    badgeColor: 'bg-secondary',
     description:
       'Harnessing the power of technology to solve Nepal\'s most pressing challenges. This program funds and accelerates tech startups and social ventures founded by Nepali youth, connecting them with investors, mentors, and government partners.',
     features: [
@@ -45,13 +45,13 @@ const PROGRAMS = [
       'Annual Demo Day for investors',
     ],
     image: '/img/hero_2.webp',
-    accentColor: 'text-[#003893]',
-    borderColor: 'border-[#8B0000]',
+    accentColor: 'text-secondary',
+    borderColor: 'border-maroon',
   },
   {
     title: 'Community Connect',
     badge: 'Community',
-    badgeColor: 'bg-[#D4AF37]',
+    badgeColor: 'bg-gold',
     description:
       'Building vibrant local GYAN chapters in cities with large Nepali diaspora populations. Community Connect organizes monthly meetups, cultural events, and professional networking nights to keep the community engaged, informed, and inspired.',
     features: [
@@ -61,8 +61,8 @@ const PROGRAMS = [
       'Community service initiatives',
     ],
     image: '/img/insight.png',
-    accentColor: 'text-[#D4AF37]',
-    borderColor: 'border-[#8B0000]',
+    accentColor: 'text-gold',
+    borderColor: 'border-maroon',
   },
 ]
 
@@ -144,7 +144,7 @@ export default function ProgramsPage() {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
               href="/auth/register"
-              className="bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-10 py-5 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all"
+              className="bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-10 py-5 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all"
             >
               Join GYAN
             </Link>

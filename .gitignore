@@ -24,6 +24,7 @@ dist/
 .env
 .env.*
 !.env.example
+!.env.local.example
 
 # ── Vercel ────────────────────────────────────────────────
 .vercel/
@@ -51,6 +52,7 @@ Desktop.ini
 # ── IDE / Editor Files ───────────────────────────────────
 .vscode/
 .idea/
+.claude/
 *.swp
 *.swo
 *~
@@ -74,3 +76,9 @@ vendor/
 security_vulnerability.md
 test-bugs-fix.md
 prompt for security
+PRE_DEPLOYMENT_CHECKLIST.md
+PRE_PRODUCTION_CHECKLIST.md
+supabase-schema.md
+
+# ── MCP Config (may contain secrets) ─────────────────
+.mcp.json

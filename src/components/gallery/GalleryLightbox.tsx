@@ -62,7 +62,7 @@ export default function GalleryLightbox({ images }: GalleryLightboxProps) {
             <button
               key={img.id}
               onClick={() => setSelectedIndex(globalIdx)}
-              className="relative aspect-[4/5] overflow-hidden rounded-xl group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#DC143C]"
+              className="relative aspect-[4/5] overflow-hidden rounded-xl group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <Image
                 src={img.image_url}
@@ -89,7 +89,7 @@ export default function GalleryLightbox({ images }: GalleryLightboxProps) {
           <button
             onClick={() => setPage(p => Math.max(1, p - 1))}
             disabled={page === 1}
-            className="px-4 py-2 text-xs font-black uppercase tracking-widest rounded-xl border border-gray-200 text-gray-500 hover:border-[#DC143C] hover:text-[#DC143C] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="px-4 py-2 text-xs font-black uppercase tracking-widest rounded-xl border border-gray-200 text-gray-500 hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             Prev
           </button>
@@ -99,8 +99,8 @@ export default function GalleryLightbox({ images }: GalleryLightboxProps) {
               onClick={() => setPage(p)}
               className={`w-10 h-10 text-xs font-black rounded-xl transition-colors ${
                 p === page
-                  ? 'bg-[#4169E1] text-white'
-                  : 'border border-gray-200 text-gray-500 hover:border-[#4169E1] hover:text-[#4169E1]'
+                  ? 'bg-royal text-white'
+                  : 'border border-gray-200 text-gray-500 hover:border-royal hover:text-royal'
               }`}
             >
               {p}
@@ -109,7 +109,7 @@ export default function GalleryLightbox({ images }: GalleryLightboxProps) {
           <button
             onClick={() => setPage(p => Math.min(totalPages, p + 1))}
             disabled={page === totalPages}
-            className="px-4 py-2 text-xs font-black uppercase tracking-widest rounded-xl border border-gray-200 text-gray-500 hover:border-[#DC143C] hover:text-[#DC143C] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="px-4 py-2 text-xs font-black uppercase tracking-widest rounded-xl border border-gray-200 text-gray-500 hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             Next
           </button>

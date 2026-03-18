@@ -15,13 +15,12 @@ export interface Profile {
   skills: string | null    // Comma-separated
   photo_url: string | null
   social_links: SocialLinks | null  // JSONB
+  email: string
   is_public: boolean
   role: 'user' | 'admin'
   status: 'pending' | 'active' | 'suspended'
   created_at: string
   updated_at: string
-  // Joined from auth.users:
-  email?: string
 }
 
 export interface SocialLinks {
@@ -104,6 +103,7 @@ export interface ContactMessage {
   message: string
   status: 'new' | 'read' | 'replied'
   created_at: string
+  user_id: string | null  // UUID — references auth.users.id, null for anonymous visitors
 }
 
 // ─── Vision 2035 ───────────────────────────────────────────────────────────

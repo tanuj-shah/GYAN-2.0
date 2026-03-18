@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
 import { useAuthStore } from '@/store/authStore'
+import { isValidHttpUrl } from '@/lib/utils'
 import type { Profile } from '@/types'
 
 interface ProfileEditFormProps {
@@ -80,6 +81,20 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
         photoUrl = urlData.publicUrl
       }
 
+      // Validate social URLs (reject javascript:, data:, etc.)
+      const socialFields = [
+        { key: 'facebook', value: form.facebook },
+        { key: 'linkedin', value: form.linkedin },
+        { key: 'twitter', value: form.twitter },
+      ]
+      for (const { key, value } of socialFields) {
+        if (value.trim() && !isValidHttpUrl(value.trim())) {
+          setFlash({ type: 'error', message: `Invalid URL for ${key}. Please enter a valid http:// or https:// URL.` })
+          setIsLoading(false)
+          return
+        }
+      }
+
       // POST to API route
       const res = await fetch('/api/profile/update', {
         method: 'POST',
@@ -115,7 +130,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
     }
   }
 
-  const inputClass = 'block w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm'
+  const inputClass = 'block w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm'
   const labelClass = 'block text-xs font-bold text-gray-700 uppercase tracking-widest mb-2'
 
   return (
@@ -125,7 +140,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
       <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden mb-6">
         <div className="px-8 py-5 border-b border-gray-50 flex items-center gap-3">
           <div className="w-10 h-10 bg-red-50 rounded-2xl flex items-center justify-center">
-            <svg className="w-5 h-5 text-[#DC143C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
           </div>
@@ -170,9 +185,9 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
               <div className="relative">
                 {photoPreview ? (
                   <Image src={photoPreview} alt="Profile" width={80} height={80}
-                    className="w-20 h-20 rounded-2xl object-cover ring-2 ring-[#DC143C]/20" />
+                    className="w-20 h-20 rounded-2xl object-cover ring-2 ring-primary/20" />
                 ) : (
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#DC143C] to-[#8B0000] flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-maroon flex items-center justify-center">
                     <span className="text-white font-black text-2xl">
                       {form.full_name.charAt(0).toUpperCase() || 'G'}
                     </span>
@@ -183,7 +198,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
                 <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp"
                   onChange={handlePhotoChange} className="hidden" />
                 <button type="button" onClick={() => photoInputRef.current?.click()}
-                  className="px-6 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-700 hover:border-[#DC143C] hover:text-[#DC143C] transition-all">
+                  className="px-6 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-700 hover:border-primary hover:text-primary transition-all">
                   Change Photo
                 </button>
                 <p className="text-xs text-gray-400 mt-1.5">JPG, PNG or WebP — Max 2MB</p>
@@ -197,7 +212,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
       <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden mb-6">
         <div className="px-8 py-5 border-b border-gray-50 flex items-center gap-3">
           <div className="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center">
-            <svg className="w-5 h-5 text-[#003893]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
@@ -240,7 +255,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
             <div className="relative">
               <textarea id="bio" rows={3} maxLength={100} value={form.bio}
                 onChange={e => { setForm(f => ({ ...f, bio: e.target.value })); setBioLength(e.target.value.length) }}
-                className="block w-full px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#DC143C]/20 focus:border-[#DC143C] transition-all text-sm resize-none"
+                className="block w-full px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm resize-none"
                 placeholder="A short bio about yourself (max 100 characters)" />
               <span className="absolute bottom-3 right-4 text-xs text-gray-400">{bioLength}/100</span>
             </div>
@@ -297,7 +312,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
             <div className="relative">
               <input type="checkbox" className="sr-only peer" checked={form.is_public}
                 onChange={e => setForm(f => ({ ...f, is_public: e.target.checked }))} />
-              <div className="w-12 h-6 bg-gray-200 peer-checked:bg-[#DC143C] rounded-full transition-colors" />
+              <div className="w-12 h-6 bg-gray-200 peer-checked:bg-primary rounded-full transition-colors" />
               <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6 shadow" />
             </div>
             <div>
@@ -311,7 +326,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
       {/* ── Actions ─────────────────────────────────────────── */}
       <div className="flex gap-4">
         <button type="submit" disabled={isLoading}
-          className="flex items-center gap-2 bg-[#DC143C] hover:bg-red-700 disabled:opacity-60 text-white font-black uppercase tracking-widest text-xs px-10 py-4 rounded-2xl shadow-lg transition-all">
+          className="flex items-center gap-2 bg-primary hover:bg-red-700 disabled:opacity-60 text-white font-black uppercase tracking-widest text-xs px-10 py-4 rounded-2xl shadow-lg transition-all">
           {isLoading ? (
             <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />

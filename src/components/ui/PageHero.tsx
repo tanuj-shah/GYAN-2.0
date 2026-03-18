@@ -52,11 +52,11 @@ export default function PageHero({ badge, title, subtitle }: PageHeroProps) {
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         {badge && (
           <div className="inline-flex items-center justify-center space-x-2 mb-6">
-            <div className="h-px w-8 bg-[#DC143C]" />
-            <span className="text-xs font-black text-[#DC143C] uppercase tracking-[0.25em]">
+            <div className="h-px w-8 bg-primary" />
+            <span className="text-xs font-black text-primary uppercase tracking-[0.25em]">
               {badge}
             </span>
-            <div className="h-px w-8 bg-[#DC143C]" />
+            <div className="h-px w-8 bg-primary" />
           </div>
         )}
         <h1 className="text-4xl md:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-6">

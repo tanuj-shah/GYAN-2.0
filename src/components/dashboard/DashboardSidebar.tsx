@@ -85,10 +85,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               alt={user.full_name}
               width={52}
               height={52}
-              className="w-[52px] h-[52px] rounded-2xl object-cover ring-2 ring-[#DC143C]/20"
+              className="w-[52px] h-[52px] rounded-2xl object-cover ring-2 ring-primary/20"
             />
           ) : (
-            <div className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#DC143C] to-[#8B0000] flex items-center justify-center text-white font-black text-lg flex-shrink-0">
+            <div className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-primary to-maroon flex items-center justify-center text-white font-black text-lg flex-shrink-0">
               {initials}
             </div>
           )}
@@ -113,7 +113,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               href={href}
               className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-200 ${
                 isActive
-                  ? 'bg-[#DC143C] text-white shadow-[0_4px_12px_rgba(220,20,60,0.3)]'
+                  ? 'bg-primary text-white shadow-[0_4px_12px_rgba(220,20,60,0.3)]'
                   : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
               }`}
             >
@@ -139,7 +139,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
         </Link>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-red-50 hover:text-[#DC143C] transition-all text-left"
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-red-50 hover:text-primary transition-all text-left"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

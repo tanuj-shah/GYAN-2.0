@@ -1,50 +1,11 @@
 /**
- * Email service using Resend.
- * Replaces: includes/mail.php → sendEmail() wrapper
- * SMTP credentials replaced by RESEND_API_KEY environment variable.
- *
- * Usage: await sendEmail({ to, subject, html })
+ * Email Templates — GYAN 2.0
+ * Provides HTML email templates used by server-side API routes.
+ * Actual email sending is handled directly by API routes via /api/email/send.
  */
 
 import { sanitize } from '@/lib/utils'
-
-interface SendEmailOptions {
-  to: string
-  subject: string
-  html: string
-  from?: string
-}
-
-interface EmailResult {
-  success: boolean
-  message: string
-  id?: string
-}
-
-/**
- * Send an email via the /api/email/send Next.js API route.
- * This keeps the Resend API key server-side only.
- *
- * Replaces: sendEmail($to, $subject, $body) in includes/mail.php
- */
-export async function sendEmail(options: SendEmailOptions): Promise<EmailResult> {
-  try {
-    const response = await fetch('/api/email/send', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-internal-secret': process.env.INTERNAL_API_SECRET || '',
-      },
-      body: JSON.stringify(options),
-    })
-
-    const data = await response.json()
-    return data
-  } catch (error) {
-    console.error('Email send error:', error)
-    return { success: false, message: 'Failed to send email' }
-  }
-}
+import { ORG_EMAIL } from '@/lib/constants'
 
 // ─── Email Templates ───────────────────────────────────────────────────────
 
@@ -75,7 +36,7 @@ export function getOtpEmailHtml(otpCode: string, name: string): string {
         </div>
         <div style="background: #f8f8f8; padding: 20px 30px; text-align: center; border-top: 1px solid #eee;">
           <p style="margin: 0; color: #aaa; font-size: 12px;">© 2026 GYAN — Global Youth Alliance for Nepal</p>
-          <p style="margin: 4px 0 0; color: #aaa; font-size: 12px;">gyan@ird.com.np</p>
+          <p style="margin: 4px 0 0; color: #aaa; font-size: 12px;">${ORG_EMAIL}</p>
         </div>
       </div>
     </body>

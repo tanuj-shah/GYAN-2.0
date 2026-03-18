@@ -19,7 +19,7 @@ const PRINCIPLES = [
     title: 'Unity',
     description:
       'We believe the collective strength of Nepali youth across the globe is our greatest asset. By uniting under one vision, we amplify our impact and voice.',
-    color: 'text-[#DC143C]',
+    color: 'text-primary',
     border: 'border-red-100',
     bg: 'bg-red-50',
     icon: (
@@ -34,7 +34,7 @@ const PRINCIPLES = [
     title: 'Inclusive Participation',
     description:
       'GYAN welcomes every Nepali, regardless of background, profession, or location. Our strength comes from the diversity of our members and their unique perspectives.',
-    color: 'text-[#003893]',
+    color: 'text-secondary',
     border: 'border-blue-100',
     bg: 'bg-blue-50',
     icon: (
@@ -105,7 +105,7 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-2">
               {/* Text */}
               <div className="p-8 md:p-20 flex flex-col justify-center">
-                <span className="text-[#DC143C] font-black uppercase tracking-widest text-xs mb-4 block">
+                <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">
                   Born from a Vision
                 </span>
                 <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter mb-8">
@@ -130,7 +130,7 @@ export default function AboutPage() {
                     'Amplifying the voice of young Nepalis on global stages',
                   ].map(item => (
                     <li key={item} className="flex items-start gap-3 text-gray-700 text-sm font-medium">
-                      <span className="mt-0.5 w-5 h-5 flex-shrink-0 bg-[#DC143C] rounded-full flex items-center justify-center">
+                      <span className="mt-0.5 w-5 h-5 flex-shrink-0 bg-primary rounded-full flex items-center justify-center">
                         <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
@@ -153,7 +153,7 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
                 {/* Stat badge */}
                 <div className="absolute bottom-6 left-6 bg-white rounded-2xl p-6 shadow-xl border border-gray-100">
-                  <div className="text-4xl font-black text-[#DC143C]">200+</div>
+                  <div className="text-4xl font-black text-primary">200+</div>
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Global Members</div>
                 </div>
               </div>
@@ -166,12 +166,12 @@ export default function AboutPage() {
       <section className="py-16 md:py-32 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <span className="text-[#003893] font-black uppercase tracking-widest text-xs mb-4 block">What Drives Us</span>
+            <span className="text-secondary font-black uppercase tracking-widest text-xs mb-4 block">What Drives Us</span>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Our Principles</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-10">
             {PRINCIPLES.map(({ title, description, color, border, bg, icon }) => (
-              <div key={title} className="bg-white p-10 rounded-[2.5rem] shadow-sm border-[3px] border-[#8B0000] hover:shadow-xl transition-all duration-500 group">
+              <div key={title} className="bg-white p-10 rounded-[2.5rem] shadow-sm border-[3px] border-maroon hover:shadow-xl transition-all duration-500 group">
                 <div className={`w-16 h-16 ${bg} border ${border} ${color} rounded-2xl flex items-center justify-center mb-8 transition-all duration-500`}>
                   <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     {icon}
@@ -189,13 +189,13 @@ export default function AboutPage() {
       <section className="py-16 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <span className="text-[#D4AF37] font-black uppercase tracking-widest text-xs mb-4 block">The People Behind GYAN</span>
+            <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">The People Behind GYAN</span>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Leadership Team</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-10">
             {TEAM.map(({ name, role, bio, image }) => (
               <div key={name} className="group text-center">
-                <div className="relative w-48 h-48 mx-auto mb-6 rounded-[2rem] overflow-hidden shadow-lg border-4 border-white ring-2 ring-[#8B0000]">
+                <div className="relative w-48 h-48 mx-auto mb-6 rounded-[2rem] overflow-hidden shadow-lg border-4 border-white ring-2 ring-maroon">
                   <Image
                     src={image}
                     alt={name}
@@ -204,7 +204,7 @@ export default function AboutPage() {
                   />
                 </div>
                 <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight">{name}</h3>
-                <span className="text-xs font-black text-[#DC143C] uppercase tracking-widest block mt-1 mb-3">{role}</span>
+                <span className="text-xs font-black text-primary uppercase tracking-widest block mt-1 mb-3">{role}</span>
                 <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">{bio}</p>
               </div>
             ))}

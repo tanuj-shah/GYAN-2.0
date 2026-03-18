@@ -37,7 +37,7 @@ export default async function AdminGalleryEventPage({ params }: Props) {
       <div className="mb-6">
         <Link
           href="/admin/gallery"
-          className="inline-flex items-center gap-2 text-xs font-black text-[#003893] hover:text-blue-800 uppercase tracking-widest transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-black text-secondary hover:text-blue-800 uppercase tracking-widest transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -49,13 +49,13 @@ export default async function AdminGalleryEventPage({ params }: Props) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8">
         <div>
-          <p className="text-xs font-black text-[#003893] uppercase tracking-widest mb-2">Admin Panel</p>
+          <p className="text-xs font-black text-secondary uppercase tracking-widest mb-2">Admin Panel</p>
           <h1 className="text-3xl font-black text-gray-900">Manage Photos</h1>
           <p className="text-gray-500 mt-1 font-medium">{event.title}</p>
         </div>
         <Link
           href={`/admin/gallery/upload?event_id=${event.id}`}
-          className="inline-flex items-center gap-2 px-5 py-3 bg-[#003893] hover:bg-blue-900 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors w-fit"
+          className="inline-flex items-center gap-2 px-5 py-3 bg-secondary hover:bg-blue-900 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors w-fit"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

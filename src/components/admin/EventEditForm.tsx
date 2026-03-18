@@ -84,7 +84,7 @@ export default function EventEditForm({ event }: EventEditFormProps) {
     }
   }
 
-  const inputCls = 'w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#003893]/20 focus:border-[#003893] transition-all bg-gray-50 focus:bg-white'
+  const inputCls = 'w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all bg-gray-50 focus:bg-white'
   const labelCls = 'block text-xs font-black text-gray-700 uppercase tracking-widest mb-2'
 
   return (
@@ -126,14 +126,14 @@ export default function EventEditForm({ event }: EventEditFormProps) {
             <div className="relative">
               <input type="checkbox" checked={registrationEnabled}
                 onChange={e => setRegistrationEnabled(e.target.checked)} className="sr-only peer" />
-              <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#003893]" />
+              <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary" />
             </div>
             <span className="text-sm font-bold text-gray-700">Enable Registration</span>
           </label>
         </div>
 
         {registrationEnabled && (
-          <div className="space-y-4 pl-4 border-l-2 border-[#003893]/20">
+          <div className="space-y-4 pl-4 border-l-2 border-secondary/20">
             <div>
               <label className={labelCls}>Registration URL *</label>
               <input type="url" value={registrationUrl} onChange={e => setRegistrationUrl(e.target.value)}
@@ -176,7 +176,7 @@ export default function EventEditForm({ event }: EventEditFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="flex-1 bg-[#003893] hover:bg-[#002060] text-white font-black text-sm uppercase tracking-widest py-3 rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+            className="flex-1 bg-secondary hover:bg-navy text-white font-black text-sm uppercase tracking-widest py-3 rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {submitting ? (
               <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">

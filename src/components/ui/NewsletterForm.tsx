@@ -6,6 +6,8 @@
  */
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { useAuthStore } from '@/store/authStore'
 
 interface Props {
   inputClassName?: string
@@ -14,9 +16,19 @@ interface Props {
 }
 
 export default function NewsletterForm({ className, inputClassName, buttonClassName }: Props) {
+  const { user } = useAuthStore()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState('')
+
+  // Members only — show login prompt if not authenticated
+  if (!user) {
+    return (
+      <p className={`text-sm text-gray-400 ${className ?? ''}`}>
+        <Link href="/auth/login" className="text-primary hover:underline">Log in</Link> to subscribe to the newsletter.
+      </p>
+    )
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -59,12 +71,12 @@ export default function NewsletterForm({ className, inputClassName, buttonClassN
           placeholder="your.email@example.com"
           disabled={status === 'loading'}
           required
-          className={inputClassName ?? 'flex-1 px-5 py-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-[#DC143C] text-sm disabled:opacity-60'}
+          className={inputClassName ?? 'flex-1 px-5 py-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-primary text-sm disabled:opacity-60'}
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className={buttonClassName ?? 'bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed'}
+          className={buttonClassName ?? 'bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed'}
         >
           {status === 'loading' ? (
             <svg className="w-4 h-4 animate-spin mx-auto" fill="none" viewBox="0 0 24 24">

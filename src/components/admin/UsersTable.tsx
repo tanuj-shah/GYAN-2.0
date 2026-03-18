@@ -99,7 +99,7 @@ export default function UsersTable({ users: initialUsers }: UsersTableProps) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={user.photo_url} alt={user.full_name} className="w-9 h-9 rounded-xl object-cover" />
                     ) : (
-                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#003893] to-[#002060] flex items-center justify-center text-white text-xs font-black">
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-secondary to-navy flex items-center justify-center text-white text-xs font-black">
                         {user.full_name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'U'}
                       </div>
                     )}
@@ -111,7 +111,7 @@ export default function UsersTable({ users: initialUsers }: UsersTableProps) {
                 </td>
                 {/* Role */}
                 <td className="px-6 py-4">
-                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${user.role === 'admin' ? 'bg-[#003893]/10 text-[#003893]' : 'bg-gray-100 text-gray-600'}`}>
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${user.role === 'admin' ? 'bg-secondary/10 text-secondary' : 'bg-gray-100 text-gray-600'}`}>
                     {user.role === 'admin' && (
                       <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />

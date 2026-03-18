@@ -7,19 +7,14 @@
  */
 
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Pagination, Autoplay } from 'swiper/modules'
 import Image from 'next/image'
 import Link from 'next/link'
 import 'swiper/css'
-import 'swiper/css/pagination'
 
 export default function HeroSwiper() {
   return (
     <div className="relative bg-black h-[100dvh] w-full overflow-hidden">
       <Swiper
-        modules={[Pagination, Autoplay]}
-        pagination={{ clickable: true, el: '.swiper-pagination' }}
-        autoplay={{ delay: 6000, disableOnInteraction: false }}
         loop={false}
         className="h-full w-full"
       >
@@ -40,7 +35,7 @@ export default function HeroSwiper() {
 
           {/* Content */}
           <div className="relative z-30 h-full flex flex-col justify-center items-center px-8 text-center max-w-7xl mx-auto">
-            <span className="text-white font-black tracking-[0.4em] text-xs md:text-sm bg-[#003893] px-4 py-1 md:px-6 md:py-2 rounded-full border border-white/10 mb-6 md:mb-12 block w-fit mx-auto">
+            <span className="text-white font-black tracking-[0.4em] text-xs md:text-sm bg-secondary px-4 py-1 md:px-6 md:py-2 rounded-full border border-white/10 mb-6 md:mb-12 block w-fit mx-auto">
               A Global Movement
             </span>
 
@@ -58,7 +53,7 @@ export default function HeroSwiper() {
             <div className="flex flex-col sm:flex-row gap-6">
               <Link
                 href="/auth/register"
-                className="bg-[#DC143C] hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-10 py-5 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all transform active:scale-95"
+                className="bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-10 py-5 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all transform active:scale-95"
               >
                 Join the Movement
               </Link>
@@ -73,8 +68,6 @@ export default function HeroSwiper() {
         </SwiperSlide>
       </Swiper>
 
-      {/* Pagination dots */}
-      <div className="swiper-pagination !bottom-12" />
     </div>
   )
 }

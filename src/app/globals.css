@@ -15,10 +15,15 @@
   --color-primary-light: #FF4D6D;
   --color-secondary-dark: #002866;
   --color-secondary-light: #1F57B3;
+  --color-royal: #4169E1;
+  --color-maroon: #8B0000;
+  --color-navy: #002060;
+  --color-donate: #d62828;
+  --color-donate-dark: #b52222;
   --color-accent: #059669;
   --color-accent-light: #34D399;
-  --font-sans: 'Comic Sans MS', 'Comic Sans', cursive;
-  --font-display: 'Comic Sans MS', 'Comic Sans', cursive;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-heading: 'Times New Roman', Times, serif;
 }
@@ -39,13 +44,13 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+  font-family: var(--font-sans);
   color: var(--charcoal);
   background-color: transparent;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+  font-family: var(--font-display);
 }
 
 .font-serif { font-family: "Playfair Display", Georgia, serif; }

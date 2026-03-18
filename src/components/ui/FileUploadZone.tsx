@@ -37,12 +37,32 @@ export default function FileUploadZone({
 
   const maxSizeBytes = maxSizeMB * 1024 * 1024
 
+  // Parse the accept prop into a list of allowed MIME types and extensions
+  // for validating drag-and-drop files (file picker enforces accept natively)
+  const isAcceptedType = useCallback((file: File): boolean => {
+    if (!accept) return true
+    const acceptItems = accept.split(',').map(s => s.trim().toLowerCase())
+    for (const item of acceptItems) {
+      // Wildcard MIME type (e.g., "image/*")
+      if (item.endsWith('/*') && file.type.startsWith(item.replace('/*', '/'))) return true
+      // Exact MIME type (e.g., "application/pdf")
+      if (item.includes('/') && file.type === item) return true
+      // File extension (e.g., ".pdf", ".xlsx")
+      if (item.startsWith('.') && file.name.toLowerCase().endsWith(item)) return true
+    }
+    return false
+  }, [accept])
+
   const processFiles = useCallback((newFiles: FileList | null) => {
     if (!newFiles || newFiles.length === 0) return
     const validFiles: File[] = []
     const newErrors: string[] = []
 
     Array.from(newFiles).forEach(file => {
+      if (!isAcceptedType(file)) {
+        newErrors.push(`"${file.name}" is not an accepted file type`)
+        return
+      }
       if (file.size > maxSizeBytes) {
         newErrors.push(`"${file.name}" exceeds ${maxSizeMB}MB limit`)
         return
@@ -63,7 +83,7 @@ export default function FileUploadZone({
       reader.onload = e => setPreviewUrl(e.target?.result as string)
       reader.readAsDataURL(validFiles[0])
     }
-  }, [files, maxSizeBytes, maxSizeMB, multiple, onFilesChange, preview])
+  }, [files, maxSizeBytes, maxSizeMB, multiple, onFilesChange, preview, isAcceptedType])
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault()
@@ -96,8 +116,8 @@ export default function FileUploadZone({
         onDrop={handleDrop}
         className={`relative border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 ${
           isDragging
-            ? 'border-[#DC143C] bg-red-50'
-            : 'border-gray-200 hover:border-[#DC143C] hover:bg-gray-50'
+            ? 'border-primary bg-red-50'
+            : 'border-gray-200 hover:border-primary hover:bg-gray-50'
         }`}
       >
         <input
@@ -147,7 +167,7 @@ export default function FileUploadZone({
           {files.map((file, i) => (
             <li key={i} className="flex items-center justify-between gap-3 px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-100">
               <div className="flex items-center gap-2 min-w-0">
-                <svg className="w-4 h-4 text-[#DC143C] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <span className="text-sm text-gray-700 font-medium truncate">{file.name}</span>
@@ -172,7 +192,7 @@ export default function FileUploadZone({
       {!multiple && !preview && files.length > 0 && (
         <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-100">
           <div className="flex items-center gap-2 min-w-0">
-            <svg className="w-4 h-4 text-[#DC143C] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <span className="text-sm text-gray-700 font-medium truncate">{files[0].name}</span>

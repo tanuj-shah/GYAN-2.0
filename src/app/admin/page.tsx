@@ -23,7 +23,7 @@ export default async function AdminDashboardPage() {
   const supabase = await createClient()
 
   const [membersRes, eventsRes, blogsRes, messagesRes, recentUsersRes, recentBlogsRes, recentMsgsRes] = await Promise.all([
-    supabase.from('profiles').select('id', { count: 'exact', head: true }),
+    supabase.from('profiles').select('user_id', { count: 'exact', head: true }),
     supabase.from('events').select('id', { count: 'exact', head: true }).eq('event_status', 'upcoming'),
     supabase.from('blogs').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     supabase.from('contact_messages').select('id', { count: 'exact', head: true }).eq('status', 'new'),
@@ -72,7 +72,7 @@ export default async function AdminDashboardPage() {
     <div className="p-6 md:p-10 max-w-6xl mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <p className="text-xs font-black text-[#003893] uppercase tracking-widest mb-2">Admin Panel</p>
+        <p className="text-xs font-black text-secondary uppercase tracking-widest mb-2">Admin Panel</p>
         <h1 className="text-3xl font-black text-gray-900">Dashboard Overview</h1>
         <p className="text-gray-500 mt-1 font-medium">Platform health at a glance.</p>
       </div>

@@ -146,7 +146,7 @@ export default function ProposalForm({ userId }: Props) {
         {/* Title */}
         <div>
           <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">
-            Proposal Title <span className="text-[#DC143C]">*</span>
+            Proposal Title <span className="text-primary">*</span>
           </label>
           <input
             type="text"
@@ -154,7 +154,7 @@ export default function ProposalForm({ userId }: Props) {
             onChange={e => setTitle(e.target.value)}
             placeholder="A clear, concise title..."
             maxLength={255}
-            className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-900 font-semibold placeholder-gray-300 transition-colors"
+            className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-900 font-semibold placeholder-gray-300 transition-colors"
             required
           />
         </div>
@@ -164,12 +164,12 @@ export default function ProposalForm({ userId }: Props) {
           {/* Category */}
           <div>
             <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">
-              Category <span className="text-[#DC143C]">*</span>
+              Category <span className="text-primary">*</span>
             </label>
             <select
               value={category}
               onChange={e => setCategory(e.target.value as ProposalCategory)}
-              className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-700 bg-white transition-colors"
+              className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-700 bg-white transition-colors"
               required
             >
               <option value="">Select category...</option>
@@ -183,7 +183,7 @@ export default function ProposalForm({ userId }: Props) {
                 value={otherCategory}
                 onChange={e => setOtherCategory(e.target.value)}
                 placeholder="Specify category..."
-                className="mt-2 w-full px-4 py-2 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-700 placeholder-gray-300 text-sm transition-colors"
+                className="mt-2 w-full px-4 py-2 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-700 placeholder-gray-300 text-sm transition-colors"
               />
             )}
           </div>
@@ -191,12 +191,12 @@ export default function ProposalForm({ userId }: Props) {
           {/* Delegation */}
           <div>
             <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">
-              Target Delegation <span className="text-[#DC143C]">*</span>
+              Target Delegation <span className="text-primary">*</span>
             </label>
             <select
               value={delegation}
               onChange={e => setDelegation(e.target.value as ProposalDelegation)}
-              className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-700 bg-white transition-colors"
+              className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-700 bg-white transition-colors"
               required
             >
               <option value="">Select delegation...</option>
@@ -210,7 +210,7 @@ export default function ProposalForm({ userId }: Props) {
                 value={otherDelegation}
                 onChange={e => setOtherDelegation(e.target.value)}
                 placeholder="Specify delegation..."
-                className="mt-2 w-full px-4 py-2 rounded-xl border-2 border-gray-100 focus:border-[#DC143C] focus:outline-none text-gray-700 placeholder-gray-300 text-sm transition-colors"
+                className="mt-2 w-full px-4 py-2 rounded-xl border-2 border-gray-100 focus:border-primary focus:outline-none text-gray-700 placeholder-gray-300 text-sm transition-colors"
               />
             )}
           </div>
@@ -219,7 +219,7 @@ export default function ProposalForm({ userId }: Props) {
         {/* Priority */}
         <div>
           <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-3">
-            Priority Level <span className="text-[#DC143C]">*</span>
+            Priority Level <span className="text-primary">*</span>
           </label>
           <div className="flex gap-3">
             {PRIORITIES.map(p => (
@@ -247,7 +247,7 @@ export default function ProposalForm({ userId }: Props) {
         {/* Proposal Content */}
         <div>
           <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">
-            Proposal Text <span className="text-[#DC143C]">*</span>
+            Proposal Text <span className="text-primary">*</span>
           </label>
           <TipTapEditor
             content={content}
@@ -284,7 +284,7 @@ export default function ProposalForm({ userId }: Props) {
           <button
             type="submit"
             disabled={submitting || wordCount > MAX_WORDS}
-            className="px-8 py-3 bg-[#003893] text-white font-black uppercase tracking-widest text-xs rounded-xl hover:bg-blue-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            className="px-8 py-3 bg-secondary text-white font-black uppercase tracking-widest text-xs rounded-xl hover:bg-blue-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
           >
             {submitting ? (
               <>
