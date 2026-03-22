@@ -8,7 +8,7 @@ import { countWords, isSupabaseStorageUrl } from '@/lib/utils'
 import { rateLimit } from '@/lib/rate-limit'
 import { NextResponse } from 'next/server'
 import { logRouteError } from '@/lib/logger'
-import DOMPurify from 'isomorphic-dompurify'
+import { sanitizeHtml } from '@/lib/sanitize'
 import { z } from 'zod'
 import type { ProposalCategory, ProposalDelegation } from '@/types'
 
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
     }
 
     // Sanitize HTML content before storage to prevent XSS
-    const safeProposalText = DOMPurify.sanitize(proposal_text)
+    const safeProposalText = sanitizeHtml(proposal_text)
 
     // Validate attachment objects to prevent SSRF / open-redirect
     if (attachments && Array.isArray(attachments)) {

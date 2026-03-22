@@ -6,7 +6,7 @@
  */
 
 import { useState, useMemo } from 'react'
-import DOMPurify from 'isomorphic-dompurify'
+import DOMPurify from 'dompurify'
 import { useAuthStore } from '@/store/authStore'
 import { formatDate, timeAgo } from '@/lib/utils'
 import type { VisionProposal, ProposalStatus } from '@/types'

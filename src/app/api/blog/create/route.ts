@@ -8,7 +8,7 @@ import { slugify, isSupabaseStorageUrl, hasAllowedImageExtension } from '@/lib/u
 import { rateLimit } from '@/lib/rate-limit'
 import { NextResponse } from 'next/server'
 import { logRouteError } from '@/lib/logger'
-import DOMPurify from 'isomorphic-dompurify'
+import { sanitizeHtml } from '@/lib/sanitize'
 import { z } from 'zod'
 
 const BlogCreateSchema = z.object({
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     }
 
     // Sanitize HTML content to strip XSS vectors
-    const safeContent = DOMPurify.sanitize(content)
+    const safeContent = sanitizeHtml(content)
 
     // Generate unique slug
     const slug = `${slugify(title.trim())}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`

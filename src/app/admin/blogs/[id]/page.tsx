@@ -6,7 +6,7 @@
 
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { notFound } from 'next/navigation'
-import DOMPurify from 'isomorphic-dompurify'
+import { sanitizeHtml } from '@/lib/sanitize'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
@@ -144,7 +144,7 @@ export default async function AdminBlogPreviewPage({ params }: Props) {
             prose-a:text-primary prose-a:no-underline hover:prose-a:underline
             prose-strong:text-gray-900 prose-blockquote:border-primary
             prose-img:rounded-2xl prose-code:text-primary prose-code:bg-red-50 prose-code:px-1 prose-code:rounded"
-          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(blog.content) }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.content) }}
         />
       </div>
     </div>

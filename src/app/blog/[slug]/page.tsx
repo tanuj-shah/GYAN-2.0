@@ -7,7 +7,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import ReadingProgress from '@/components/blog/ReadingProgress'
-import DOMPurify from 'isomorphic-dompurify'
+import { sanitizeHtml } from '@/lib/sanitize'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -165,7 +165,7 @@ export default async function BlogViewPage({ params }: Props) {
               prose-a:text-primary prose-a:no-underline hover:prose-a:underline
               prose-strong:text-gray-900 prose-blockquote:border-primary prose-blockquote:text-gray-600
               prose-img:rounded-2xl prose-code:text-primary prose-code:bg-red-50 prose-code:px-1 prose-code:rounded"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(blog.content) }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.content) }}
           />
 
           {/* ── Author Bio Box ──────────────────────────────── */}
