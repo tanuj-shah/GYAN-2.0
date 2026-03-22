@@ -9,6 +9,7 @@ import { rateLimit } from '@/lib/rate-limit'
 import { NextResponse } from 'next/server'
 import { logRouteError } from '@/lib/logger'
 import DOMPurify from 'isomorphic-dompurify'
+import { z } from 'zod'
 import type { ProposalCategory, ProposalDelegation } from '@/types'
 
 const MAX_WORDS = 600
@@ -28,6 +29,23 @@ const VALID_DELEGATIONS: ProposalDelegation[] = [
   'Local Level',
   'Other',
 ]
+const VisionSubmitSchema = z.object({
+  title: z.string().min(1, 'Title is required.'),
+  category: z.enum(VALID_CATEGORIES as [ProposalCategory, ...ProposalCategory[]], {
+    message: 'Invalid or missing category.',
+  }),
+  other_category: z.string().optional().nullable(),
+  delegation: z.enum(VALID_DELEGATIONS as [ProposalDelegation, ...ProposalDelegation[]], {
+    message: 'Invalid or missing target delegation.',
+  }),
+  other_delegation: z.string().optional().nullable(),
+  priority: z.enum(['Low', 'Medium', 'High'] as const, {
+    message: 'Invalid priority.',
+  }),
+  proposal_text: z.string().min(1, 'Proposal text is required.'),
+  attachments: z.array(z.record(z.string(), z.unknown())).optional().nullable(),
+})
+
 const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024 // 10 MB
 const ALLOWED_ATTACHMENT_MIMES = [
   'application/pdf',
@@ -51,6 +69,12 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
+
+    // ── Validate required fields with Zod ────────────────────────
+    const parseResult = VisionSubmitSchema.safeParse(body)
+    if (!parseResult.success) {
+      return NextResponse.json({ success: false, message: parseResult.error.issues[0].message }, { status: 400 })
+    }
     const {
       title,
       category,
@@ -60,22 +84,10 @@ export async function POST(request: Request) {
       priority,
       proposal_text,
       attachments,
-    } = body
+    } = parseResult.data
 
-    // Validate required fields
-    if (!title?.trim()) {
-      return NextResponse.json({ success: false, message: 'Title is required.' }, { status: 400 })
-    }
-    if (!category || !VALID_CATEGORIES.includes(category)) {
-      return NextResponse.json({ success: false, message: 'Invalid or missing category.' }, { status: 400 })
-    }
-    if (!delegation || !VALID_DELEGATIONS.includes(delegation)) {
-      return NextResponse.json({ success: false, message: 'Invalid or missing target delegation.' }, { status: 400 })
-    }
-    if (!priority || !['Low', 'Medium', 'High'].includes(priority)) {
-      return NextResponse.json({ success: false, message: 'Invalid priority.' }, { status: 400 })
-    }
-    const stripped = proposal_text?.replace(/<[^>]*>/g, '').trim() ?? ''
+    // Check that proposal_text isn't just HTML tags with no content
+    const stripped = proposal_text.replace(/<[^>]*>/g, '').trim()
     if (!stripped) {
       return NextResponse.json({ success: false, message: 'Proposal text is required.' }, { status: 400 })
     }
@@ -127,7 +139,7 @@ export async function POST(request: Request) {
         other_delegation: other_delegation ?? null,
         priority,
         proposal_text: safeProposalText,
-        attachments: attachments && attachments.length > 0 ? attachments : null,
+        attachments: Array.isArray(attachments) && attachments.length > 0 ? attachments : null,
         status: 'Submitted',
       })
       .select('id')

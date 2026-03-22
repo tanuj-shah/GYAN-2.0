@@ -13,6 +13,11 @@ import { logRouteError } from '@/lib/logger'
 import { sanitize } from '@/lib/utils'
 import { getAdminEmails } from '@/lib/supabase-admin'
 import { ORG_EMAIL } from '@/lib/constants'
+import { z } from 'zod'
+
+const NewsletterSchema = z.object({
+  email: z.string().email('Please enter a valid email address.'),
+})
 
 export async function POST(request: Request) {
   try {
@@ -39,18 +44,14 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
-    const { email } = body
 
     // ── Validate ──────────────────────────────────────────────────
-    if (!email?.trim()) {
-      return NextResponse.json({ success: false, message: 'Email address is required.' }, { status: 400 })
+    const parseResult = NewsletterSchema.safeParse(body)
+    if (!parseResult.success) {
+      return NextResponse.json({ success: false, message: parseResult.error.issues[0].message }, { status: 400 })
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      return NextResponse.json({ success: false, message: 'Please enter a valid email address.' }, { status: 400 })
-    }
-
-    const normalizedEmail = email.trim().toLowerCase()
+    const normalizedEmail = parseResult.data.email.trim().toLowerCase()
 
     // ── Try to store in newsletter_subscribers table ───────────────
     const { error: dbError } = await supabase
@@ -64,7 +65,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ success: true, message: "You're already subscribed! We'll keep you updated." })
       }
       // Table doesn't exist or other DB error — fall back to email notification
-      console.warn('Newsletter DB error (table may not exist yet):', dbError.code, dbError.message)
+      logRouteError('newsletter DB (falling back to email)', dbError)
       try {
         const adminEmails = await getAdminEmails()
         const notifyTo = adminEmails.length > 0 ? adminEmails.join(', ') : ORG_EMAIL

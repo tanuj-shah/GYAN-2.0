@@ -30,17 +30,22 @@ const PRIORITY_STYLES: Record<string, string> = {
 export default function ProposalsHistory({ userId }: Props) {
   const [proposals, setProposals] = useState<VisionProposal[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     async function fetchProposals() {
       const supabase = createClient()
-      const { data } = await supabase
+      const { data, error: fetchError } = await supabase
         .from('vision_proposals')
         .select('id, title, category, priority, status, submitted_at')
         .eq('user_id', userId)
         .order('submitted_at', { ascending: false })
         .limit(10)
-      setProposals((data ?? []) as VisionProposal[])
+      if (fetchError) {
+        setError('Unable to load proposals. Please try again.')
+      } else {
+        setProposals((data ?? []) as VisionProposal[])
+      }
       setLoading(false)
     }
     fetchProposals()
@@ -57,6 +62,10 @@ export default function ProposalsHistory({ userId }: Props) {
         {loading ? (
           <div className="py-8 flex justify-center">
             <div className="w-5 h-5 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
+          </div>
+        ) : error ? (
+          <div className="py-8 text-center">
+            <p className="text-xs text-red-400 font-bold uppercase tracking-widest">{error}</p>
           </div>
         ) : proposals.length === 0 ? (
           <div className="py-8 text-center">

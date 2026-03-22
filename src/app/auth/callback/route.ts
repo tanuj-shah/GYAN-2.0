@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { logAuthEvent } from '@/lib/audit'
+import { logRouteError } from '@/lib/logger'
 
 /**
  * Auth Callback Route — handles PKCE code exchange
@@ -63,7 +64,7 @@ export async function GET(request: Request) {
             .eq('user_id', user.id)
 
           if (activateError) {
-            console.error('[auth/callback] Failed to activate profile:', activateError.message)
+            logRouteError('auth/callback activate profile', activateError)
             // Don't block the redirect — user can still be activated by admin or retry
           }
         }

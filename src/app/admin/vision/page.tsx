@@ -5,6 +5,7 @@
 
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
+import { logRouteError } from '@/lib/logger'
 import VisionTable from '@/components/admin/VisionTable'
 import type { VisionProposal } from '@/types'
 
@@ -22,7 +23,7 @@ export default async function AdminVisionPage() {
     .order('submitted_at', { ascending: false, nullsFirst: false })
 
   if (error) {
-    console.error('[admin/vision] Failed to fetch proposals:', error.message)
+    logRouteError('admin/vision page fetch', error)
   }
 
   const allProposals = (proposalsRaw ?? []) as VisionProposal[]

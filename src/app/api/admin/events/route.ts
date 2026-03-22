@@ -4,20 +4,12 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { revalidatePath } from 'next/cache'
+import { getAdminUser } from '@/lib/admin-auth'
 import { slugify, isSupabaseStorageUrl, isValidHttpUrl } from '@/lib/utils'
 import { auditLog } from '@/lib/audit'
 import { rateLimit } from '@/lib/rate-limit'
 import { logRouteError } from '@/lib/logger'
-
-async function getAdminUser() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, isAdmin: false }
-  const { data: profile } = await supabase
-    .from('profiles').select('role, status').eq('user_id', user.id).single()
-  return { supabase, user, isAdmin: profile?.role === 'admin' && profile?.status === 'active' }
-}
 
 export async function POST(req: Request) {
   try {
@@ -80,10 +72,12 @@ export async function POST(req: Request) {
   }).select('id, slug').single()
 
   if (error) {
-    console.error('[admin/events] POST:', error.message)
+    logRouteError('admin/events POST', error)
     return NextResponse.json({ success: false, message: 'Failed to create event.' }, { status: 500 })
   }
   await auditLog('event.create', user.id, { event_id: data.id, slug: data.slug, title: title.trim() })
+  revalidatePath('/events', 'layout')
+  revalidatePath('/')
   return NextResponse.json({ success: true, data })
   } catch (err) {
     logRouteError('admin/events POST', err)

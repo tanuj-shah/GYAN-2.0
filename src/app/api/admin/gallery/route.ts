@@ -5,20 +5,11 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getAdminUser } from '@/lib/admin-auth'
 import { isSupabaseStorageUrl, hasAllowedImageExtension } from '@/lib/utils'
 import { auditLog } from '@/lib/audit'
 import { rateLimit } from '@/lib/rate-limit'
 import { logRouteError } from '@/lib/logger'
-
-async function getAdminUser() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, isAdmin: false }
-  const { data: profile } = await supabase
-    .from('profiles').select('role, status').eq('user_id', user.id).single()
-  return { supabase, user, isAdmin: profile?.role === 'admin' && profile?.status === 'active' }
-}
 
 export async function POST(req: Request) {
   try {
@@ -58,7 +49,7 @@ export async function POST(req: Request) {
 
     const { error } = await supabase.from('gallery_images').insert(rows)
     if (error) {
-      console.error('[admin/gallery] POST:', error.message)
+      logRouteError('admin/gallery POST', error)
       return NextResponse.json({ success: false, message: 'Failed to add images.' }, { status: 500 })
     }
 
@@ -85,7 +76,7 @@ export async function DELETE(req: Request) {
     if (body.mode === 'album') {
       const { error } = await supabase.from('gallery_images').delete().eq('event_id', body.event_id)
       if (error) {
-        console.error('[admin/gallery] DELETE album:', error.message)
+        logRouteError('admin/gallery DELETE album', error)
         return NextResponse.json({ success: false, message: 'Failed to delete album.' }, { status: 500 })
       }
       await auditLog('gallery.delete_album', user.id, { event_id: body.event_id })
@@ -95,7 +86,7 @@ export async function DELETE(req: Request) {
     if (body.mode === 'image') {
       const { error } = await supabase.from('gallery_images').delete().eq('id', body.image_id)
       if (error) {
-        console.error('[admin/gallery] DELETE image:', error.message)
+        logRouteError('admin/gallery DELETE image', error)
         return NextResponse.json({ success: false, message: 'Failed to delete image.' }, { status: 500 })
       }
       await auditLog('gallery.delete_image', user.id, { image_id: body.image_id })

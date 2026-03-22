@@ -220,7 +220,8 @@ export default function BlogsTable({ pending, approved, rejected }: BlogsTablePr
                     ) : (
                       <button
                         onClick={() => setConfirmDelete(blog.id)}
-                        className="text-xs font-bold px-3 py-1.5 rounded-lg bg-gray-100 text-gray-500 hover:bg-gray-200 transition-colors"
+                        disabled={loading[blog.id]}
+                        className="text-xs font-bold px-3 py-1.5 rounded-lg bg-gray-100 text-gray-500 hover:bg-gray-200 transition-colors disabled:opacity-50"
                       >
                         Delete
                       </button>

@@ -64,10 +64,17 @@ export default function RootLayout({
           Replaces: PHP session_start() + isLoggedIn() checks.
         */}
         <AuthProvider>
+          {/* Skip to main content — keyboard accessibility */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none"
+          >
+            Skip to main content
+          </a>
           {/* site-bg: sky gradient + SVG noise texture background */}
           <div className="site-bg min-h-screen flex flex-col">
             <Navbar />
-            <main className="flex-1">
+            <main id="main-content" className="flex-1">
               {children}
             </main>
             <Footer />

@@ -75,14 +75,14 @@ export default function Navbar() {
         {/* ── TIER 1: Top Utility Bar ─────────────────────────────────── */}
         <div className="bg-secondary text-white h-[35px] border-b border-white/10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-            <div className="flex justify-between items-center h-full text-xs font-bold uppercase tracking-wider">
+            <div className="flex justify-between items-center h-full text-[10px] sm:text-xs font-bold uppercase tracking-wider">
               {/* Left: Nepali date + Global Hub */}
-              <div className="flex items-center space-x-4">
-                <span className="flex items-center">
-                  <svg className="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex items-center space-x-4 min-w-0">
+                <span className="flex items-center truncate">
+                  <svg className="w-3.5 h-3.5 mr-1 sm:mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
-                  Nepali Date: <span className="ml-1">{nepaliDate}</span>
+                  <span className="hidden sm:inline">Nepali Date: </span><span className="ml-0 sm:ml-1 truncate">{nepaliDate}</span>
                 </span>
                 <span className="hidden md:flex items-center">
                   <svg className="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -92,12 +92,8 @@ export default function Navbar() {
                   Global Youth Hub
                 </span>
               </div>
-              {/* Right: Email + Connect */}
+              {/* Right: Connect */}
               <div className="flex items-center space-x-4">
-                <a href={`mailto:${ORG_EMAIL}`} className="hover:text-red-300 transition-colors">
-                  {ORG_EMAIL}
-                </a>
-                <span className="hidden sm:inline">|</span>
                 <span className="hidden sm:inline">Connect Globally</span>
               </div>
             </div>
@@ -113,7 +109,7 @@ export default function Navbar() {
               <Link href="/" className="flex items-center group flex-shrink-0">
                 <Image src="/img/GYAN_Logo.png" alt="GYAN Logo" width={70} height={70}
                   className="h-[40px] lg:h-[70px] w-auto object-contain" />
-                <div className="ml-[15px] flex flex-col justify-center">
+                <div className="ml-[15px] flex flex-col justify-center pointer-events-none">
                   <span className="font-heading font-bold text-[18px] lg:text-[24px] text-primary leading-none tracking-tight group-hover:opacity-90 transition-opacity">
                     GYAN
                   </span>

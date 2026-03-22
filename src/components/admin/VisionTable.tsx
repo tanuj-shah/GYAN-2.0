@@ -43,6 +43,7 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
   const [saving, setSaving] = useState(false)
   const [loadingDelete, setLoadingDelete] = useState<number | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null)
+  const [inlineUpdating, setInlineUpdating] = useState<number | null>(null)
   const { setFlash } = useAuthStore()
 
   // Stats
@@ -117,6 +118,25 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
     }
   }
 
+  async function handleInlineStatus(id: number, newStatus: ProposalStatus) {
+    setInlineUpdating(id)
+    try {
+      const res = await fetch('/api/admin/vision', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ proposal_id: id, status: newStatus }),
+      })
+      const data = await res.json()
+      if (!data.success) throw new Error(data.message)
+      setProposals(prev => prev.map(p => p.id === id ? { ...p, status: newStatus } : p))
+      setFlash({ type: 'success', message: 'Status updated.' })
+    } catch (err) {
+      setFlash({ type: 'error', message: err instanceof Error ? err.message : 'Update failed.' })
+    } finally {
+      setInlineUpdating(null)
+    }
+  }
+
   const selectCls = 'px-3 py-2 text-xs font-bold border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-secondary/20'
 
   return (
@@ -178,9 +198,14 @@ export default function VisionTable({ proposals: initialProposals }: VisionTable
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${statusColors[p.status] ?? 'bg-gray-100 text-gray-600'}`}>
-                      {p.status}
-                    </span>
+                    <select
+                      value={p.status}
+                      onChange={e => handleInlineStatus(p.id, e.target.value as ProposalStatus)}
+                      disabled={inlineUpdating === p.id}
+                      className={`px-2.5 py-1 rounded-full text-xs font-bold border-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-secondary/20 disabled:opacity-50 ${statusColors[p.status] ?? 'bg-gray-100 text-gray-600'}`}
+                    >
+                      {ALL_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
+                    </select>
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-500 whitespace-nowrap">
                     {p.submitted_at ? timeAgo(p.submitted_at) : '—'}

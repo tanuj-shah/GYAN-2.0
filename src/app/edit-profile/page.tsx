@@ -38,10 +38,10 @@ export default async function EditProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-50 lg:flex">
       <DashboardSidebar user={authUser} />
 
-      <main className="flex-1 min-w-0 p-6 md:p-10">
+      <main className="flex-1 min-w-0 p-4 md:p-10">
         {/* Header */}
         <div className="mb-8">
           <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Your Account</p>

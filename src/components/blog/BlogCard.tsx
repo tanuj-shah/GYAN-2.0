@@ -6,6 +6,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { formatDate, calculateReadTime, generateExcerpt } from '@/lib/utils'
+import { FALLBACK_IMAGES } from '@/lib/constants'
 import type { Blog } from '@/types'
 
 interface BlogCardProps {
@@ -15,12 +16,10 @@ interface BlogCardProps {
   }
 }
 
-const FALLBACK_IMAGE = '/img/insight.png'
-
 export default function BlogCard({ blog }: BlogCardProps) {
   const excerpt = blog.excerpt || generateExcerpt(blog.content, 100)
   const readTime = calculateReadTime(blog.content)
-  const imgSrc = blog.featured_image || FALLBACK_IMAGE
+  const imgSrc = blog.featured_image || FALLBACK_IMAGES.blog
 
   return (
     <article className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 overflow-hidden flex flex-col h-full transform hover:-translate-y-1">

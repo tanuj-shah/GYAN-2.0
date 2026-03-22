@@ -1,7 +1,7 @@
 'use client'
 
 import { create } from 'zustand'
-import type { AuthUser, FlashMessage } from '@/types'
+import type { AuthUser, FlashMessage, VisionNotification } from '@/types'
 
 /**
  * Global auth state store using Zustand.
@@ -23,12 +23,19 @@ interface AuthState {
   isLoading: boolean
   flash: FlashMessage | null
 
+  // Notifications (shared across all NotificationBell instances)
+  notifications: VisionNotification[]
+  notificationsLoading: boolean
+  notificationsError: boolean
+
   // Actions
   setUser: (user: AuthUser | null) => void
   setLoading: (loading: boolean) => void
   setFlash: (flash: FlashMessage | null) => void
   clearFlash: () => void
   logout: () => void
+  fetchNotifications: () => Promise<void>
+  markNotificationRead: (id: number) => Promise<void>
 
   // Computed
   isLoggedIn: () => boolean
@@ -39,12 +46,49 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   isLoading: true,
   flash: null,
+  notifications: [],
+  notificationsLoading: false,
+  notificationsError: false,
 
   setUser: (user) => set({ user, isLoading: false }),
   setLoading: (isLoading) => set({ isLoading }),
   setFlash: (flash) => set({ flash }),
   clearFlash: () => set({ flash: null }),
-  logout: () => set({ user: null, flash: null }),
+  logout: () => set({ user: null, flash: null, notifications: [] }),
+
+  fetchNotifications: async () => {
+    set({ notificationsLoading: true, notificationsError: false })
+    try {
+      const res = await fetch('/api/vision2035/notifications')
+      if (res.ok) {
+        const { data } = await res.json()
+        set({ notifications: data ?? [] })
+      } else {
+        set({ notificationsError: true })
+      }
+    } catch {
+      set({ notificationsError: true })
+    } finally {
+      set({ notificationsLoading: false })
+    }
+  },
+
+  markNotificationRead: async (id: number) => {
+    try {
+      await fetch('/api/vision2035/notifications', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      })
+      set(state => ({
+        notifications: state.notifications.map(n =>
+          n.id === id ? { ...n, is_read: true } : n
+        ),
+      }))
+    } catch {
+      // Silent fail
+    }
+  },
 
   isLoggedIn: () => get().user !== null,
   isAdmin: () => get().user?.role === 'admin',

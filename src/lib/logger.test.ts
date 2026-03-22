@@ -22,4 +22,11 @@ describe('logRouteError', () => {
     expect(spy).toHaveBeenCalledWith('[test/route]', 'Unknown error')
     spy.mockRestore()
   })
+
+  it('extracts .message from Supabase-style error objects', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    logRouteError('test/route', { message: 'relation "table" does not exist', code: '42P01' })
+    expect(spy).toHaveBeenCalledWith('[test/route]', 'relation "table" does not exist')
+    spy.mockRestore()
+  })
 })

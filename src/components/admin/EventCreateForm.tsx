@@ -11,6 +11,19 @@ import { createClient } from '@/lib/supabase/client'
 import { useAuthStore } from '@/store/authStore'
 import FileUploadZone from '@/components/ui/FileUploadZone'
 
+// Convert a UTC ISO string to a datetime-local input value (local time)
+function utcToLocalInput(utcStr: string): string {
+  const d = new Date(utcStr)
+  const localMs = d.getTime() - d.getTimezoneOffset() * 60000
+  return new Date(localMs).toISOString().slice(0, 16)
+}
+
+// Convert a datetime-local input value (local time) to UTC ISO string
+function localToUTC(localStr: string): string {
+  if (!localStr) return localStr
+  return new Date(localStr).toISOString()
+}
+
 export default function EventCreateForm() {
   const router = useRouter()
   const { setFlash } = useAuthStore()
@@ -18,7 +31,7 @@ export default function EventCreateForm() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [eventDate, setEventDate] = useState('')
-  const [postedDate, setPostedDate] = useState(new Date().toISOString().slice(0, 16))
+  const [postedDate, setPostedDate] = useState(utcToLocalInput(new Date().toISOString()))
   const [location, setLocation] = useState('')
   const [registrationEnabled, setRegistrationEnabled] = useState(false)
   const [registrationUrl, setRegistrationUrl] = useState('')
@@ -55,13 +68,13 @@ export default function EventCreateForm() {
         body: JSON.stringify({
           title: title.trim(),
           description: description.trim(),
-          event_date: eventDate,
-          posted_date: postedDate,
+          event_date: localToUTC(eventDate),
+          posted_date: localToUTC(postedDate),
           location: location.trim() || undefined,
           image_url,
           registration_enabled: registrationEnabled,
           registration_url: registrationEnabled ? registrationUrl.trim() : undefined,
-          registration_deadline: registrationEnabled && registrationDeadline ? registrationDeadline : undefined,
+          registration_deadline: registrationEnabled && registrationDeadline ? localToUTC(registrationDeadline) : undefined,
         }),
       })
 
@@ -98,7 +111,8 @@ export default function EventCreateForm() {
         <div>
           <label className={labelCls}>Event Title *</label>
           <input type="text" value={title} onChange={e => setTitle(e.target.value)}
-            className={inputCls} placeholder="Annual Global Youth Summit" required />
+            className={inputCls} placeholder="Annual Global Youth Summit" required maxLength={250} />
+          <p className="text-xs text-gray-300 mt-1 text-right">{title.length}/250</p>
         </div>
 
         {/* Description */}
@@ -168,11 +182,11 @@ export default function EventCreateForm() {
             files={coverFiles}
             onFilesChange={setCoverFiles}
             accept="image/*"
-            maxSizeMB={8}
+            maxSizeMB={2}
             multiple={false}
             preview={true}
             label="Upload cover image"
-            hint="PNG, JPEG, WebP up to 8MB"
+            hint="PNG, JPEG, WebP up to 2MB"
           />
         </div>
 

@@ -4,7 +4,7 @@
  */
 
 import PageHero from '@/components/ui/PageHero'
-import { ORG_EMAIL } from '@/lib/constants'
+import { ORG_EMAIL, LEGAL_LAST_UPDATED } from '@/lib/constants'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function TermsOfServicePage() {
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-gray max-w-none">
 
-          <p className="text-gray-500 text-sm">Last updated: March 12, 2026</p>
+          <p className="text-gray-500 text-sm">Last updated: {LEGAL_LAST_UPDATED}</p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Acceptance of Terms</h2>
           <p className="text-gray-600 leading-relaxed mb-4">

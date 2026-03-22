@@ -22,20 +22,23 @@ function timeAgo(dateStr: string) {
 export default async function AdminDashboardPage() {
   const supabase = await createClient()
 
-  const [membersRes, eventsRes, blogsRes, messagesRes, recentUsersRes, recentBlogsRes, recentMsgsRes] = await Promise.all([
+  const [membersRes, eventsRes, blogsRes, messagesRes, visionRes, recentUsersRes, recentBlogsRes, recentMsgsRes, recentVisionRes] = await Promise.all([
     supabase.from('profiles').select('user_id', { count: 'exact', head: true }),
     supabase.from('events').select('id', { count: 'exact', head: true }).eq('event_status', 'upcoming'),
     supabase.from('blogs').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     supabase.from('contact_messages').select('id', { count: 'exact', head: true }).eq('status', 'new'),
+    supabase.from('vision_proposals').select('id', { count: 'exact', head: true }).eq('status', 'Submitted'),
     supabase.from('profiles').select('full_name, created_at').order('created_at', { ascending: false }).limit(3),
     supabase.from('blogs').select('title, status, created_at').order('created_at', { ascending: false }).limit(3),
     supabase.from('contact_messages').select('name, status, created_at').order('created_at', { ascending: false }).limit(3),
+    supabase.from('vision_proposals').select('title, status, submitted_at').order('submitted_at', { ascending: false }).limit(3),
   ])
 
   const totalMembers = membersRes.count ?? 0
   const activeEvents = eventsRes.count ?? 0
   const pendingBlogs = blogsRes.count ?? 0
   const newMessages = messagesRes.count ?? 0
+  const pendingVision = visionRes.count ?? 0
 
   // Merge and sort activity feed (latest 5)
   type FeedItem = { label: string; time: string; color: string; icon: string }
@@ -58,6 +61,12 @@ export default async function AdminDashboardPage() {
       color: '#D4AF37',
       icon: 'message',
     })),
+    ...(recentVisionRes.data ?? []).map(v => ({
+      label: `Vision proposal: "${v.title.slice(0, 40)}${v.title.length > 40 ? '…' : ''}"`,
+      time: v.submitted_at,
+      color: v.status === 'Submitted' ? '#7c3aed' : '#16a34a',
+      icon: 'vision',
+    })),
   ]
     .sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime())
     .slice(0, 5)
@@ -66,6 +75,7 @@ export default async function AdminDashboardPage() {
     { label: 'Review Blog Posts', href: '/admin/blogs', desc: 'Approve or reject community submissions', color: '#DC143C' },
     { label: 'Community Directory', href: '/admin/users', desc: 'Manage member accounts and roles', color: '#003893' },
     { label: 'Event Calendar', href: '/admin/events', desc: 'Create and manage events', color: '#D4AF37' },
+    { label: 'Vision 2035', href: '/admin/vision', desc: 'Review vision proposals', color: '#7c3aed' },
   ]
 
   return (
@@ -78,7 +88,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
         <AdminStatCard
           label="Total Members"
           value={totalMembers}
@@ -105,13 +115,20 @@ export default async function AdminDashboardPage() {
           pulse={newMessages > 0}
           icon={<path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
         />
+        <AdminStatCard
+          label="Vision 2035"
+          value={pendingVision}
+          accentColor="#7c3aed"
+          pulse={pendingVision > 0}
+          icon={<path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178zM15 12a3 3 0 11-6 0 3 3 0 016 0z" />}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
         {/* Quick Management — dark theme */}
         <div className="lg:col-span-2">
           <h2 className="text-lg font-black text-gray-900 mb-4">Quick Management</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {quickLinks.map(({ label, href, desc, color }) => (
               <Link
                 key={href}

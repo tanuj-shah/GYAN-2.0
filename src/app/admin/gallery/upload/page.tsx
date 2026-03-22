@@ -20,8 +20,8 @@ export default async function AdminGalleryUploadPage({
 
   const { data: events } = await supabase
     .from('events')
-    .select('id, title')
-    .order('title')
+    .select('id, title, event_date')
+    .order('event_date', { ascending: false })
 
   const preselectedEventId = event_id ? parseInt(event_id) : undefined
 

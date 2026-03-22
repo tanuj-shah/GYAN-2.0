@@ -5,20 +5,11 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getAdminUser } from '@/lib/admin-auth'
 import type { ProposalStatus } from '@/types'
 import { auditLog } from '@/lib/audit'
 import { rateLimit } from '@/lib/rate-limit'
 import { logRouteError } from '@/lib/logger'
-
-async function getAdminUser() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, isAdmin: false }
-  const { data: profile } = await supabase
-    .from('profiles').select('role, status').eq('user_id', user.id).single()
-  return { supabase, user, isAdmin: profile?.role === 'admin' && profile?.status === 'active' }
-}
 
 export async function PATCH(req: Request) {
   try {
@@ -63,7 +54,7 @@ export async function PATCH(req: Request) {
       .single()
 
     if (error) {
-      console.error('[admin/vision] PATCH:', error.message)
+      logRouteError('admin/vision PATCH', error)
       return NextResponse.json({ success: false, message: 'Failed to update proposal.' }, { status: 500 })
     }
 
@@ -107,7 +98,7 @@ export async function DELETE(req: Request) {
 
     const { error } = await supabase.from('vision_proposals').delete().eq('id', body.proposal_id)
     if (error) {
-      console.error('[admin/vision] DELETE:', error.message)
+      logRouteError('admin/vision DELETE', error)
       return NextResponse.json({ success: false, message: 'Failed to delete proposal.' }, { status: 500 })
     }
 

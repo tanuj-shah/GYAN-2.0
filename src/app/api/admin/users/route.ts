@@ -6,20 +6,11 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
-import { createClient } from '@/lib/supabase/server'
+import { getAdminUser } from '@/lib/admin-auth'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { auditLog } from '@/lib/audit'
 import { rateLimit } from '@/lib/rate-limit'
 import { logRouteError } from '@/lib/logger'
-
-async function getAdminUser() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, isAdmin: false }
-  const { data: profile } = await supabase
-    .from('profiles').select('role, status').eq('user_id', user.id).single()
-  return { supabase, user, isAdmin: profile?.role === 'admin' && profile?.status === 'active' }
-}
 
 export async function GET(req: Request) {
   try {
@@ -42,7 +33,7 @@ export async function GET(req: Request) {
       .range(from, to)
 
     if (error) {
-      console.error('[admin/users] GET:', error.message)
+      logRouteError('admin/users GET', error)
       return NextResponse.json({ success: false, message: 'Failed to fetch users.' }, { status: 500 })
     }
     return NextResponse.json({ success: true, data, total: count ?? 0, page, limit })
@@ -76,7 +67,7 @@ export async function PATCH(req: Request) {
     const newStatus = action === 'approve' ? 'active' : 'suspended'
     const { error } = await supabase.from('profiles').update({ status: newStatus }).eq('user_id', user_id)
     if (error) {
-      console.error('[admin/users] PATCH:', error.message)
+      logRouteError('admin/users PATCH', error)
       return NextResponse.json({ success: false, message: 'Failed to update user.' }, { status: 500 })
     }
 
@@ -109,27 +100,11 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: false, message: 'Cannot delete admin accounts.' }, { status: 403 })
     }
 
-    // Delete profile row
-    const { error } = await supabase.from('profiles').delete().eq('user_id', user_id)
-    if (error) {
-      console.error('[admin/users] DELETE:', error.message)
+    // Delete from auth.users first — profiles row is removed automatically via ON DELETE CASCADE
+    const { error: authError } = await getSupabaseAdmin().auth.admin.deleteUser(user_id)
+    if (authError) {
+      logRouteError('admin/users DELETE auth.admin', authError)
       return NextResponse.json({ success: false, message: 'Failed to delete user.' }, { status: 500 })
-    }
-
-    // Also delete from auth.users using service-role client
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-    if (serviceRoleKey) {
-      const adminClient = createAdminClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        serviceRoleKey
-      )
-      const { error: authError } = await adminClient.auth.admin.deleteUser(user_id)
-      if (authError) {
-        console.error('Failed to delete auth user:', authError.message)
-        return NextResponse.json({ success: false, message: 'Profile deleted but failed to remove auth account.' }, { status: 500 })
-      }
-    } else {
-      console.warn('SUPABASE_SERVICE_ROLE_KEY not set — auth.users entry was not removed')
     }
 
     await auditLog('user.delete', user.id, { target_user_id: user_id })

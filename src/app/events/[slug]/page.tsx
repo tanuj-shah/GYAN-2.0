@@ -6,6 +6,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import EventCountdown from '@/components/events/EventCountdown'
+import EventGalleryPreview from '@/components/events/EventGalleryPreview'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -67,7 +68,7 @@ export default async function EventPage({ params }: Props) {
 
   const gallery = (galleryRaw ?? []) as GalleryImage[]
 
-  const isPast = event.event_status === 'past'
+  const isPast = new Date(event.event_date) < new Date()
 
   return (
     <div className="min-h-screen">
@@ -106,7 +107,7 @@ export default async function EventPage({ params }: Props) {
 
         {/* Event title */}
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-10 max-w-7xl mx-auto">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter uppercase leading-none mb-4">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter uppercase leading-none mb-4">
             {event.title}
           </h1>
           <div className="flex flex-wrap gap-6 text-white/70 text-sm">
@@ -150,43 +151,15 @@ export default async function EventPage({ params }: Props) {
                 )}
               </div>
 
-              {/* Gallery Preview — masonry 2-column layout */}
+              {/* Gallery Preview — opens lightbox on click */}
               {gallery.length > 0 && (
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-2xl font-black text-gray-900 uppercase tracking-tight">Gallery</h2>
-                    <Link
-                      href={`/gallery/${event.id}`}
-                      className="text-xs font-black text-primary hover:text-red-700 uppercase tracking-widest flex items-center gap-1"
-                    >
-                      View All
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </Link>
-                  </div>
-                  <div className="columns-2 gap-3 space-y-3">
-                    {gallery.map((img, idx) => (
-                      <Link key={img.id} href={`/gallery/${event.id}`} className="relative block rounded-xl overflow-hidden group break-inside-avoid">
-                        <Image
-                          src={img.image_url}
-                          alt={img.title || `Photo ${idx + 1}`}
-                          width={600}
-                          height={400}
-                          className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          sizes="(max-width: 768px) 50vw, 33vw"
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+                <EventGalleryPreview images={gallery} eventId={event.id} />
               )}
 
               {/* Share buttons */}
               <div className="border-t border-gray-100 pt-8">
                 <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Share This Event</p>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   {/* Facebook */}
                   <a
                     href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${process.env.NEXT_PUBLIC_APP_URL || ''}/events/${event.slug}`)}`}
@@ -228,15 +201,15 @@ export default async function EventPage({ params }: Props) {
             </div>
 
             {/* ── Right: Registration Card ──────────────────────── */}
-            <div className="lg:col-span-1">
-              <div className="sticky top-24 bg-white rounded-[2rem] border-[3px] border-maroon shadow-xl overflow-hidden">
+            <div className="lg:col-span-1 lg:sticky lg:top-[128px] lg:self-start">
+              <div className="bg-white rounded-2xl border-2 border-maroon shadow-lg overflow-hidden">
                 {/* Dark header */}
-                <div className={`px-8 py-5 ${isPast ? 'bg-gray-700' : 'bg-gray-900'}`}>
-                  <h3 className="text-sm font-black text-white uppercase tracking-widest">
+                <div className={`px-5 py-3 ${isPast ? 'bg-gray-700' : 'bg-gray-900'}`}>
+                  <h3 className="text-xs font-black text-white uppercase tracking-widest">
                     {isPast ? 'Event Details' : 'Secure Your Seat'}
                   </h3>
                 </div>
-                <div className="p-8">
+                <div className="p-5 space-y-4">
 
                 {/* Progress bar for upcoming events */}
                 {!isPast && event.posted_date && (
@@ -248,16 +221,13 @@ export default async function EventPage({ params }: Props) {
                     const elapsed = now - posted
                     const pct = Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)))
                     return (
-                      <div className="mb-6">
-                        <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+                      <div>
+                        <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">
                           <span>Time Elapsed</span>
                           <span>{pct}%</span>
                         </div>
-                        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-primary rounded-full transition-all"
-                            style={{ width: `${pct}%` }}
-                          />
+                        <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-primary rounded-full" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     )
@@ -265,44 +235,52 @@ export default async function EventPage({ params }: Props) {
                 )}
 
                 {/* Event meta */}
-                <div className="space-y-4 mb-8">
-                  <div className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                     <div>
-                      <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Date</p>
-                      <p className="text-sm text-gray-700 font-medium">{formatDate(event.event_date)}</p>
+                      <p className="text-xs text-gray-500">{formatDate(event.event_date)}</p>
                       <p className="text-xs text-gray-400">{formatTime(event.event_date)}</p>
                     </div>
                   </div>
                   {event.location && (
-                    <div className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div className="flex items-center gap-2.5">
+                      <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
-                      <div>
-                        <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Location</p>
-                        <p className="text-sm text-gray-700 font-medium">{event.location}</p>
-                      </div>
+                      <p className="text-xs text-gray-500">{event.location}</p>
                     </div>
                   )}
                 </div>
 
-                {/* Countdown for upcoming */}
-                {!isPast && (
-                  <div className="mb-8">
-                    <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-3">Starts In</p>
-                    <EventCountdown eventDate={event.event_date} />
-                  </div>
-                )}
+                {/* Countdown — ticks to registration deadline if open, else to event start */}
+                {!isPast && (() => {
+                  const hasOpenDeadline =
+                    event.registration_enabled &&
+                    event.registration_deadline &&
+                    new Date(event.registration_deadline) > new Date()
+                  return hasOpenDeadline ? (
+                    <div>
+                      <p className="text-xs font-black text-amber-600 uppercase tracking-widest mb-2">Registration Closes In</p>
+                      <EventCountdown eventDate={event.registration_deadline!} />
+                    </div>
+                  ) : (
+                    <div>
+                      <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Starts In</p>
+                      <EventCountdown eventDate={event.event_date} />
+                    </div>
+                  )
+                })()}
 
-                {/* Registration deadline */}
+                {/* Registration deadline with date + time */}
                 {!isPast && event.registration_deadline && (
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+                  <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
                     <p className="text-xs font-black text-amber-700 uppercase tracking-widest mb-1">Registration Deadline</p>
-                    <p className="text-sm font-bold text-amber-800">{formatDate(event.registration_deadline)}</p>
+                    <p className="text-xs font-bold text-amber-800">{formatDate(event.registration_deadline)}</p>
+                    <p className="text-xs text-amber-700 mt-0.5">{formatTime(event.registration_deadline)}</p>
                   </div>
                 )}
 
@@ -312,18 +290,18 @@ export default async function EventPage({ params }: Props) {
                     href={event.registration_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full text-center bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all"
+                    className="block w-full text-center bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs py-3 rounded-xl shadow transition-all"
                   >
                     Register Now
                   </a>
-                ) : !isPast && !event.registration_enabled ? (
-                  <div className="w-full text-center bg-gray-100 text-gray-400 font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl">
+                ) : !isPast && event.registration_url && !event.registration_enabled ? (
+                  <div className="w-full text-center bg-gray-100 text-gray-400 font-black uppercase tracking-widest text-xs py-3 rounded-xl">
                     Registration Closed
                   </div>
                 ) : isPast && gallery.length > 0 ? (
                   <Link
                     href={`/gallery/${event.id}`}
-                    className="block w-full text-center bg-secondary hover:bg-blue-900 text-white font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-lg transition-all"
+                    className="block w-full text-center bg-secondary hover:bg-blue-900 text-white font-black uppercase tracking-widest text-xs py-3 rounded-xl shadow transition-all"
                   >
                     View Gallery
                   </Link>
@@ -332,12 +310,12 @@ export default async function EventPage({ params }: Props) {
                 {/* Back link */}
                 <Link
                   href="/events"
-                  className="flex items-center justify-center gap-2 mt-4 text-xs font-black text-gray-400 hover:text-gray-700 uppercase tracking-widest transition-colors"
+                  className="flex items-center justify-center gap-1.5 text-xs font-bold text-gray-400 hover:text-gray-600 uppercase tracking-widest transition-colors"
                 >
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                   </svg>
-                  Back to All Events
+                  All Events
                 </Link>
                 </div>
               </div>

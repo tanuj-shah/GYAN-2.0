@@ -101,7 +101,7 @@ export default function AboutPage() {
       {/* ── Brand Story ──────────────────────────────────────── */}
       <section className="py-16 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[3rem] shadow-premium border border-gray-100 overflow-hidden">
+          <div className="rounded-2xl md:rounded-[3rem] shadow-premium border border-gray-100 overflow-hidden">
             <div className="grid lg:grid-cols-2">
               {/* Text */}
               <div className="p-8 md:p-20 flex flex-col justify-center">
@@ -171,7 +171,7 @@ export default function AboutPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-10">
             {PRINCIPLES.map(({ title, description, color, border, bg, icon }) => (
-              <div key={title} className="bg-white p-10 rounded-[2.5rem] shadow-sm border-[3px] border-maroon hover:shadow-xl transition-all duration-500 group">
+              <div key={title} className="bg-white p-6 md:p-10 rounded-2xl md:rounded-[2.5rem] shadow-sm border-[3px] border-maroon hover:shadow-xl transition-all duration-500 group">
                 <div className={`w-16 h-16 ${bg} border ${border} ${color} rounded-2xl flex items-center justify-center mb-8 transition-all duration-500`}>
                   <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     {icon}
@@ -215,13 +215,13 @@ export default function AboutPage() {
       {/* ── Partners ─────────────────────────────────────────── */}
       <section className="py-16 md:py-24 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gray-100/50 backdrop-blur-md rounded-[2rem] md:rounded-[3rem] p-8 md:p-24 border border-gray-100 text-center">
-            <h2 className="text-2xl font-black text-gray-900 uppercase tracking-widest mb-12">
+          <div className="bg-gray-100/50 backdrop-blur-md rounded-2xl md:rounded-[3rem] p-6 md:p-24 border border-gray-100 text-center">
+            <h2 className="text-xl md:text-2xl font-black text-gray-900 uppercase tracking-widest mb-8 md:mb-12">
               Our Partners
             </h2>
-            <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+            <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-12 md:gap-20">
               {PARTNERS.map(partner => (
-                <span key={partner} className="text-3xl font-black text-gray-900 tracking-tighter uppercase whitespace-nowrap">
+                <span key={partner} className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tighter uppercase whitespace-nowrap grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
                   {partner}
                 </span>
               ))}

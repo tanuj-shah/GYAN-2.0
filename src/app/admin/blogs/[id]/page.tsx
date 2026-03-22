@@ -4,7 +4,7 @@
  * Server Component: fetches blog by ID with author profile, renders full preview.
  */
 
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { notFound } from 'next/navigation'
 import DOMPurify from 'isomorphic-dompurify'
 import Link from 'next/link'
@@ -31,12 +31,15 @@ const STATUS_STYLES: Record<string, string> = {
   rejected: 'bg-red-50 text-red-700 border border-red-200',
 }
 
+// Always fetch fresh data so approve/reject status is reflected immediately
+export const dynamic = 'force-dynamic'
+
 export default async function AdminBlogPreviewPage({ params }: Props) {
   const { id } = await params
-  const supabase = await createClient()
+  // Use service-role client: admin is already verified by admin layout
+  const db = getSupabaseAdmin()
 
-  // Fetch blog without FK join (blogs.user_id references auth.users, not profiles)
-  const { data: blogRaw } = await supabase
+  const { data: blogRaw } = await db
     .from('blogs')
     .select('*')
     .eq('id', id)
@@ -47,7 +50,7 @@ export default async function AdminBlogPreviewPage({ params }: Props) {
   const blog = blogRaw as Blog
 
   // Fetch author profile separately
-  const { data: authorProfile } = await supabase
+  const { data: authorProfile } = await db
     .from('profiles')
     .select('full_name, photo_url, profession')
     .eq('user_id', blog.user_id)

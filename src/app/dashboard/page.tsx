@@ -1,12 +1,11 @@
 /**
  * Dashboard Page — GYAN 2.0
  * Replaces: public/dashboard.php
- * Server Component: fetches all user data. Client sub-components for notifications + greeting.
+ * Server Component: fetches all user data. Client sub-component for greeting.
  */
 
 import { createClient } from '@/lib/supabase/server'
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar'
-import NotificationBell from '@/components/dashboard/NotificationBell'
 import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -118,12 +117,12 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
+    <div className="min-h-screen bg-gray-50 lg:flex">
+      {/* Sidebar (desktop) + Mobile Top Nav */}
       <DashboardSidebar user={authUser} />
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-6 md:p-10">
+      <main className="flex-1 min-w-0 p-4 md:p-10">
 
         {/* ── Header ──────────────────────────────────────────── */}
         <div className="flex items-start justify-between gap-4 mb-10">
@@ -138,7 +137,6 @@ export default async function DashboardPage() {
               <p className="text-primary font-bold text-sm mt-1 uppercase tracking-wide">{profile.profession}</p>
             )}
           </div>
-          <NotificationBell />
         </div>
 
         {/* ── Stats Grid ──────────────────────────────────────── */}

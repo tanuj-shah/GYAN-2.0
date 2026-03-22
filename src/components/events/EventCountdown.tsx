@@ -33,14 +33,32 @@ function calculateTimeLeft(eventDate: string): TimeLeft {
 }
 
 export default function EventCountdown({ eventDate }: EventCountdownProps) {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calculateTimeLeft(eventDate))
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null)
 
   useEffect(() => {
+    // Only calculate on the client to avoid SSR/hydration mismatch
+    setTimeLeft(calculateTimeLeft(eventDate))
     const interval = setInterval(() => {
       setTimeLeft(calculateTimeLeft(eventDate))
     }, 1000)
     return () => clearInterval(interval)
   }, [eventDate])
+
+  // Render a stable placeholder until the client has mounted
+  if (timeLeft === null) {
+    return (
+      <div className="flex gap-3 justify-center">
+        {['Days', 'Hours', 'Mins', 'Secs'].map(label => (
+          <div key={label} className="text-center">
+            <div className="bg-gray-900 text-white rounded-xl px-3 py-2 min-w-[52px]">
+              <span className="text-2xl font-black tabular-nums leading-none block">--</span>
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mt-1 block">{label}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   if (timeLeft.expired) {
     return (
@@ -60,19 +78,24 @@ export default function EventCountdown({ eventDate }: EventCountdownProps) {
   ]
 
   return (
-    <div className="flex gap-3 justify-center">
-      {units.map(({ label, value }) => (
-        <div key={label} className="text-center">
-          <div className="bg-gray-900 text-white rounded-xl px-3 py-2 min-w-[52px]">
-            <span className="text-2xl font-black tabular-nums leading-none block">
-              {String(value).padStart(2, '0')}
+    <div>
+      <div className="flex gap-3 justify-center">
+        {units.map(({ label, value }) => (
+          <div key={label} className="text-center">
+            <div className="bg-gray-900 text-white rounded-xl px-3 py-2 min-w-[52px]">
+              <span className="text-2xl font-black tabular-nums leading-none block">
+                {String(value).padStart(2, '0')}
+              </span>
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mt-1 block">
+              {label}
             </span>
           </div>
-          <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mt-1 block">
-            {label}
-          </span>
-        </div>
-      ))}
+        ))}
+      </div>
+      <p className="text-[10px] text-gray-400 text-center mt-2 tracking-wider">
+        {Intl.DateTimeFormat().resolvedOptions().timeZone} (local time)
+      </p>
     </div>
   )
 }

@@ -9,7 +9,8 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { logRouteError } from '@/lib/logger'
 
 export async function GET(request: Request) {
   try {
@@ -21,23 +22,35 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const supabase = await createClient()
+    const now = new Date().toISOString()
+    const supabaseAdmin = getSupabaseAdmin()
 
-    // Transition upcoming events whose event_date has passed to 'past'
-    const { data, error } = await supabase
+    // 1. Close registration for events whose registration_deadline has passed
+    const { error: regError } = await supabaseAdmin
+      .from('events')
+      .update({ registration_enabled: false })
+      .eq('registration_enabled', true)
+      .not('registration_deadline', 'is', null)
+      .lt('registration_deadline', now)
+
+    if (regError) {
+      logRouteError('cron/update-events registration close', regError)
+    }
+
+    // 2. Transition upcoming events whose event_date has passed to 'past'
+    const { data, error } = await supabaseAdmin
       .from('events')
       .update({ event_status: 'past' })
       .eq('event_status', 'upcoming')
-      .lt('event_date', new Date().toISOString())
+      .lt('event_date', now)
       .select('id, title')
 
     if (error) {
-      console.error('[cron/update-events] Error:', error.message)
+      logRouteError('cron/update-events', error)
       return NextResponse.json({ error: 'Failed to update events.' }, { status: 500 })
     }
 
     const updated = data?.length ?? 0
-    console.log(`[cron/update-events] Transitioned ${updated} event(s) to 'past'.`)
 
     return NextResponse.json({
       success: true,
@@ -45,8 +58,7 @@ export async function GET(request: Request) {
       events: data?.map(e => e.title) ?? [],
     })
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown error'
-    console.error('[cron/update-events]', message)
+    logRouteError('cron/update-events', err)
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 })
   }
 }

@@ -5,13 +5,20 @@
  * Replaces: PHP form handler in public/contact.php
  */
 
-import { createClient } from '@/lib/supabase/server'
 import { getContactNotificationHtml } from '@/lib/email'
 import { rateLimit } from '@/lib/rate-limit'
 import { NextResponse } from 'next/server'
 import { logRouteError } from '@/lib/logger'
-import { getAdminEmails } from '@/lib/supabase-admin'
+import { getAdminEmails, getSupabaseAdmin } from '@/lib/supabase-admin'
 import { ORG_EMAIL } from '@/lib/constants'
+import { z } from 'zod'
+
+const ContactSchema = z.object({
+  name: z.string().min(1, 'All fields are required.').max(100, 'Name must be under 100 characters.'),
+  email: z.string().email('Please enter a valid email address.'),
+  subject: z.string().min(1, 'All fields are required.').max(200, 'Subject must be under 200 characters.'),
+  message: z.string().min(10, 'Message must be at least 10 characters.').max(5000, 'Message must be under 5,000 characters.'),
+})
 
 export async function POST(request: Request) {
   try {
@@ -20,42 +27,24 @@ export async function POST(request: Request) {
     if (limited) return limited
 
     const body = await request.json()
-    const { name, email, subject, message } = body
 
     // ── Validate ──────────────────────────────────────────────────
-    if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) {
-      return NextResponse.json({ success: false, message: 'All fields are required.' }, { status: 400 })
+    const parseResult = ContactSchema.safeParse(body)
+    if (!parseResult.success) {
+      return NextResponse.json({ success: false, message: parseResult.error.issues[0].message }, { status: 400 })
     }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ success: false, message: 'Please enter a valid email address.' }, { status: 400 })
-    }
-
-    if (message.trim().length < 10) {
-      return NextResponse.json({ success: false, message: 'Message must be at least 10 characters.' }, { status: 400 })
-    }
-
-    // Max-length validation to prevent oversized payloads / DB bloat
-    if (name.trim().length > 100) {
-      return NextResponse.json({ success: false, message: 'Name must be under 100 characters.' }, { status: 400 })
-    }
-    if (subject.trim().length > 200) {
-      return NextResponse.json({ success: false, message: 'Subject must be under 200 characters.' }, { status: 400 })
-    }
-    if (message.trim().length > 5000) {
-      return NextResponse.json({ success: false, message: 'Message must be under 5,000 characters.' }, { status: 400 })
-    }
+    const { name, email, subject, message } = parseResult.data
 
     // ── Insert to DB ───────────────────────────────────────────────
-    const supabase = await createClient()
-
-    // Link message to logged-in user if available
-    const { data: { user } } = await supabase.auth.getUser()
+    // Use service-role client to bypass RLS — the live RLS policy only
+    // allows authenticated users with user_id, but contact forms must
+    // work for everyone (including guests). Input is already validated
+    // and sanitized above.
 
     // Strip HTML tags from user input before storage (defense-in-depth against stored XSS)
     const stripTags = (s: string) => s.replace(/<[^>]*>/g, '')
 
-    const { error: dbError } = await supabase
+    const { error: dbError } = await getSupabaseAdmin()
       .from('contact_messages')
       .insert({
         name: stripTags(name.trim()),
@@ -63,7 +52,6 @@ export async function POST(request: Request) {
         subject: stripTags(subject.trim()),
         message: stripTags(message.trim()),
         status: 'new',
-        user_id: user?.id ?? null,
       })
 
     if (dbError) {

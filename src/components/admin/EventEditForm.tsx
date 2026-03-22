@@ -17,6 +17,19 @@ interface EventEditFormProps {
   event: Event
 }
 
+// Convert a UTC ISO string to a datetime-local input value (local time)
+function utcToLocalInput(utcStr: string): string {
+  const d = new Date(utcStr)
+  const localMs = d.getTime() - d.getTimezoneOffset() * 60000
+  return new Date(localMs).toISOString().slice(0, 16)
+}
+
+// Convert a datetime-local input value (local time) to UTC ISO string
+function localToUTC(localStr: string): string {
+  if (!localStr) return localStr
+  return new Date(localStr).toISOString()
+}
+
 export default function EventEditForm({ event }: EventEditFormProps) {
   const router = useRouter()
   const { setFlash } = useAuthStore()
@@ -24,16 +37,16 @@ export default function EventEditForm({ event }: EventEditFormProps) {
   const [title, setTitle] = useState(event.title)
   const [description, setDescription] = useState(event.description)
   const [eventDate, setEventDate] = useState(
-    event.event_date ? new Date(event.event_date).toISOString().slice(0, 16) : ''
+    event.event_date ? utcToLocalInput(event.event_date) : ''
   )
   const [postedDate, setPostedDate] = useState(
-    event.posted_date ? new Date(event.posted_date).toISOString().slice(0, 16) : new Date().toISOString().slice(0, 16)
+    event.posted_date ? utcToLocalInput(event.posted_date) : utcToLocalInput(new Date().toISOString())
   )
   const [location, setLocation] = useState(event.location ?? '')
   const [registrationEnabled, setRegistrationEnabled] = useState(event.registration_enabled ?? false)
   const [registrationUrl, setRegistrationUrl] = useState(event.registration_url ?? '')
   const [registrationDeadline, setRegistrationDeadline] = useState(
-    event.registration_deadline ? new Date(event.registration_deadline).toISOString().slice(0, 16) : ''
+    event.registration_deadline ? utcToLocalInput(event.registration_deadline) : ''
   )
   const [coverFiles, setCoverFiles] = useState<File[]>([])
   const [submitting, setSubmitting] = useState(false)
@@ -62,13 +75,13 @@ export default function EventEditForm({ event }: EventEditFormProps) {
         body: JSON.stringify({
           title: title.trim(),
           description: description.trim(),
-          event_date: eventDate,
-          posted_date: postedDate,
+          event_date: localToUTC(eventDate),
+          posted_date: localToUTC(postedDate),
           location: location.trim() || null,
           image_url,
           registration_enabled: registrationEnabled,
           registration_url: registrationEnabled ? registrationUrl.trim() : null,
-          registration_deadline: registrationEnabled && registrationDeadline ? registrationDeadline : null,
+          registration_deadline: registrationEnabled && registrationDeadline ? localToUTC(registrationDeadline) : null,
         }),
       })
 
@@ -93,7 +106,8 @@ export default function EventEditForm({ event }: EventEditFormProps) {
         <div>
           <label className={labelCls}>Event Title *</label>
           <input type="text" value={title} onChange={e => setTitle(e.target.value)}
-            className={inputCls} required />
+            className={inputCls} required maxLength={250} />
+          <p className="text-xs text-gray-300 mt-1 text-right">{title.length}/250</p>
         </div>
 
         <div>
@@ -164,11 +178,11 @@ export default function EventEditForm({ event }: EventEditFormProps) {
             files={coverFiles}
             onFilesChange={setCoverFiles}
             accept="image/*"
-            maxSizeMB={8}
+            maxSizeMB={2}
             multiple={false}
             preview={true}
             label="Upload new cover image"
-            hint="PNG, JPEG, WebP up to 8MB"
+            hint="PNG, JPEG, WebP up to 2MB"
           />
         </div>
 

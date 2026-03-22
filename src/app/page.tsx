@@ -11,6 +11,7 @@ import EventCard from '@/components/events/EventCard'
 import BlogCard from '@/components/blog/BlogCard'
 import Image from 'next/image'
 import Link from 'next/link'
+import { logRouteError } from '@/lib/logger'
 import type { Metadata } from 'next'
 import type { Event, Blog } from '@/types'
 
@@ -23,13 +24,6 @@ export const metadata: Metadata = {
 type AuthorProfile = { full_name: string | null; photo_url: string | null }
 type BlogWithAuthor = Blog & { authorProfile?: AuthorProfile }
 
-const STATS = [
-  { value: '200+', label: 'Active Members' },
-  { value: '20+', label: 'Countries Represented' },
-  { value: '20+', label: 'Communities & Forums' },
-  { value: '24/7', label: 'Global Connectivity' },
-  { value: '50+', label: 'Events' },
-]
 
 const PILLARS = [
   {
@@ -107,19 +101,22 @@ const TESTIMONIALS = [
 export default async function HomePage() {
   const supabase = await createClient()
 
-  const { data: eventsRaw } = await supabase
+  const { data: eventsRaw, error: eventsError } = await supabase
     .from('events')
     .select('id, title, slug, description, event_date, image_url, location, registration_enabled, registration_url, registration_deadline, event_status, posted_date, created_at')
     .gte('event_date', new Date().toISOString())
     .order('event_date', { ascending: true })
     .limit(3)
 
-  const { data: blogsRaw } = await supabase
+  const { data: blogsRaw, error: blogsError } = await supabase
     .from('blogs')
     .select('id, title, slug, excerpt, content, featured_image, created_at, updated_at, status, user_id')
     .eq('status', 'approved')
     .order('created_at', { ascending: false })
     .limit(3)
+
+  if (eventsError) logRouteError('homepage/events', eventsError)
+  if (blogsError) logRouteError('homepage/blogs', blogsError)
 
   const events = (eventsRaw ?? []) as Event[]
   const blogRows = (blogsRaw ?? []) as Blog[]
@@ -137,11 +134,31 @@ export default async function HomePage() {
     }
   }
 
-  const blogsForCards = blogRows.map(b => ({
-    ...b,
-    author_name: profileMap.get(b.user_id!)?.full_name ?? 'GYAN Member',
-    author_photo: profileMap.get(b.user_id!)?.photo_url ?? null,
-  }))
+  const blogsForCards = blogRows.map(b => {
+    const profile = profileMap.get(b.user_id!)
+    if (!profile && b.user_id) {
+      logRouteError('homepage/author-lookup', new Error(`Missing profile for user_id: ${b.user_id}`))
+    }
+    return {
+      ...b,
+      author_name: profile?.full_name ?? 'GYAN Member',
+      author_photo: profile?.photo_url ?? null,
+    }
+  })
+
+  // Fetch live stats for the Impact section
+  const [{ count: memberCount }, { count: totalEventCount }] = await Promise.all([
+    supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+    supabase.from('events').select('*', { count: 'exact', head: true }),
+  ])
+
+  const stats = [
+    { value: memberCount !== null ? String(memberCount) : '200+', label: 'Active Members' },
+    { value: '20+', label: 'Countries Represented' },
+    { value: '20+', label: 'Communities & Forums' },
+    { value: '24/7', label: 'Global Connectivity' },
+    { value: totalEventCount !== null ? String(totalEventCount) : '50+', label: 'Events' },
+  ]
 
   return (
     <div className="min-h-screen">
@@ -155,16 +172,16 @@ export default async function HomePage() {
           <Image src="/img/insight.png" alt="" fill className="object-cover opacity-[0.15] pointer-events-none" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Our Impact</h2>
+          <div className="text-center mb-10 md:mb-20">
+            <h2 className="text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Our Impact</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12">
-            {STATS.map(({ value, label }) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 md:gap-12">
+            {stats.map(({ value, label }) => (
               <div key={label} className="text-center group">
-                <div className="text-5xl md:text-7xl font-black text-gray-900 mb-2 group-hover:text-primary transition-colors tabular-nums">
+                <div className="text-3xl sm:text-5xl md:text-7xl font-black text-gray-900 mb-2 group-hover:text-primary transition-colors tabular-nums">
                   {value}
                 </div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">{label}</p>
+                <p className="text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">{label}</p>
               </div>
             ))}
           </div>
@@ -174,16 +191,16 @@ export default async function HomePage() {
       {/* ── GYAN Philosophy ────────────────────────────────── */}
       <section className="py-16 md:py-32 overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
+          <div className="text-center mb-10 md:mb-20">
             <span className="text-primary font-black uppercase tracking-widest text-xs mb-4 block">How we work</span>
             <div className="flex justify-center my-6">
               <Image src="/img/Tree.webp" alt="GYAN Tree" width={112} height={112} className="h-20 md:h-28 w-auto object-contain" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">GYAN Philosophy</h2>
+            <h2 className="text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">GYAN Philosophy</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-10 relative z-10">
+          <div className="grid md:grid-cols-3 gap-6 md:gap-10 relative z-10">
             {PILLARS.map(({ title, description, iconColor, borderColor, hoverBg, icon }) => (
-              <div key={title} className="bg-white p-12 rounded-[2.5rem] shadow-sm border-[3px] border-maroon hover:shadow-2xl transition-all duration-500 group">
+              <div key={title} className="bg-white p-6 md:p-12 rounded-2xl md:rounded-[2.5rem] shadow-sm border-[3px] border-maroon hover:shadow-2xl transition-all duration-500 group">
                 <div className={`w-16 h-16 bg-white border ${borderColor} ${iconColor} rounded-2xl flex items-center justify-center mb-8 ${hoverBg} transition-all duration-500`}>
                   <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     {icon}
@@ -206,7 +223,11 @@ export default async function HomePage() {
             <p className="text-slate-500 mt-4 max-w-2xl mx-auto text-lg">Join us at our upcoming gatherings and make an impact.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {events.length > 0 ? (
+            {eventsError ? (
+              <div className="col-span-full text-center py-12">
+                <p className="text-slate-400 text-lg">Unable to load events. Please try again later.</p>
+              </div>
+            ) : events.length > 0 ? (
               events.map(event => <EventCard key={event.id} event={event} />)
             ) : (
               <div className="col-span-full text-center py-12">
@@ -235,7 +256,11 @@ export default async function HomePage() {
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Latest Insights</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogsForCards.length > 0 ? (
+            {blogsError ? (
+              <div className="col-span-full text-center py-12">
+                <p className="text-slate-400 text-lg">Unable to load blog posts. Please try again later.</p>
+              </div>
+            ) : blogsForCards.length > 0 ? (
               blogsForCards.map(blog => <BlogCard key={blog.id} blog={blog} />)
             ) : (
               <div className="col-span-full text-center py-12">
@@ -257,13 +282,13 @@ export default async function HomePage() {
       {/* ── Testimonials ───────────────────────────────────── */}
       <section className="py-12 md:py-24 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-20">
+          <div className="text-center mb-10 md:mb-20">
             <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">Community Voices</span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Impact Stories</h2>
+            <h2 className="text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Impact Stories</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {TESTIMONIALS.map(({ quote, name, title, image, bubbleBg }) => (
-              <div key={name} className="bg-white rounded-2xl p-8 border-[3px] border-maroon relative group hover:shadow-xl transition-all">
+              <div key={name} className="bg-white rounded-2xl p-6 md:p-8 border-[3px] border-maroon relative group hover:shadow-xl transition-all">
                 <div className={`absolute -top-6 left-8 w-12 h-12 ${bubbleBg} text-white rounded-full flex items-center justify-center text-3xl shadow-lg leading-none font-serif`}>
                   &ldquo;
                 </div>
@@ -282,24 +307,24 @@ export default async function HomePage() {
       </section>
 
       {/* ── Ready to Ascend CTA ────────────────────────────── */}
-      <section className="relative py-40 overflow-hidden">
+      <section className="relative py-20 md:py-40 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image src="/img/hero_2.webp" alt="Ready to Ascend" fill className="object-cover" />
           <div className="absolute inset-0 bg-black/70" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-8xl font-black text-white mb-6 md:mb-10 tracking-tighter uppercase">
+          <h2 className="text-3xl sm:text-4xl md:text-8xl font-black text-white mb-6 md:mb-10 tracking-tighter uppercase">
             Ready to Ascend?
           </h2>
-          <p className="text-lg md:text-xl text-gray-300 mb-8 md:mb-14 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-xl text-gray-300 mb-8 md:mb-14 font-medium max-w-2xl mx-auto leading-relaxed">
             Join our Global Alliance of Nepalis and be part of the most influential youth network shaping the future of our nation.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <Link href="/auth/register" className="bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-12 py-6 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all transform active:scale-95">
+          <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
+            <Link href="/auth/register" className="bg-primary hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs px-8 py-4 md:px-12 md:py-6 rounded-2xl shadow-[0_0_30px_rgba(220,20,60,0.4)] transition-all transform active:scale-95 text-center">
               Become a Member
             </Link>
-            <Link href="/contact" className="bg-white text-gray-900 hover:bg-gray-100 font-black uppercase tracking-widest text-xs px-12 py-6 rounded-2xl shadow-xl transition-all">
+            <Link href="/contact" className="bg-white text-gray-900 hover:bg-gray-100 font-black uppercase tracking-widest text-xs px-8 py-4 md:px-12 md:py-6 rounded-2xl shadow-xl transition-all text-center">
               Partner With Us
             </Link>
           </div>

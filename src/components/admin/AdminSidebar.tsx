@@ -97,87 +97,137 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
     : 'A'
 
   return (
-    <aside className="hidden lg:flex flex-col w-72 min-h-screen bg-white border-r border-gray-100 sticky top-0 h-screen overflow-y-auto">
-      {/* Admin badge + User Card */}
-      <div className="p-6 border-b border-gray-100 bg-secondary/5">
-        <div className="flex items-center gap-3 mb-3">
-          <span className="text-[10px] font-black bg-secondary text-white px-2 py-0.5 rounded-full uppercase tracking-widest">
-            Admin Panel
+    <>
+      {/* ── Mobile Top Nav — visible below lg ─────────────────────────── */}
+      <div className="lg:hidden bg-white border-b border-gray-100 sticky top-[95px] z-20">
+        {/* Admin badge + user row */}
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-50 bg-secondary/5">
+          <span className="text-[10px] font-black bg-secondary text-white px-2 py-0.5 rounded-full uppercase tracking-widest flex-shrink-0">
+            Admin
           </span>
+          <p className="font-bold text-gray-900 text-sm truncate flex-1">
+            {user?.full_name ?? 'Admin'}
+          </p>
+          <Link href="/dashboard" className="text-gray-400 hover:text-gray-600 p-1" aria-label="My Dashboard">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </Link>
+          <button onClick={handleLogout} className="text-gray-400 hover:text-primary p-1" aria-label="Sign out">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
         </div>
-        <div className="flex items-center gap-4">
-          {user?.photo_url ? (
-            <Image
-              src={user.photo_url}
-              alt={user.full_name}
-              width={52}
-              height={52}
-              className="w-[52px] h-[52px] rounded-2xl object-cover ring-2 ring-secondary/20"
-            />
-          ) : (
-            <div className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-secondary to-navy flex items-center justify-center text-white font-black text-lg flex-shrink-0">
-              {initials}
+        {/* Scrollable nav tabs */}
+        <nav className="flex overflow-x-auto no-scrollbar px-2 py-2 gap-1">
+          {NAV_ITEMS.map(({ label, href, exact, icon }) => {
+            const isActive = exact
+              ? pathname === href
+              : pathname === href || pathname.startsWith(href + '/')
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 ${
+                  isActive
+                    ? 'bg-secondary text-white shadow-sm'
+                    : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
+                }`}
+              >
+                <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  {icon}
+                </svg>
+                {label}
+              </Link>
+            )
+          })}
+        </nav>
+      </div>
+
+      {/* ── Desktop Sidebar — visible at lg+ ──────────────────────────── */}
+      <aside className="hidden lg:flex flex-col w-72 min-h-screen bg-white border-r border-gray-100 sticky top-0 h-screen overflow-y-auto">
+        {/* Admin badge + User Card */}
+        <div className="p-6 border-b border-gray-100 bg-secondary/5">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="text-[10px] font-black bg-secondary text-white px-2 py-0.5 rounded-full uppercase tracking-widest">
+              Admin Panel
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            {user?.photo_url ? (
+              <Image
+                src={user.photo_url}
+                alt={user.full_name}
+                width={52}
+                height={52}
+                className="w-[52px] h-[52px] rounded-2xl object-cover ring-2 ring-secondary/20"
+              />
+            ) : (
+              <div className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-secondary to-navy flex items-center justify-center text-white font-black text-lg flex-shrink-0">
+                {initials}
+              </div>
+            )}
+            <div className="min-w-0">
+              <p className="font-black text-gray-900 text-sm truncate leading-tight">
+                {user?.full_name ?? 'Admin'}
+              </p>
+              <p className="text-xs text-gray-400 truncate mt-0.5">
+                {user?.email ?? ''}
+              </p>
             </div>
-          )}
-          <div className="min-w-0">
-            <p className="font-black text-gray-900 text-sm truncate leading-tight">
-              {user?.full_name ?? 'Admin'}
-            </p>
-            <p className="text-xs text-gray-400 truncate mt-0.5">
-              {user?.email ?? ''}
-            </p>
           </div>
         </div>
-      </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-1">
-        {NAV_ITEMS.map(({ label, href, exact, icon }) => {
-          const isActive = exact
-            ? pathname === href
-            : pathname === href || pathname.startsWith(href + '/')
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-200 ${
-                isActive
-                  ? 'bg-secondary text-white shadow-[0_4px_12px_rgba(0,56,147,0.3)]'
-                  : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
-              }`}
-            >
-              <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                {icon}
-              </svg>
-              {label}
-            </Link>
-          )
-        })}
-      </nav>
+        {/* Navigation */}
+        <nav className="flex-1 p-4 space-y-1">
+          {NAV_ITEMS.map(({ label, href, exact, icon }) => {
+            const isActive = exact
+              ? pathname === href
+              : pathname === href || pathname.startsWith(href + '/')
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-200 ${
+                  isActive
+                    ? 'bg-secondary text-white shadow-[0_4px_12px_rgba(0,56,147,0.3)]'
+                    : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
+                }`}
+              >
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  {icon}
+                </svg>
+                {label}
+              </Link>
+            )
+          })}
+        </nav>
 
-      {/* Bottom Actions */}
-      <div className="p-4 border-t border-gray-100 space-y-2">
-        <Link
-          href="/dashboard"
-          className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-gray-50 hover:text-gray-700 transition-all"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-          My Dashboard
-        </Link>
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-red-50 hover:text-primary transition-all text-left"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          Sign Out
-        </button>
-      </div>
-    </aside>
+        {/* Bottom Actions */}
+        <div className="p-4 border-t border-gray-100 space-y-2">
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-gray-50 hover:text-gray-700 transition-all"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            My Dashboard
+          </Link>
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-gray-400 hover:bg-red-50 hover:text-primary transition-all text-left"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Sign Out
+          </button>
+        </div>
+      </aside>
+    </>
   )
 }

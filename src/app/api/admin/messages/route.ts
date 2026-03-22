@@ -5,19 +5,10 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getAdminUser } from '@/lib/admin-auth'
 import { auditLog } from '@/lib/audit'
 import { rateLimit } from '@/lib/rate-limit'
 import { logRouteError } from '@/lib/logger'
-
-async function getAdminUser() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, isAdmin: false }
-  const { data: profile } = await supabase
-    .from('profiles').select('role, status').eq('user_id', user.id).single()
-  return { supabase, user, isAdmin: profile?.role === 'admin' && profile?.status === 'active' }
-}
 
 export async function PATCH(req: Request) {
   try {
@@ -38,7 +29,7 @@ export async function PATCH(req: Request) {
       .eq('id', body.message_id)
 
     if (error) {
-      console.error('[admin/messages] PATCH:', error.message)
+      logRouteError('admin/messages PATCH', error)
       return NextResponse.json({ success: false, message: 'Failed to update message.' }, { status: 500 })
     }
     await auditLog('message.read', user.id, { message_id: body.message_id })
@@ -64,7 +55,7 @@ export async function DELETE(req: Request) {
 
     const { error } = await supabase.from('contact_messages').delete().eq('id', body.message_id)
     if (error) {
-      console.error('[admin/messages] DELETE:', error.message)
+      logRouteError('admin/messages DELETE', error)
       return NextResponse.json({ success: false, message: 'Failed to delete message.' }, { status: 500 })
     }
 

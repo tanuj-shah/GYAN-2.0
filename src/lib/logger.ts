@@ -10,6 +10,14 @@
  * Use in outer catch blocks of API route handlers.
  */
 export function logRouteError(context: string, err: unknown): void {
-  const message = err instanceof Error ? err.message : 'Unknown error'
+  let message: string
+  if (err instanceof Error) {
+    message = err.message
+  } else if (typeof err === 'object' && err !== null && 'message' in err) {
+    // Handles Supabase PostgrestError / AuthApiError (plain objects with .message)
+    message = String((err as { message: unknown }).message)
+  } else {
+    message = 'Unknown error'
+  }
   console.error(`[${context}]`, message)
 }

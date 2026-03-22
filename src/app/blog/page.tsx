@@ -8,8 +8,11 @@ import { createClient } from '@/lib/supabase/server'
 import PageHero from '@/components/ui/PageHero'
 import BlogCard from '@/components/blog/BlogCard'
 import NewsletterForm from '@/components/ui/NewsletterForm'
+import Pagination from '@/components/ui/Pagination'
 import Image from 'next/image'
 import Link from 'next/link'
+import { logRouteError } from '@/lib/logger'
+import { FALLBACK_IMAGES } from '@/lib/constants'
 import type { Metadata } from 'next'
 import type { Blog } from '@/types'
 
@@ -22,6 +25,12 @@ export const metadata: Metadata = {
 type AuthorProfile = { full_name: string; photo_url: string | null; profession: string | null; bio: string | null }
 type BlogWithAuthor = Blog & { authorProfile?: AuthorProfile | null }
 
+const BLOGS_PER_PAGE = 10 // 1 featured + up to 9 cards on page 1; 10 cards on subsequent pages
+
+interface Props {
+  searchParams: Promise<{ page?: string }>
+}
+
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric',
@@ -33,17 +42,25 @@ function calculateReadTime(content: string): number {
   return Math.max(1, Math.ceil(words / 200))
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ searchParams }: Props) {
   const supabase = await createClient()
 
-  // Fetch blogs without FK join (blogs.user_id references auth.users, not profiles)
-  const { data: blogsRaw } = await supabase
+  const { page: pageParam } = await searchParams
+  const currentPage = Math.max(1, parseInt(pageParam ?? '1', 10) || 1)
+  const from = (currentPage - 1) * BLOGS_PER_PAGE
+  const to = from + BLOGS_PER_PAGE - 1
+
+  // Fetch paginated blogs with total count in one query
+  const { data: blogsRaw, count } = await supabase
     .from('blogs')
-    .select('id, title, slug, excerpt, content, featured_image, created_at, updated_at, status, user_id')
+    .select('id, title, slug, excerpt, content, featured_image, created_at, updated_at, status, user_id', { count: 'exact' })
     .eq('status', 'approved')
     .order('created_at', { ascending: false })
+    .range(from, to)
 
   const allBlogs = (blogsRaw ?? []) as Blog[]
+  const totalBlogs = count ?? 0
+  const totalPages = Math.ceil(totalBlogs / BLOGS_PER_PAGE)
 
   // Fetch author profiles separately
   const userIds = [...new Set(allBlogs.map(b => b.user_id))]
@@ -61,11 +78,17 @@ export default async function BlogPage() {
     }, {} as Record<string, AuthorProfile>)
   }
 
-  const blogs: BlogWithAuthor[] = allBlogs.map(b => ({
-    ...b,
-    authorProfile: profileMap[b.user_id] ?? null,
-  }))
-  const [featured, ...rest] = blogs
+  const blogs: BlogWithAuthor[] = allBlogs.map(b => {
+    const profile = profileMap[b.user_id] ?? null
+    if (!profile && b.user_id) {
+      logRouteError('blog/page author-lookup', new Error(`Missing profile for user_id: ${b.user_id}`))
+    }
+    return { ...b, authorProfile: profile }
+  })
+
+  // Page 1: first blog is featured, rest are cards. Page 2+: all are cards.
+  const featured = currentPage === 1 ? blogs[0] : null
+  const rest = currentPage === 1 ? blogs.slice(1) : blogs
 
   const blogsForCards = rest.map(b => ({
     ...b,
@@ -86,7 +109,7 @@ export default async function BlogPage() {
       <section className="py-16 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {blogs.length === 0 ? (
+          {totalBlogs === 0 ? (
             <div className="text-center py-20">
               <p className="text-gray-400 text-lg mb-2">Our thought leaders are writing updates.</p>
               <p className="text-gray-400 text-sm">Check back soon for new articles!</p>
@@ -101,11 +124,11 @@ export default async function BlogPage() {
                     <span className="text-primary font-black uppercase tracking-widest text-xs">Featured Article</span>
                     <div className="h-px flex-1 bg-gray-100" />
                   </div>
-                  <div className="grid md:grid-cols-2 gap-0 rounded-[2.5rem] overflow-hidden border-[3px] border-maroon shadow-2xl">
+                  <div className="grid md:grid-cols-2 gap-0 rounded-2xl md:rounded-[2.5rem] overflow-hidden border-[3px] border-maroon shadow-2xl">
                     {/* Image */}
                     <div className="relative min-h-[300px] md:min-h-[450px]">
                       <Image
-                        src={featured.featured_image || 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80'}
+                        src={featured.featured_image || FALLBACK_IMAGES.blog}
                         alt={featured.title}
                         fill
                         className="object-cover"
@@ -115,7 +138,7 @@ export default async function BlogPage() {
                     </div>
 
                     {/* Content */}
-                    <div className="bg-white p-10 md:p-14 flex flex-col justify-center">
+                    <div className="bg-white p-6 md:p-14 flex flex-col justify-center">
                       {/* Master Story badge */}
                       <span className="inline-block bg-gold text-gray-900 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-6 w-fit">Master Story</span>
                       {/* Author */}
@@ -177,12 +200,14 @@ export default async function BlogPage() {
               )}
 
               {/* ── Latest Insights Grid ────────────────────────── */}
-              {blogsForCards.length > 0 && (
+              {(blogsForCards.length > 0 || currentPage > 1) && (
                 <div>
                   <div className="flex items-center justify-between mb-10">
-                    <h2 className="text-2xl font-black text-gray-900 uppercase tracking-tighter">Latest Insights</h2>
+                    <h2 className="text-2xl font-black text-gray-900 uppercase tracking-tighter">
+                      {currentPage > 1 ? `Page ${currentPage}` : 'Latest Insights'}
+                    </h2>
                     <span className="text-xs font-black text-gray-400 uppercase tracking-widest">
-                      {blogsForCards.length} Article{blogsForCards.length !== 1 ? 's' : ''}
+                      {totalBlogs} Article{totalBlogs !== 1 ? 's' : ''}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -190,11 +215,12 @@ export default async function BlogPage() {
                       <BlogCard key={blog.id} blog={blog} />
                     ))}
                   </div>
+                  <Pagination currentPage={currentPage} totalPages={totalPages} basePath="/blog" />
                 </div>
               )}
 
               {/* ── Newsletter Signup ───────────────────────────── */}
-              <div className="mt-24 bg-gray-900 rounded-[2.5rem] p-12 md:p-16 text-center">
+              <div className="mt-24 bg-gray-900 rounded-2xl md:rounded-[2.5rem] p-6 md:p-16 text-center">
                 <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">Stay Updated</span>
                 <h3 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter mb-4">
                   Join the Alliance Insider

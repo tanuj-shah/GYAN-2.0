@@ -17,11 +17,9 @@ This is **GYAN 2.0** — a full rewrite of the original PHP/MySQL platform, rebu
 - [Project Architecture](#project-architecture)
 - [Project Structure](#project-structure)
 - [Setup and Installation](#setup-and-installation)
-- [Environment Configuration](#environment-configuration)
 - [Database Setup](#database-setup)
 - [Deployment](#deployment)
 - [Development Workflow](#development-workflow)
-- [Security Considerations](#security-considerations)
 - [Future Improvements](#future-improvements)
 
 ---
@@ -39,7 +37,7 @@ This is **GYAN 2.0** — a full rewrite of the original PHP/MySQL platform, rebu
 - Proposals categorized by sector (Policy, Technical, Visionary, Local Issues).
 - Delegation targeting (Ministries, Municipalities, Local Level).
 - File attachments stored in a private Supabase bucket with signed URLs.
-- Admin review workflow with status updates and user notifications.
+- Admin review workflow with status updates and in-app notifications.
 - PDF export of proposals for offline distribution.
 
 ### Events & Gallery
@@ -52,7 +50,7 @@ This is **GYAN 2.0** — a full rewrite of the original PHP/MySQL platform, rebu
 - Rich text editor (TipTap) with character count for blog creation.
 - Multi-stage editorial workflow: Pending → Approved / Rejected.
 - Author attribution with profile linking and read-time estimates.
-- DOMPurify sanitization on both write and read paths.
+- HTML sanitization on both write and read paths.
 
 ### Contact & Newsletter
 - Public contact form with email notifications to admins.
@@ -71,9 +69,14 @@ This is **GYAN 2.0** — a full rewrite of the original PHP/MySQL platform, rebu
 - Event CRUD with image upload and gallery management.
 - Contact message management with read/delete operations.
 - Vision 2035 proposal review with admin notes, notifications, and PDF download.
+- Audit logging for admin actions (dual persistence: stdout + database).
+
+### Rate Limiting
+- API-level rate limiting on public form endpoints using Upstash Redis.
+- Serverless-compatible, enforced on contact, newsletter, blog, and auth endpoints.
 
 ### Donation
-- PayPal-integrated donation page with impact tiers ($25–$500).
+- PayPal-integrated donation page with impact tiers.
 
 ---
 
@@ -89,10 +92,12 @@ This is **GYAN 2.0** — a full rewrite of the original PHP/MySQL platform, rebu
 | **Database** | PostgreSQL (via Supabase) |
 | **Auth** | Supabase Auth (email/password, OTP, PKCE) |
 | **Storage** | Supabase Storage (5 buckets: profiles, events, gallery, blogs, vision2035) |
+| **Rate Limiting** | Upstash Redis |
 | **Email** | Nodemailer (SMTP) |
 | **PDF Generation** | jsPDF |
 | **Date Utilities** | date-fns, nepali-date-converter |
 | **Sanitization** | isomorphic-dompurify |
+| **Testing** | Vitest |
 | **Linting** | ESLint 9 + eslint-config-next (Core Web Vitals + TypeScript) |
 | **Deployment** | Vercel |
 
@@ -125,8 +130,8 @@ Browser ──► Next.js Middleware (auth guards) ──► App Router
 - **Route Handlers as API layer** — all mutations go through `src/app/api/` endpoints with server-side validation and authorization.
 - **Middleware for route protection** — `middleware.ts` guards protected and admin routes before any page/API code executes.
 - **Row-Level Security (RLS)** — every database table enforces access control at the PostgreSQL level as a defense-in-depth layer.
-- **Database triggers** — prevent privilege escalation (e.g., non-admins cannot change their own `role` or `status` via direct API calls).
-- **Zustand for client state** — lightweight global store for auth state and flash messages, replacing PHP sessions.
+- **Database triggers** — prevent privilege escalation at the database level.
+- **Zustand for client state** — lightweight global store for auth state and flash messages.
 
 ---
 
@@ -136,6 +141,7 @@ Browser ──► Next.js Middleware (auth guards) ──► App Router
 gyan-2.0/
 ├── middleware.ts          # Route protection (auth + admin guards)
 ├── next.config.ts         # Security headers, CSP, image domains
+├── vercel.json            # Cron job configuration
 ├── public/img/            # Static images
 │
 ├── src/
@@ -143,11 +149,11 @@ gyan-2.0/
 │   │   ├── auth/          # Auth pages (login, register, verify, reset)
 │   │   ├── admin/         # Admin panel (server-verified)
 │   │   ├── api/           # API route handlers
-│   │   └── ...            # Public pages (blog, events, gallery, etc.)
+│   │   └── ...            # Public pages (blog, events, gallery, directory, etc.)
 │   │
 │   ├── components/        # React components organized by feature
 │   ├── hooks/             # Custom hooks (auth state)
-│   ├── lib/               # Utilities, email service, Supabase clients
+│   ├── lib/               # Utilities, email service, Supabase clients, audit logging
 │   ├── store/             # Zustand state management
 │   └── types/             # TypeScript interfaces for all DB tables
 │
@@ -163,6 +169,7 @@ gyan-2.0/
 - **Node.js** 18.17+ (LTS recommended)
 - **npm** (comes with Node.js)
 - A **Supabase** project (free tier works)
+- An **Upstash Redis** database (for rate limiting)
 
 ### 1. Clone the Repository
 
@@ -179,7 +186,13 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env.local` file in the project root. See [Environment Configuration](#environment-configuration) for the full list of required variables.
+Copy the example file and fill in your values:
+
+```bash
+cp .env.local.example .env.local
+```
+
+See `.env.local.example` for the full list of required variables with inline documentation.
 
 ### 4. Set Up the Database
 
@@ -191,6 +204,8 @@ Run the SQL migration files in order in the **Supabase SQL Editor**:
 4. `supabase/04_events_migration.sql` — Extended events columns
 5. `supabase/05_admin_notes_migration.sql` — Admin notes on proposals
 6. `supabase/06_newsletter_migration.sql` — Newsletter subscribers table
+7. `supabase/07_audit_logs_migration.sql` — Audit logs table
+8. `supabase/08_fix_blog_trigger.sql` — Blog trigger fix
 
 ### 5. Run the Development Server
 
@@ -208,42 +223,8 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 | `npm run build` | Create an optimized production build |
 | `npm run start` | Serve the production build locally |
 | `npm run lint` | Run ESLint checks |
-
----
-
-## Environment Configuration
-
-Create a `.env.local` file with the following variables:
-
-```env
-# ── Supabase ─────────────────────────────────────────────
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-# ── Application ──────────────────────────────────────────
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-
-# ── Internal API Security ────────────────────────────────
-INTERNAL_API_SECRET=generate-a-strong-random-string
-
-# ── SMTP (Email) ─────────────────────────────────────────
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USER=your-smtp-user
-SMTP_PASS=your-smtp-password
-SMTP_FROM_NAME=GYAN
-SMTP_FROM_EMAIL=noreply@yourdomain.com
-
-# ── Cron Job ─────────────────────────────────────────────
-CRON_SECRET=generate-a-strong-random-string
-```
-
-**Notes:**
-- `NEXT_PUBLIC_*` variables are exposed to the browser. All others are server-only.
-- `SUPABASE_SERVICE_ROLE_KEY` is required for admin operations like deleting auth users. **Never expose this to the client.**
-- `INTERNAL_API_SECRET` protects internal API routes (email relay) from external abuse.
-- `CRON_SECRET` authenticates scheduled cron requests.
+| `npm run test` | Run tests with Vitest |
+| `npm run test:watch` | Run tests in watch mode |
 
 ---
 
@@ -262,6 +243,7 @@ The database runs on **Supabase PostgreSQL** with the following key tables:
 | `vision_proposals` | Vision 2035 development proposals |
 | `vision_notifications` | In-app notifications for proposal updates |
 | `newsletter_subscribers` | Newsletter email subscriptions |
+| `audit_logs` | Admin action and auth event audit trail |
 
 ### Storage Buckets
 
@@ -282,25 +264,12 @@ The platform is designed for deployment on **Vercel**.
 ### Vercel Deployment Steps
 
 1. Connect the repository to a Vercel project.
-2. Add all environment variables from [Environment Configuration](#environment-configuration) in the Vercel project settings. Set `NEXT_PUBLIC_APP_URL` to the production domain.
+2. Add all environment variables from `.env.local.example` in the Vercel project settings. Set `NEXT_PUBLIC_APP_URL` to the production domain and `NEXT_PUBLIC_ENVIRONMENT` to `production`.
 3. Deploy. Vercel automatically detects Next.js and handles builds.
 
-### Cron Job Setup
+### Cron Job
 
-Add a `vercel.json` to configure the daily event status updater:
-
-```json
-{
-  "crons": [
-    {
-      "path": "/api/cron/update-events",
-      "schedule": "0 0 * * *"
-    }
-  ]
-}
-```
-
-This endpoint transitions `upcoming` events past their date to `past` status. It is protected by the `CRON_SECRET` Bearer token.
+The `vercel.json` file configures a daily cron job that transitions `upcoming` events past their date to `past` status. This endpoint is protected by a secret Bearer token.
 
 ---
 
@@ -329,44 +298,11 @@ This endpoint transitions `upcoming` events past their date to `past` status. It
 
 ---
 
-## Security Considerations
-
-### Server-Side Protections
-
-- **Content Security Policy (CSP)**: Strict CSP headers configured in `next.config.ts` restricting script sources, frame embedding, and object embedding.
-- **Security Headers**: `X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Strict-Transport-Security` (HSTS), and `Referrer-Policy` on all responses.
-- **Row-Level Security (RLS)**: Every database table enforces access control at the PostgreSQL level. Users can only access data they are authorized to see.
-- **Database Triggers**: Prevent privilege escalation — non-admin users cannot modify `role` or `status` columns on profiles or blog status through direct API calls.
-- **SSRF Protection**: Image and attachment URLs are validated against the Supabase storage domain before processing with `isSupabaseStorageUrl()`.
-- **Input Sanitization**: All user-generated HTML is sanitized with DOMPurify on both write (API) and read (render) paths.
-- **Internal API Protection**: The email relay endpoint is secured with `INTERNAL_API_SECRET` to prevent open relay abuse.
-- **Cron Protection**: Cron endpoints require a `CRON_SECRET` Bearer token and fail closed if the secret is not configured.
-- **Admin Route Defense-in-Depth**: Admin routes are protected at three layers — Middleware, Server Component layout verification, and API route handler checks.
-
-### Authentication Security
-
-- **PKCE Flow**: Supabase Auth uses the PKCE (Proof Key for Code Exchange) flow for secure token exchange.
-- **OTP Verification**: 8-digit OTP codes for both account verification and password reset.
-- **Suspended Account Handling**: Suspended users are detected and blocked at the middleware level on all protected routes.
-- **Session Refresh**: Middleware refreshes Supabase sessions on every request to prevent stale tokens.
-
-### Environment Isolation
-
-- Server-only secrets (`SUPABASE_SERVICE_ROLE_KEY`, `INTERNAL_API_SECRET`, `SMTP_*`, `CRON_SECRET`) are never exposed to the browser.
-- `NEXT_PUBLIC_*` prefix is used exclusively for variables safe for client exposure.
-
----
-
 ## Future Improvements
 
-- **Rate Limiting**: Add API-level rate limiting on authentication and form submission endpoints.
-- **Read-Time Sanitization**: Add DOMPurify sanitization at render time for blog content as an additional XSS defense layer.
-- **File Upload Validation**: Enforce server-side file type and size validation on storage uploads.
-- **Password Policy**: Implement server-side password strength requirements beyond the current client-side check.
-- **Protocol Validation**: Validate social links and registration URLs against `javascript:` protocol injection.
-- **Testing**: Add unit tests and integration tests for API routes and critical workflows.
 - **Internationalization**: Support for Nepali language content.
-- **Notifications**: Real-time push notifications via Supabase Realtime.
+- **Real-time Notifications**: Push notifications via Supabase Realtime.
+- **Dynamic About Page**: Move team/partner data from static code to a database-driven admin interface.
 
 ---
 

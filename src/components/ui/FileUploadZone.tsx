@@ -24,7 +24,7 @@ export default function FileUploadZone({
   files,
   onFilesChange,
   accept,
-  maxSizeMB = 5,
+  maxSizeMB = 2,
   multiple = false,
   preview = false,
   label = 'Click to upload or drag and drop',

@@ -5,20 +5,12 @@
  */
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { revalidatePath } from 'next/cache'
+import { getAdminUser } from '@/lib/admin-auth'
 import { isSupabaseStorageUrl, isValidHttpUrl } from '@/lib/utils'
 import { auditLog } from '@/lib/audit'
 import { rateLimit } from '@/lib/rate-limit'
 import { logRouteError } from '@/lib/logger'
-
-async function getAdminUser() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { supabase, user: null, isAdmin: false }
-  const { data: profile } = await supabase
-    .from('profiles').select('role, status').eq('user_id', user.id).single()
-  return { supabase, user, isAdmin: profile?.role === 'admin' && profile?.status === 'active' }
-}
 
 export async function PATCH(
   req: Request,
@@ -84,11 +76,13 @@ export async function PATCH(
 
   const { error } = await supabase.from('events').update(updates).eq('id', id)
   if (error) {
-    console.error('[admin/events] PATCH:', error.message)
+    logRouteError('admin/events PATCH', error)
     return NextResponse.json({ success: false, message: 'Failed to update event.' }, { status: 500 })
   }
 
   await auditLog('event.update', user.id, { event_id: id, fields: Object.keys(updates) })
+  revalidatePath('/events', 'layout')
+  revalidatePath('/')
   return NextResponse.json({ success: true, message: 'Event updated.' })
   } catch (err) {
     logRouteError('admin/events PATCH', err)
@@ -119,11 +113,13 @@ export async function DELETE(
 
   const { error } = await supabase.from('events').delete().eq('id', id)
   if (error) {
-    console.error('[admin/events] DELETE:', error.message)
+    logRouteError('admin/events DELETE', error)
     return NextResponse.json({ success: false, message: 'Failed to delete event.' }, { status: 500 })
   }
 
   await auditLog('event.delete', user.id, { event_id: id })
+  revalidatePath('/events', 'layout')
+  revalidatePath('/')
   return NextResponse.json({ success: true, message: 'Event deleted.' })
   } catch (err) {
     logRouteError('admin/events DELETE', err)

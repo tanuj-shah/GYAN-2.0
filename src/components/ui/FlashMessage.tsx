@@ -30,7 +30,7 @@ export default function FlashMessage() {
   const { border, icon } = colorMap[flash.type] ?? colorMap.info
 
   return (
-    <div className="flash-enter fixed top-24 right-4 z-50 max-w-sm w-full bg-white rounded-lg shadow-xl border-l-4 overflow-hidden"
+    <div className="flash-enter fixed top-24 left-4 right-4 md:left-auto z-50 max-w-sm w-auto md:w-full bg-white rounded-lg shadow-xl border-l-4 overflow-hidden"
       style={{ borderLeftColor: border }}
     >
       <div className="p-4 flex items-start">

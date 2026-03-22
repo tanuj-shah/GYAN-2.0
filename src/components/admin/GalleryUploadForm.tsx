@@ -13,7 +13,7 @@ import FileUploadZone from '@/components/ui/FileUploadZone'
 import type { Event } from '@/types'
 
 interface GalleryUploadFormProps {
-  events: Pick<Event, 'id' | 'title'>[]
+  events: Pick<Event, 'id' | 'title' | 'event_date'>[]
   preselectedEventId?: number
 }
 
@@ -21,9 +21,8 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
   const router = useRouter()
   const { setFlash } = useAuthStore()
 
-  const [mode, setMode] = useState<'existing' | 'new'>(preselectedEventId ? 'existing' : 'existing')
   const [selectedEventId, setSelectedEventId] = useState<string>(preselectedEventId?.toString() ?? '')
-  const [newEventTitle, setNewEventTitle] = useState('')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'upcoming' | 'past'>('all')
   const [files, setFiles] = useState<File[]>([])
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -34,58 +33,36 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
       setFlash({ type: 'error', message: 'Please select at least one image.' })
       return
     }
+    if (!selectedEventId) {
+      setFlash({ type: 'error', message: 'Please select an event.' })
+      return
+    }
 
     setUploading(true)
     setProgress(0)
 
     try {
       const supabase = createClient()
-      let event_id: number
+      const event_id = parseInt(selectedEventId)
 
-      if (mode === 'new') {
-        if (!newEventTitle.trim()) {
-          setFlash({ type: 'error', message: 'Please enter an event name.' })
-          setUploading(false)
-          return
-        }
-        // Create minimal event record
-        const res = await fetch('/api/admin/events', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: newEventTitle.trim(),
-            description: 'Gallery album',
-            event_date: new Date().toISOString(),
-          }),
+      // Upload all files to Supabase Storage in parallel
+      let completed = 0
+      const uploaded = await Promise.all(
+        files.map(async (file) => {
+          const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
+          const path = `gallery/${event_id}/${crypto.randomUUID()}.${ext}`
+          const { error: uploadErr } = await supabase.storage
+            .from('gallery')
+            .upload(path, file, { upsert: false })
+
+          if (uploadErr) throw new Error(`Failed to upload ${file.name}: ${uploadErr.message}`)
+
+          const { data: urlData } = supabase.storage.from('gallery').getPublicUrl(path)
+          completed++
+          setProgress(Math.round((completed / files.length) * 100))
+          return { image_url: urlData.publicUrl, title: file.name.replace(/\.[^.]+$/, '') }
         })
-        const data = await res.json()
-        if (!data.success) throw new Error(data.message)
-        event_id = data.data.id
-      } else {
-        if (!selectedEventId) {
-          setFlash({ type: 'error', message: 'Please select an event.' })
-          setUploading(false)
-          return
-        }
-        event_id = parseInt(selectedEventId)
-      }
-
-      // Upload each file to Supabase Storage
-      const uploaded: Array<{ image_url: string; title: string }> = []
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i]
-        const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
-        const path = `gallery/${event_id}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`
-        const { error: uploadErr } = await supabase.storage
-          .from('gallery')
-          .upload(path, file, { upsert: false })
-
-        if (uploadErr) throw new Error(`Failed to upload ${file.name}: ${uploadErr.message}`)
-
-        const { data: urlData } = supabase.storage.from('gallery').getPublicUrl(path)
-        uploaded.push({ image_url: urlData.publicUrl, title: file.name.replace(/\.[^.]+$/, '') })
-        setProgress(Math.round(((i + 1) / files.length) * 100))
-      }
+      )
 
       // Save image records to DB
       const res = await fetch('/api/admin/gallery', {
@@ -112,48 +89,47 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
 
   return (
     <form onSubmit={handleUpload} className="space-y-6">
-      {/* Event selector mode toggle */}
+      {/* Event selector */}
       <div>
         <label className={labelCls}>Event Album</label>
-        <div className="flex gap-3 mb-4">
-          {(['existing', 'new'] as const).map(m => (
+        <div className="flex gap-2 mb-2">
+          {(['all', 'upcoming', 'past'] as const).map(f => (
             <button
-              key={m}
+              key={f}
               type="button"
-              onClick={() => setMode(m)}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
-                mode === m
-                  ? 'bg-secondary text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              onClick={() => setStatusFilter(f)}
+              className={`px-3 py-1 text-xs font-bold rounded-lg border transition-all ${
+                statusFilter === f
+                  ? 'bg-secondary text-white border-secondary'
+                  : 'bg-white text-gray-500 border-gray-200 hover:border-secondary hover:text-secondary'
               }`}
             >
-              {m === 'existing' ? 'Existing Event' : 'New Event'}
+              {f === 'all' ? 'All' : f === 'upcoming' ? 'Upcoming' : 'Past'}
             </button>
           ))}
         </div>
-
-        {mode === 'existing' ? (
-          <select
-            value={selectedEventId}
-            onChange={e => setSelectedEventId(e.target.value)}
-            className={inputCls}
-            required
-          >
-            <option value="">— Select an event —</option>
-            {events.map(ev => (
-              <option key={ev.id} value={ev.id}>{ev.title}</option>
-            ))}
-          </select>
-        ) : (
-          <input
-            type="text"
-            value={newEventTitle}
-            onChange={e => setNewEventTitle(e.target.value)}
-            className={inputCls}
-            placeholder="Event name for new album"
-            required={mode === 'new'}
-          />
-        )}
+        <select
+          value={selectedEventId}
+          onChange={e => setSelectedEventId(e.target.value)}
+          className={inputCls}
+          required
+        >
+          <option value="">— Select an event —</option>
+          {events
+            .filter(ev => {
+              if (statusFilter === 'all') return true
+              const isPast = new Date(ev.event_date) < new Date()
+              return statusFilter === 'past' ? isPast : !isPast
+            })
+            .map(ev => {
+              const date = ev.event_date
+                ? new Date(ev.event_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+                : ''
+              return (
+                <option key={ev.id} value={ev.id}>{ev.title}{date ? ` — ${date}` : ''}</option>
+              )
+            })}
+        </select>
       </div>
 
       {/* File drop zone */}
@@ -163,11 +139,11 @@ export default function GalleryUploadForm({ events, preselectedEventId }: Galler
           files={files}
           onFilesChange={setFiles}
           accept="image/png,image/jpeg,image/webp"
-          maxSizeMB={8}
+          maxSizeMB={2}
           multiple={true}
           preview={false}
           label="Drop photos here or click to browse"
-          hint="PNG, JPEG, WebP — max 8 MB each"
+          hint="PNG, JPEG, WebP — max 2 MB each"
         />
       </div>
 

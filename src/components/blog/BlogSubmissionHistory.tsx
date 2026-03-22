@@ -23,17 +23,22 @@ const STATUS_STYLES: Record<string, string> = {
 export default function BlogSubmissionHistory({ userId }: Props) {
   const [blogs, setBlogs] = useState<Blog[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     async function fetchBlogs() {
       const supabase = createClient()
-      const { data } = await supabase
+      const { data, error: fetchError } = await supabase
         .from('blogs')
         .select('id, title, status, created_at, slug')
         .eq('user_id', userId)
         .order('created_at', { ascending: false })
         .limit(10)
-      setBlogs((data ?? []) as Blog[])
+      if (fetchError) {
+        setError('Unable to load submissions. Please try again.')
+      } else {
+        setBlogs((data ?? []) as Blog[])
+      }
       setLoading(false)
     }
     fetchBlogs()
@@ -50,6 +55,10 @@ export default function BlogSubmissionHistory({ userId }: Props) {
         {loading ? (
           <div className="py-8 flex justify-center">
             <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        ) : error ? (
+          <div className="py-8 text-center">
+            <p className="text-xs text-red-400 font-bold uppercase tracking-widest">{error}</p>
           </div>
         ) : blogs.length === 0 ? (
           <div className="py-8 text-center">

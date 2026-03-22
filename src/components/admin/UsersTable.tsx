@@ -6,6 +6,7 @@
  */
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { useAuthStore } from '@/store/authStore'
 import { formatDate } from '@/lib/utils'
 import type { Profile } from '@/types'
@@ -96,8 +97,7 @@ export default function UsersTable({ users: initialUsers }: UsersTableProps) {
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
                     {user.photo_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={user.photo_url} alt={user.full_name} className="w-9 h-9 rounded-xl object-cover" />
+                      <Image src={user.photo_url} alt={user.full_name || 'User avatar'} width={36} height={36} className="w-9 h-9 rounded-xl object-cover" />
                     ) : (
                       <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-secondary to-navy flex items-center justify-center text-white text-xs font-black">
                         {user.full_name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'U'}
@@ -105,7 +105,8 @@ export default function UsersTable({ users: initialUsers }: UsersTableProps) {
                     )}
                     <div>
                       <p className="text-sm font-bold text-gray-900">{user.full_name || '—'}</p>
-                      <p className="text-xs text-gray-400">{user.profession || 'No profession'}</p>
+                      <p className="text-xs text-gray-400">{user.email}</p>
+                      <p className="text-xs text-gray-300">{user.profession || 'No profession'}</p>
                     </div>
                   </div>
                 </td>

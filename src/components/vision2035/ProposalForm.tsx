@@ -89,23 +89,24 @@ export default function ProposalForm({ userId }: Props) {
     try {
       const supabase = createClient()
 
-      // Upload attachments
-      const uploadedAttachments: ProposalAttachment[] = []
-      for (const file of attachments) {
-        const path = `${userId}/${Date.now()}_${file.name.replace(/\s+/g, '_')}`
-        const { error: uploadError } = await supabase.storage
-          .from('vision2035')
-          .upload(path, file)
-        if (uploadError) throw new Error(`Failed to upload ${file.name}: ${uploadError.message}`)
-        const { data: urlData } = supabase.storage.from('vision2035').getPublicUrl(path)
-        uploadedAttachments.push({
-          name: file.name,
-          stored_name: path,
-          mime_type: file.type,
-          size: file.size,
-          url: urlData.publicUrl,
+      // Upload attachments in parallel
+      const uploadedAttachments: ProposalAttachment[] = await Promise.all(
+        attachments.map(async (file): Promise<ProposalAttachment> => {
+          const path = `${userId}/${crypto.randomUUID()}_${file.name.replace(/\s+/g, '_')}`
+          const { error: uploadError } = await supabase.storage
+            .from('vision2035')
+            .upload(path, file)
+          if (uploadError) throw new Error(`Failed to upload ${file.name}: ${uploadError.message}`)
+          const { data: urlData } = supabase.storage.from('vision2035').getPublicUrl(path)
+          return {
+            name: file.name,
+            stored_name: path,
+            mime_type: file.type,
+            size: file.size,
+            url: urlData.publicUrl,
+          }
         })
-      }
+      )
 
       const res = await fetch('/api/vision2035/submit', {
         method: 'POST',
@@ -268,11 +269,11 @@ export default function ProposalForm({ userId }: Props) {
             files={attachments}
             onFilesChange={setAttachments}
             accept=".pdf,.xls,.xlsx,.csv,.png,.jpg,.jpeg"
-            maxSizeMB={10}
+            maxSizeMB={2}
             multiple={true}
             preview={false}
             label="Attach supporting documents"
-            hint="PDF, Excel, CSV, Images — max 10 MB each"
+            hint="PDF, Excel, CSV, Images — max 2 MB each"
           />
         </div>
 

@@ -141,29 +141,31 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              {/* Social Links */}
-              <div>
-                <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Follow &amp; Connect</h3>
-                <div className="flex gap-3">
-                  {SOCIALS.map(({ name, href, icon }) => (
-                    <a
-                      key={name}
-                      href={href}
-                      aria-label={name}
-                      className="w-12 h-12 bg-gray-100 hover:bg-primary text-gray-500 hover:text-white rounded-xl flex items-center justify-center transition-all duration-300"
-                    >
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        {icon}
-                      </svg>
-                    </a>
-                  ))}
+              {/* Social Links — only shown when real URLs are configured */}
+              {SOCIALS.filter(s => s.href !== '#').length > 0 && (
+                <div>
+                  <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Follow &amp; Connect</h3>
+                  <div className="flex gap-3">
+                    {SOCIALS.filter(s => s.href !== '#').map(({ name, href, icon }) => (
+                      <a
+                        key={name}
+                        href={href}
+                        aria-label={name}
+                        className="w-12 h-12 bg-gray-100 hover:bg-primary text-gray-500 hover:text-white rounded-xl flex items-center justify-center transition-all duration-300"
+                      >
+                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                          {icon}
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* Right: Contact Form */}
             <div>
-              <div className="bg-white rounded-[2.5rem] border-[3px] border-maroon shadow-xl p-10">
+              <div className="bg-white rounded-2xl md:rounded-[2.5rem] border-[3px] border-maroon shadow-xl p-6 md:p-10">
                 <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight mb-2">Send a Message</h3>
                 <p className="text-gray-500 text-sm mb-8">Fill in the form and we&apos;ll get back to you as soon as possible.</p>
                 <ContactForm />

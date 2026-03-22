@@ -6,12 +6,13 @@
  * Auth: Supabase signUp() → trigger creates profile row → OTP email sent
  */
 
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { validatePassword } from '@/lib/utils'
+import { Toast } from '@/components/ui/Toast'
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -22,6 +23,7 @@ export default function RegisterPage() {
   const [passwordConfirm, setPasswordConfirm] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const clearError = useCallback(() => setError(null), [])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -42,7 +44,7 @@ export default function RegisterPage() {
     try {
       const supabase = createClient()
 
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -52,11 +54,13 @@ export default function RegisterPage() {
       })
 
       if (signUpError) {
-        if (signUpError.message.includes('already registered')) {
-          setError('This email is already registered. Please login instead.')
-        } else {
-          setError(signUpError.message)
-        }
+        setError(signUpError.message)
+        return
+      }
+
+      // Supabase returns no error but empty identities when email is already registered
+      if (signUpData.user && signUpData.user.identities?.length === 0) {
+        setError('This email is already registered. Please login instead.')
         return
       }
 
@@ -71,6 +75,9 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen">
+      {/* Error Toast — fixed top-right, does not block fields */}
+      <Toast message={error} type="error" onClose={clearError} />
+
       {/* Hero with mountain + flags */}
       <div className="relative bg-white pt-24 pb-16 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none hidden md:block select-none overflow-hidden" aria-hidden="true">
@@ -101,7 +108,7 @@ export default function RegisterPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 md:-mt-20 relative z-20 pb-12 md:pb-32">
         {/* Split card: Why Join (left) + Form (right) */}
-        <div className="bg-white rounded-[2rem] md:rounded-[3rem] shadow-2xl overflow-hidden border border-gray-100 mb-12 md:mb-20">
+        <div className="bg-white rounded-2xl md:rounded-[3rem] shadow-2xl overflow-hidden border border-gray-100 mb-12 md:mb-20">
           <div className="lg:grid lg:grid-cols-2">
             {/* Left: Why Join */}
             <div className="p-6 md:p-20 flex flex-col justify-center">
@@ -131,13 +138,6 @@ export default function RegisterPage() {
                     <Link href="/auth/login" className="text-primary font-semibold hover:underline">Sign in here</Link>
                   </p>
                 </div>
-
-                {/* Error */}
-                {error && (
-                  <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r-lg">
-                    <p className="text-sm text-red-700 font-medium">{error}</p>
-                  </div>
-                )}
 
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   {/* Full Name */}
@@ -175,7 +175,28 @@ export default function RegisterPage() {
                       value={password} onChange={e => setPassword(e.target.value)}
                       className="block w-full px-4 py-3 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm text-gray-900 placeholder-gray-400"
                     />
-                    <p className="text-xs text-gray-500 mt-1">Minimum 8 characters recommended</p>
+                    {password.length > 0 && (
+                      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+                        {[
+                          { label: '8+ characters',     met: password.length >= 8 },
+                          { label: '1 uppercase letter', met: /[A-Z]/.test(password) },
+                          { label: '1 number',           met: /[0-9]/.test(password) },
+                          { label: '1 lowercase letter', met: /[a-z]/.test(password) },
+                        ].map(({ label, met }) => (
+                          <span key={label} className={`flex items-center gap-1 text-xs font-medium transition-colors ${met ? 'text-green-600' : 'text-gray-400'}`}>
+                            <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                              {met
+                                ? <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                : <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />}
+                            </svg>
+                            {label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {password.length === 0 && (
+                      <p className="text-xs text-gray-400 mt-1">Must have 8+ chars, uppercase, lowercase &amp; number</p>
+                    )}
                   </div>
 
                   {/* Confirm Password */}
@@ -258,7 +279,7 @@ export default function RegisterPage() {
             },
           ].map(({ label, borderColor, icon, iconColor, text }) => (
             <div key={label}
-              className="bg-white p-12 rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 group"
+              className="bg-white p-6 md:p-12 rounded-2xl md:rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 group"
               style={{ border: `3px solid ${borderColor}` }}
             >
               <div className="w-16 h-16 bg-white border border-gray-100 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-all duration-500"
@@ -274,13 +295,13 @@ export default function RegisterPage() {
         </div>
 
         {/* Strategic Alliances */}
-        <div className="mt-16 md:mt-32 bg-gray-100/50 backdrop-blur-md rounded-[2rem] md:rounded-[3rem] p-8 md:p-24 border border-gray-100 text-center">
-          <h2 className="text-2xl font-black text-gray-900 uppercase tracking-widest mb-12">
+        <div className="mt-16 md:mt-32 bg-gray-100/50 backdrop-blur-md rounded-2xl md:rounded-[3rem] p-6 md:p-24 border border-gray-100 text-center">
+          <h2 className="text-xl md:text-2xl font-black text-gray-900 uppercase tracking-widest mb-8 md:mb-12">
             Trusted Strategic Alliances
           </h2>
-          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-12 md:gap-20 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
             {['IRD Nepal', 'Youth Council', 'National Hub', 'Gov Relations'].map(name => (
-              <span key={name} className="text-3xl font-black text-gray-900 tracking-tighter uppercase whitespace-nowrap">
+              <span key={name} className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tighter uppercase whitespace-nowrap">
                 {name}
               </span>
             ))}

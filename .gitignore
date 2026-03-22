@@ -1,7 +1,7 @@
 # ══════════════════════════════════════════════════════════
 # GYAN 2.0 — .gitignore
-# Stack: Next.js 16 / React 19 / Supabase / Tailwind CSS
-# Deployment: Vercel
+# Stack: Next.js 16 / React 19 / Supabase / Tailwind CSS v4
+# Testing: Vitest · Deployment: Vercel
 # ══════════════════════════════════════════════════════════
 
 # ── Node.js Dependencies ─────────────────────────────────
@@ -29,25 +29,39 @@ dist/
 # ── Vercel ────────────────────────────────────────────────
 .vercel/
 
+# ── Supabase CLI ──────────────────────────────────────────
+supabase/.temp/
+supabase/.branches/
+supabase/.gitignore
+
 # ── TypeScript ────────────────────────────────────────────
 *.tsbuildinfo
 next-env.d.ts
 
-# ── Testing & Coverage ───────────────────────────────────
+# ── Testing & Coverage (Vitest) ───────────────────────────
 coverage/
 .nyc_output/
+.vitest/
+
+# ── Linting & Formatting ─────────────────────────────────
+.eslintcache
 
 # ── Debug Logs ────────────────────────────────────────────
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
 # ── OS-Specific Files ────────────────────────────────────
+# macOS
 .DS_Store
+# Windows
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+# Linux
+*~
 
 # ── IDE / Editor Files ───────────────────────────────────
 .vscode/
@@ -55,20 +69,23 @@ Desktop.ini
 .claude/
 *.swp
 *.swo
-*~
 
 # ── Certificates & Keys (never commit private keys) ──────
 *.pem
 *.key
 
-# ── PHP Legacy (from GYAN 1.0 — safe to keep) ────────────
+# ── PHP Legacy (from GYAN 1.0) ────────────────────────────
 vendor/
-*.log
 .phpunit.result.cache
 
-# ── Misc ──────────────────────────────────────────────────
+# ── Archives & Misc ─────────────────────────────────────
 *.tgz
+*.tar.gz
+*.zip
 .cache/
+
+# ── MCP Config (may contain secrets) ─────────────────────
+.mcp.json
 
 # ── Internal Audit & Dev Notes (never commit) ────────────
 # Security reports, bug trackers, and prompt files expose
@@ -76,9 +93,6 @@ vendor/
 security_vulnerability.md
 test-bugs-fix.md
 prompt for security
-PRE_DEPLOYMENT_CHECKLIST.md
-PRE_PRODUCTION_CHECKLIST.md
+PRE_DEPLOYMENT_CHECKLIST.*
+PRE_PRODUCTION_CHECKLIST.*
 supabase-schema.md
-
-# ── MCP Config (may contain secrets) ─────────────────
-.mcp.json

@@ -2,50 +2,26 @@
 
 /**
  * NotificationBell — Notification center for Vision 2035 proposal updates.
- * Replaces: Alpine.js notification component in dashboard.php.
+ * State is shared via authStore so all instances (navbar + dashboard) stay in sync.
  */
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { timeAgo } from '@/lib/utils'
-import type { VisionNotification } from '@/types'
+import { useAuthStore } from '@/store/authStore'
 
 export default function NotificationBell() {
   const [open, setOpen] = useState(false)
-  const [notifications, setNotifications] = useState<VisionNotification[]>([])
-  const [loading, setLoading] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
+  const {
+    notifications,
+    notificationsLoading: loading,
+    notificationsError: fetchError,
+    fetchNotifications,
+    markNotificationRead,
+  } = useAuthStore()
+
   const unreadCount = notifications.filter(n => !n.is_read).length
-
-  async function fetchNotifications() {
-    setLoading(true)
-    try {
-      const res = await fetch('/api/vision2035/notifications')
-      if (res.ok) {
-        const { data } = await res.json()
-        setNotifications(data ?? [])
-      }
-    } catch {
-      // Silent fail
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  async function markRead(id: number) {
-    try {
-      await fetch('/api/vision2035/notifications', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }),
-      })
-      setNotifications(prev =>
-        prev.map(n => n.id === id ? { ...n, is_read: true } : n)
-      )
-    } catch {
-      // Silent fail
-    }
-  }
 
   useEffect(() => {
     fetchNotifications()
@@ -81,7 +57,7 @@ export default function NotificationBell() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 top-14 w-80 bg-white border border-gray-100 rounded-[1.5rem] shadow-2xl z-50 overflow-hidden">
+        <div className="absolute right-0 top-14 w-80 bg-white border border-gray-100 rounded-[1.5rem] shadow-2xl z-[200] overflow-hidden">
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-50">
             <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest">Notifications</h3>
             {unreadCount > 0 && (
@@ -95,6 +71,10 @@ export default function NotificationBell() {
             {loading ? (
               <div className="py-8 text-center">
                 <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+              </div>
+            ) : fetchError ? (
+              <div className="py-8 text-center">
+                <p className="text-sm text-red-400">Unable to load notifications.</p>
               </div>
             ) : notifications.length === 0 ? (
               <div className="py-8 text-center">
@@ -114,7 +94,7 @@ export default function NotificationBell() {
                     </div>
                     {!n.is_read && (
                       <button
-                        onClick={() => markRead(n.id)}
+                        onClick={() => markNotificationRead(n.id)}
                         className="text-xs text-gray-300 hover:text-primary flex-shrink-0 transition-colors font-bold"
                       >
                         ✓

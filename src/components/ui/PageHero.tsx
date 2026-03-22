@@ -10,15 +10,16 @@ interface PageHeroProps {
   badge?: string
   title: string
   subtitle?: string
+  backgroundImage?: string
 }
 
-export default function PageHero({ badge, title, subtitle }: PageHeroProps) {
+export default function PageHero({ badge, title, subtitle, backgroundImage }: PageHeroProps) {
   return (
     <section className="relative pt-32 pb-20 overflow-hidden bg-white">
       {/* Mountain backdrop */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/img/mountain.webp"
+          src={backgroundImage ?? '/img/mountain.webp'}
           alt=""
           fill
           className="object-cover object-top opacity-20"
@@ -59,11 +60,11 @@ export default function PageHero({ badge, title, subtitle }: PageHeroProps) {
             <div className="h-px w-8 bg-primary" />
           </div>
         )}
-        <h1 className="text-4xl md:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-6">
+        <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-6">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-gray-500 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-gray-500 text-base md:text-xl font-medium max-w-2xl mx-auto leading-relaxed px-2 sm:px-0">
             {subtitle}
           </p>
         )}

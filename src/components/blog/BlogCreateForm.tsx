@@ -47,6 +47,11 @@ export default function BlogCreateForm({ userId }: Props) {
       setFlash({ type: 'error', message: 'Please write some content for your blog.' })
       return
     }
+    const wordCount = stripped.split(/\s+/).filter(Boolean).length
+    if (wordCount > 500) {
+      setFlash({ type: 'error', message: `Content exceeds the 500-word limit (currently ${wordCount} words). Please shorten it.` })
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -55,7 +60,7 @@ export default function BlogCreateForm({ userId }: Props) {
       if (imageFiles.length > 0) {
         const file = imageFiles[0]
         const ext = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
-        const path = `${userId}/${Date.now()}.${ext}`
+        const path = `${userId}/${crypto.randomUUID()}.${ext}`
         const supabase = createClient()
         const { error: uploadError } = await supabase.storage
           .from('blogs')
@@ -143,11 +148,11 @@ export default function BlogCreateForm({ userId }: Props) {
             files={imageFiles}
             onFilesChange={setImageFiles}
             accept="image/jpeg,image/png,image/webp"
-            maxSizeMB={5}
+            maxSizeMB={2}
             multiple={false}
             preview={true}
             label="Drop your cover image here"
-            hint="JPG, PNG, WebP — max 5 MB"
+            hint="JPG, PNG, WebP — max 2 MB"
           />
         </div>
 
@@ -162,6 +167,15 @@ export default function BlogCreateForm({ userId }: Props) {
             placeholder="Start writing your story..."
             minHeight="320px"
           />
+          {(() => {
+            const wc = content.replace(/<[^>]*>/g, '').trim().split(/\s+/).filter(Boolean).length
+            const isOver = wc > 500
+            return (
+              <p className={`text-xs mt-1 text-right ${isOver ? 'text-red-500 font-semibold' : 'text-gray-300'}`}>
+                {wc}/500 words
+              </p>
+            )
+          })()}
         </div>
 
         {/* Submit */}

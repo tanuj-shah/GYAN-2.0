@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     'Support GYAN\'s mission to empower Nepali youth globally. Your donation funds mentorship, community events, and national development programs.',
 }
 
+const PAYPAL_BUTTON_ID = process.env.NEXT_PUBLIC_PAYPAL_BUTTON_ID || 'LKNRRNPS7Y8VL'
+
 const IMPACT_ITEMS = [
   { amount: '$25', impact: 'Funds a youth workshop for 5 students' },
   { amount: '$50', impact: 'Sponsors one mentorship session' },
@@ -67,7 +69,7 @@ export default function DonatePage() {
 
             {/* Right: Donation Card */}
             <div>
-              <div className="bg-white rounded-[2.5rem] border-[3px] border-maroon shadow-xl p-10">
+              <div className="bg-white rounded-2xl md:rounded-[2.5rem] border-[3px] border-maroon shadow-xl p-6 md:p-10">
                 {/* Organization Info */}
                 <div className="text-center mb-8 pb-8 border-b border-gray-100">
                   <h3 className="text-2xl font-black text-gray-900 uppercase tracking-tight mb-2">IRD Nepal</h3>
@@ -96,7 +98,7 @@ export default function DonatePage() {
                 <div className="text-center mb-6">
                   <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-4">Donate Securely via PayPal</p>
                   <form action="https://www.paypal.com/donate" method="post" target="_blank">
-                    <input type="hidden" name="hosted_button_id" value="LKNRRNPS7Y8VL" />
+                    <input type="hidden" name="hosted_button_id" value={PAYPAL_BUTTON_ID} />
                     <button
                       type="submit"
                       className="w-full bg-[#0070BA] hover:bg-[#003087] text-white font-black uppercase tracking-widest text-sm px-8 py-5 rounded-2xl shadow-lg transition-all duration-300 flex items-center justify-center gap-3"

@@ -41,10 +41,10 @@ export default async function Vision2035Page() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-50 lg:flex">
       <DashboardSidebar user={authUser} />
 
-      <main className="flex-1 min-w-0 p-6 md:p-10">
+      <main className="flex-1 min-w-0 p-4 md:p-10">
         {/* Header */}
         <div className="mb-8">
           <Image

@@ -16,16 +16,28 @@ interface EventsListProps {
 
 export default function EventsList({ initialEvents }: EventsListProps) {
   const [events, setEvents] = useState(initialEvents)
+  const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'upcoming' | 'past'>('all')
   const [regFilter, setRegFilter] = useState<'all' | 'enabled' | 'disabled'>('all')
   const [loading, setLoading] = useState<Record<number, boolean>>({})
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null)
   const { setFlash } = useAuthStore()
 
+  const now = new Date()
+
   const filtered = events.filter(e => {
-    if (statusFilter !== 'all' && e.event_status !== statusFilter) return false
+    const isPast = new Date(e.event_date) < now
+    if (statusFilter === 'upcoming' && isPast) return false
+    if (statusFilter === 'past' && !isPast) return false
     if (regFilter === 'enabled' && !e.registration_enabled) return false
     if (regFilter === 'disabled' && e.registration_enabled) return false
+    if (search.trim()) {
+      const q = search.toLowerCase()
+      if (
+        !e.title.toLowerCase().includes(q) &&
+        !(e.location ?? '').toLowerCase().includes(q)
+      ) return false
+    }
     return true
   })
 
@@ -52,15 +64,25 @@ export default function EventsList({ initialEvents }: EventsListProps) {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
       {/* Header + Filters */}
-      <div className="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
-        <h2 className="text-lg font-black text-gray-900 flex-1">Events List</h2>
+      <div className="p-5 border-b border-gray-100 flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-black text-gray-900">Events List</h2>
+          <span className="text-xs text-gray-400 font-medium">{filtered.length} event{filtered.length !== 1 ? 's' : ''}</span>
+        </div>
+        <input
+          type="text"
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          placeholder="Search by title or location..."
+          className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-secondary/20"
+        />
         <div className="flex items-center gap-2">
-          <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as typeof statusFilter)} className={selectCls}>
+          <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as typeof statusFilter)} className={selectCls} aria-label="Filter events by status">
             <option value="all">All Status</option>
             <option value="upcoming">Upcoming</option>
             <option value="past">Past</option>
           </select>
-          <select value={regFilter} onChange={e => setRegFilter(e.target.value as typeof regFilter)} className={selectCls}>
+          <select value={regFilter} onChange={e => setRegFilter(e.target.value as typeof regFilter)} className={selectCls} aria-label="Filter events by registration">
             <option value="all">All Reg</option>
             <option value="enabled">Reg On</option>
             <option value="disabled">Reg Off</option>
@@ -86,11 +108,11 @@ export default function EventsList({ initialEvents }: EventsListProps) {
                 )}
                 <div className="flex items-center gap-2 mt-2">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                    event.event_status === 'upcoming'
+                    new Date(event.event_date) >= now
                       ? 'bg-green-100 text-green-700'
                       : 'bg-gray-100 text-gray-600'
                   }`}>
-                    {event.event_status === 'upcoming' ? 'Upcoming' : 'Past'}
+                    {new Date(event.event_date) >= now ? 'Upcoming' : 'Past'}
                   </span>
                   {event.registration_enabled && (
                     <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700">

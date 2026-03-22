@@ -4,21 +4,24 @@
  */
 
 import type { Metadata } from 'next'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import BlogsTable from '@/components/admin/BlogsTable'
 import type { Blog } from '@/types'
 
 export const metadata: Metadata = { title: 'Blog Review — Admin' }
 
-export default async function AdminBlogsPage() {
-  const supabase = await createClient()
+// Always fetch fresh data — no caching for admin moderation queue
+export const dynamic = 'force-dynamic'
 
-  // Fetch blogs without FK join (blogs.user_id references auth.users, not profiles)
-  // Limit each status to 50 to prevent loading thousands of records at once
+export default async function AdminBlogsPage() {
+  // Use service-role client: admin is already verified by admin layout.
+  // This guarantees we see ALL blogs regardless of RLS policy state.
+  const db = getSupabaseAdmin()
+
   const [pendingRes, approvedRes, rejectedRes] = await Promise.all([
-    supabase.from('blogs').select('*').eq('status', 'pending').order('created_at', { ascending: false }).limit(50),
-    supabase.from('blogs').select('*').eq('status', 'approved').order('created_at', { ascending: false }).limit(50),
-    supabase.from('blogs').select('*').eq('status', 'rejected').order('created_at', { ascending: false }).limit(50),
+    db.from('blogs').select('*').eq('status', 'pending').order('created_at', { ascending: false }).limit(50),
+    db.from('blogs').select('*').eq('status', 'approved').order('created_at', { ascending: false }).limit(50),
+    db.from('blogs').select('*').eq('status', 'rejected').order('created_at', { ascending: false }).limit(50),
   ])
 
   const allBlogs = [
@@ -32,7 +35,7 @@ export default async function AdminBlogsPage() {
   let profileMap: Record<string, { full_name: string }> = {}
 
   if (userIds.length > 0) {
-    const { data: profiles } = await supabase
+    const { data: profiles } = await db
       .from('profiles')
       .select('user_id, full_name')
       .in('user_id', userIds)

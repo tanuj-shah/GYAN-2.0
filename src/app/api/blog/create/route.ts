@@ -9,6 +9,14 @@ import { rateLimit } from '@/lib/rate-limit'
 import { NextResponse } from 'next/server'
 import { logRouteError } from '@/lib/logger'
 import DOMPurify from 'isomorphic-dompurify'
+import { z } from 'zod'
+
+const BlogCreateSchema = z.object({
+  title: z.string().min(1, 'Blog title is required.').max(255, 'Title must be 255 characters or fewer.'),
+  content: z.string().min(1, 'Blog content cannot be empty.'),
+  excerpt: z.string().optional().nullable(),
+  featured_image: z.string().optional().nullable(),
+})
 
 export async function POST(request: Request) {
   try {
@@ -23,16 +31,16 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
-    const { title, excerpt, content, featured_image } = body
 
-    // Validate required fields
-    if (!title?.trim()) {
-      return NextResponse.json({ success: false, message: 'Blog title is required.' }, { status: 400 })
+    // ── Validate basic fields with Zod ────────────────────────────
+    const parseResult = BlogCreateSchema.safeParse(body)
+    if (!parseResult.success) {
+      return NextResponse.json({ success: false, message: parseResult.error.issues[0].message }, { status: 400 })
     }
-    if (title.trim().length > 255) {
-      return NextResponse.json({ success: false, message: 'Title must be 255 characters or fewer.' }, { status: 400 })
-    }
-    const stripped = content?.replace(/<[^>]*>/g, '').trim() ?? ''
+    const { title, excerpt, content, featured_image } = parseResult.data
+
+    // Check that content isn't just HTML tags with no text
+    const stripped = content.replace(/<[^>]*>/g, '').trim()
     if (!stripped) {
       return NextResponse.json({ success: false, message: 'Blog content cannot be empty.' }, { status: 400 })
     }

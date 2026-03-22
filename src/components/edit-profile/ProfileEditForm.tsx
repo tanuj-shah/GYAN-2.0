@@ -44,8 +44,8 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (file.size > 2 * 1024 * 1024) {
-      setFlash({ type: 'error', message: 'Photo must be under 2MB.' })
+    if (file.size > 1 * 1024 * 1024) {
+      setFlash({ type: 'error', message: 'Photo must be under 1MB.' })
       return
     }
 
@@ -201,7 +201,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
                   className="px-6 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-700 hover:border-primary hover:text-primary transition-all">
                   Change Photo
                 </button>
-                <p className="text-xs text-gray-400 mt-1.5">JPG, PNG or WebP — Max 2MB</p>
+                <p className="text-xs text-gray-400 mt-1.5">JPG, PNG or WebP — Max 1MB</p>
               </div>
             </div>
           </div>

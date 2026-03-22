@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-50 lg:flex">
       <AdminSidebar user={authUser} />
       <main className="flex-1 min-w-0 overflow-hidden">
         {children}

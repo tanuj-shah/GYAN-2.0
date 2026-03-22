@@ -41,7 +41,20 @@
   --sky-end: #F5ECD6;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Fixed background on the scroll-container (html) keeps the parallax effect
+     without breaking position:sticky on descendants.
+     background-attachment:fixed on a non-scroll-container div creates a
+     compositor layer that silently disables sticky for all its children. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #FFFCF5 0%, #FBF7EB 60%, #F5ECD6 100%);
+  background-color: #FBF7EB;
+  background-repeat: repeat, no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
 
 body {
   font-family: var(--font-sans);
@@ -53,15 +66,17 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
 }
 
+/* Body content headings — open up compact tracking for readability */
+main .tracking-tighter {
+  letter-spacing: 0.03em !important;
+}
+main .tracking-tight {
+  letter-spacing: 0.03em !important;
+}
+
 .font-serif { font-family: "Playfair Display", Georgia, serif; }
 
 .site-bg {
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #FFFCF5 0%, #FBF7EB 60%, #F5ECD6 100%) !important;
-  background-color: #FBF7EB !important;
-  background-repeat: repeat, no-repeat !important;
-  background-attachment: fixed !important;
   min-height: 100vh;
 }
 
@@ -168,7 +183,7 @@ h1, h2, h3, h4, h5, h6 {
 /* =====================================================
    SCROLL PERFORMANCE — from PHP performance.css
    ===================================================== */
-.group, article { contain: layout style; }
+.group, article { contain: style; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -176,5 +191,45 @@ h1, h2, h3, h4, h5, h6 {
     animation-iteration-count: 1 !important;
     transition-duration: 0ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbar for horizontal scroll navs */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =====================================================
+   MOBILE OPTIMIZATIONS
+   ===================================================== */
+
+/* Prevent horizontal overflow on mobile */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* background-attachment:fixed causes severe scroll jank on iOS/Android */
+  html {
+    background-attachment: scroll;
+  }
+
+  /* Stacked pillar cards: remove right border, add bottom border */
+  .pillar-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .pillar-card:last-child {
+    border-bottom: none;
+  }
+
+  /* Ensure touch targets are at least 44px */
+  button, a, [role="button"], input, select, textarea {
+    min-height: 44px;
+  }
+
+  /* Prevent text overflow from breaking layout */
+  h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 }

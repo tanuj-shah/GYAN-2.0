@@ -33,6 +33,12 @@ export default function NewsletterForm({ className, inputClassName, buttonClassN
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!email.trim()) return
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email.trim())) {
+      setStatus('error')
+      setMessage('Please enter a valid email address.')
+      return
+    }
     setStatus('loading')
     try {
       const res = await fetch('/api/newsletter', {

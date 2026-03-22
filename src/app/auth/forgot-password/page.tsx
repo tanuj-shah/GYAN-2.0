@@ -6,32 +6,11 @@
  * After sending, redirects to /auth/verify-reset for OTP entry
  */
 
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-
-function AlertBox({ type, message }: { type: 'error' | 'success'; message: string }) {
-  const isError = type === 'error'
-  return (
-    <div className={`${isError ? 'bg-red-50 border-red-500' : 'bg-green-50 border-green-500'} border-l-4 p-4 mb-6 rounded-r-lg`}>
-      <div className="flex">
-        <div className="flex-shrink-0">
-          <svg className={`h-5 w-5 ${isError ? 'text-red-500' : 'text-green-500'}`} viewBox="0 0 20 20" fill="currentColor">
-            {isError ? (
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-            ) : (
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            )}
-          </svg>
-        </div>
-        <div className="ml-3">
-          <p className={`text-sm font-medium ${isError ? 'text-red-700' : 'text-green-700'}`}>{message}</p>
-        </div>
-      </div>
-    </div>
-  )
-}
+import { Toast } from '@/components/ui/Toast'
 
 export default function ForgotPasswordPage() {
   const router = useRouter()
@@ -39,6 +18,8 @@ export default function ForgotPasswordPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
+  const clearError = useCallback(() => setError(null), [])
+  const clearSuccess = useCallback(() => setSuccess(null), [])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -47,13 +28,26 @@ export default function ForgotPasswordPage() {
     setSuccess(null)
 
     try {
+      // Check if the email is registered before sending reset OTP
+      const checkRes = await fetch('/api/auth/check-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      })
+      const { registered } = await checkRes.json()
+
+      if (!registered) {
+        setError('This email is not registered. Please check the address or create an account.')
+        return
+      }
+
       const supabase = createClient()
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/auth/callback?next=/auth/reset-password`,
       })
 
       if (resetError) {
-        setError('Unable to send reset email. Please check the address and try again.')
+        setError('Unable to send reset email. Please try again.')
         return
       }
 
@@ -70,6 +64,10 @@ export default function ForgotPasswordPage() {
     <section className="relative pt-32 pb-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-white via-white to-white z-0" />
 
+      {/* Toast popups — fixed top-right, do not block fields */}
+      <Toast message={error} type="error" onClose={clearError} />
+      <Toast message={success} type="success" onClose={clearSuccess} />
+
       <div className="max-w-md mx-auto px-6 relative z-10">
         <div className="bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 p-10 overflow-hidden">
           <div className="text-center mb-10">
@@ -81,9 +79,6 @@ export default function ForgotPasswordPage() {
             </h2>
             <p className="text-gray-500 font-medium">Enter your email to receive a password reset code.</p>
           </div>
-
-          {error && <AlertBox type="error" message={error} />}
-          {success && <AlertBox type="success" message={success} />}
 
           <form className="space-y-6" onSubmit={handleSubmit}>
             {/* Email */}
