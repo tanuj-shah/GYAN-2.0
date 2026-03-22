@@ -6,7 +6,6 @@
  */
 
 import { createClient } from '@/lib/supabase/server'
-import ReadingProgress from '@/components/blog/ReadingProgress'
 import { sanitizeHtml } from '@/lib/sanitize'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -78,10 +77,6 @@ export default async function BlogViewPage({ params }: Props) {
   const authorPhoto = authorProfile?.photo_url ?? null
 
   return (
-    <>
-      {/* ── Fixed Reading Progress Bar ────────────────────── */}
-      <ReadingProgress />
-
       <article className="min-h-screen">
 
         {/* ── Breadcrumb ─────────────────────────────────────── */}
@@ -245,6 +240,5 @@ export default async function BlogViewPage({ params }: Props) {
 
         </div>
       </article>
-    </>
   )
 }
