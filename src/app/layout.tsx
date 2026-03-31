@@ -18,19 +18,43 @@ const outfit = Outfit({
   display: 'swap',
 })
 
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://gyan.org.np'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'GYAN — Global Youth Alliance for Nepal',
     template: '%s — GYAN',
   },
   description:
     'Connecting, Inspiring, & Channeling the global community of Nepali youth directly into the mainstream development of Nepal.',
-  keywords: ['Nepal', 'Youth', 'Diaspora', 'Development', 'GYAN', 'Vision 2035'],
+  keywords: ['Nepal', 'Youth', 'Diaspora', 'Development', 'GYAN', 'Vision 2035', 'Nepali Youth', 'Global Nepali', 'Nepal Development'],
   openGraph: {
     title: 'GYAN — Global Youth Alliance for Nepal',
     description:
       'A premium digital platform connecting global Nepali youth for national development.',
     type: 'website',
+    siteName: 'GYAN',
+    locale: 'en_US',
+    url: siteUrl,
+    images: [
+      {
+        url: '/img/hero_2.webp',
+        width: 1200,
+        height: 630,
+        alt: 'GYAN — Global Youth Alliance for Nepal',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GYAN — Global Youth Alliance for Nepal',
+    description:
+      'Connecting, Inspiring, & Channeling the global community of Nepali youth directly into the mainstream development of Nepal.',
+    images: ['/img/hero_2.webp'],
+  },
+  alternates: {
+    canonical: siteUrl,
   },
 }
 
@@ -48,6 +72,23 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        />
+        {/* Organization JSON-LD structured data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'GYAN — Global Youth Alliance for Nepal',
+              url: siteUrl,
+              logo: `${siteUrl}/img/GYAN_Logo.png`,
+              description:
+                'Connecting, Inspiring, & Channeling the global community of Nepali youth directly into the mainstream development of Nepal.',
+              email: 'gyan@ird.com.np',
+              sameAs: [],
+            }),
+          }}
         />
       </head>
       {/*
