@@ -32,7 +32,7 @@ export default function ProfileEditForm({ profile, userId }: ProfileEditFormProp
     full_name: profile.full_name ?? '',
     country: profile.country ?? '',
     profession: profile.profession ?? '',
-    skills: profile.skills ?? '',
+    skills: profile.skills?.join(', ') ?? '',
     bio: profile.bio ?? '',
     is_public: profile.is_public ?? true,
     facebook: (profile.social_links as Record<string, string> | null)?.facebook ?? '',

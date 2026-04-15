@@ -17,9 +17,7 @@ function getInitials(name: string): string {
 }
 
 export default function MemberCard({ member }: MemberCardProps) {
-  const skills = member.skills
-    ? member.skills.split(',').map(s => s.trim()).filter(Boolean).slice(0, 3)
-    : []
+  const skills = member.skills ? member.skills.slice(0, 3) : []
   const social = (member.social_links ?? {}) as SocialLinks
 
   return (

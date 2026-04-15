@@ -63,7 +63,9 @@ export async function POST(request: Request) {
         full_name: full_name.trim(),
         country: country?.trim() || null,
         profession: profession?.trim() || null,
-        skills: skills?.trim() || null,
+        skills: skills?.trim()
+          ? skills.trim().split(',').map((s: string) => s.trim()).filter(Boolean)
+          : null,
         bio: bio?.trim() || null,
         is_public: Boolean(is_public),
         photo_url: photo_url || null,
