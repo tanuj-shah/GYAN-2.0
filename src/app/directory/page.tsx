@@ -37,12 +37,12 @@ export default async function DirectoryPage({ searchParams }: Props) {
 
   let query = supabase
     .from('profiles')
-    .select('user_id, full_name, profession, country, skills, photo_url, social_links, bio', { count: 'exact' })
+    .select('user_id, full_name, profession, country, skills, skills_text, photo_url, social_links, bio', { count: 'exact' })
     .eq('is_public', true)
     .neq('status', 'suspended')
 
   if (q?.trim()) {
-    query = query.or(`full_name.ilike.%${q.trim()}%,skills.ilike.%${q.trim()}%`)
+    query = query.or(`full_name.ilike.%${q.trim()}%,skills_text.ilike.%${q.trim()}%`)
   }
   if (country?.trim()) {
     query = query.ilike('country', `%${country.trim()}%`)

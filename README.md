@@ -1,309 +1,422 @@
-# GYAN: Global Youth Alliance for Nepal
-
-> **"Connecting, Inspiring, & Channeling the global community of Nepali youth directly into the mainstream development of Nepal."**
+<div align="center">
 
 ![GYAN Platform Backdrop](public/img/mountain.webp)
 
-GYAN (Global Youth Alliance for Nepal) is a premium digital platform built to unite the global Nepali diaspora. It connects professionals, visionaries, and leaders to foster national growth through collaboration, structured initiatives, and community-driven programs.
+# 🏔️ GYAN 2.0
 
-This is **GYAN 2.0** — a full rewrite of the original PHP/MySQL platform, rebuilt from the ground up with **Next.js 16**, **React 19**, **Supabase (PostgreSQL)**, and **Tailwind CSS 4**.
+### Global Youth Alliance for Nepal
 
----
+_"Connecting, Inspiring, & Channeling the global community of Nepali youth directly into the mainstream development of Nepal."_
 
-## Table of Contents
+<br />
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Architecture](#project-architecture)
-- [Project Structure](#project-structure)
-- [Setup and Installation](#setup-and-installation)
-- [Database Setup](#database-setup)
-- [Deployment](#deployment)
-- [Development Workflow](#development-workflow)
-- [Future Improvements](#future-improvements)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
----
+![Status](https://img.shields.io/badge/status-production-success?style=flat-square)
+![License](https://img.shields.io/badge/license-private-lightgrey?style=flat-square)
+![Node](https://img.shields.io/badge/node-%E2%89%A518.17-43853d?style=flat-square&logo=node.js&logoColor=white)
 
-## Features
-
-### Member Hub & Directory
-- Searchable member directory filtered by name, country, and profession.
-- Dynamic profiles with bio, skills, social links, and avatar upload.
-- Role-based access control (RBAC) with `user` and `admin` roles.
-- Profile strength indicator on the dashboard.
-
-### Vision 2035 Engine
-- Structured proposal submission system for nation-building ideas.
-- Proposals categorized by sector (Policy, Technical, Visionary, Local Issues).
-- Delegation targeting (Ministries, Municipalities, Local Level).
-- File attachments stored in a private Supabase bucket with signed URLs.
-- Admin review workflow with status updates and in-app notifications.
-- PDF export of proposals for offline distribution.
-
-### Events & Gallery
-- Event management with upcoming/past status and countdown timers.
-- Automatic status transitions via a scheduled cron job.
-- Optional event registration with external URL support.
-- Masonry-style gallery albums linked to events with lightbox viewing.
-
-### Insights Engine (Blog)
-- Rich text editor (TipTap) with character count for blog creation.
-- Multi-stage editorial workflow: Pending → Approved / Rejected.
-- Author attribution with profile linking and read-time estimates.
-- HTML sanitization on both write and read paths.
-
-### Contact & Newsletter
-- Public contact form with email notifications to admins.
-- Newsletter subscription endpoint with duplicate handling.
-
-### Authentication & Authorization
-- Full auth flow: registration, email OTP verification, login, password reset.
-- Middleware-level route protection for authenticated and admin routes.
-- Suspended account detection and blocking across the platform.
-- Zustand-based global auth state with Supabase `onAuthStateChange` listener.
-
-### Admin Panel
-- Dashboard with real-time stats (members, events, pending blogs, messages).
-- User management: approve, suspend, and delete accounts.
-- Blog review: approve or reject submissions.
-- Event CRUD with image upload and gallery management.
-- Contact message management with read/delete operations.
-- Vision 2035 proposal review with admin notes, notifications, and PDF download.
-- Audit logging for admin actions (dual persistence: stdout + database).
-
-### Rate Limiting
-- API-level rate limiting on public form endpoints using Upstash Redis.
-- Serverless-compatible, enforced on contact, newsletter, blog, and auth endpoints.
-
-### Donation
-- PayPal-integrated donation page with impact tiers.
+</div>
 
 ---
 
-## Tech Stack
+<div align="center">
 
-| Layer | Technology |
-|---|---|
-| **Framework** | Next.js 16 (App Router, Server Components, Route Handlers) |
-| **Language** | TypeScript 5 (strict mode) |
-| **UI** | React 19, Tailwind CSS 4, Swiper, TipTap rich text editor |
-| **State Management** | Zustand |
+### 🚀 A full rewrite of the original PHP/MySQL platform — rebuilt with modern, type-safe, server-first architecture.
+
+</div>
+
+<br />
+
+GYAN is a premium digital platform built to unite the global Nepali diaspora. It connects professionals, visionaries, and leaders to foster national growth through **collaboration, structured initiatives, and community-driven programs**.
+
+---
+
+## 📑 Table of Contents
+
+<table>
+<tr>
+<td>
+
+- [✨ Features](#-features)
+- [🧰 Tech Stack](#-tech-stack)
+- [🏛️ Architecture](#️-architecture)
+- [📂 Project Structure](#-project-structure)
+
+</td>
+<td>
+
+- [⚙️ Setup & Installation](#️-setup--installation)
+- [🗄️ Database](#️-database)
+- [🚢 Deployment](#-deployment)
+- [🧑‍💻 Development Workflow](#-development-workflow)
+
+</td>
+</tr>
+</table>
+
+---
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 👥 Member Hub & Directory
+- 🔍 Searchable directory — filter by name, country, profession
+- 🧑‍💼 Dynamic profiles (bio, skills, socials, avatar)
+- 🛡️ RBAC with `user` and `admin` roles
+- 📊 Profile-strength indicator on dashboard
+
+### 🎯 Vision 2035 Engine
+- 📝 Structured proposal submission for nation-building ideas
+- 🗂️ Categorized by sector (Policy, Technical, Visionary, Local)
+- 🎯 Delegation targeting (Ministries, Municipalities, Local)
+- 🔒 Private file attachments via signed URLs
+- ✅ Admin review workflow + in-app notifications
+- 📄 PDF export of proposals
+
+### 📅 Events & Gallery
+- 📆 Upcoming/past status with countdown timers
+- ⏱️ Automatic status transitions via scheduled cron
+- 🔗 Optional external registration URLs
+- 🖼️ Masonry-style albums with lightbox viewer
+
+### 📰 Insights Engine (Blog)
+- 📝 TipTap rich-text editor with character count
+- 🔄 Editorial workflow — Pending → Approved / Rejected
+- 🔗 Author attribution & read-time estimates
+- 🧼 HTML sanitization on write **and** read paths
+
+</td>
+<td width="50%" valign="top">
+
+### 🔐 Authentication & Authorization
+- 📨 Email OTP verification, password reset, PKCE
+- 🛡️ Middleware-level route protection
+- 🚫 Suspended-account detection platform-wide
+- 🗃️ Zustand global state + Supabase `onAuthStateChange`
+
+### 🎛️ Admin Panel
+- 📊 Dashboard with real-time stats
+- 👤 User management (approve · suspend · delete)
+- ✅ Blog review (approve / reject)
+- 📅 Event CRUD + gallery management
+- 💬 Contact message management
+- 🎯 Vision 2035 review, admin notes, PDF export
+- 📝 Dual-persistence audit logging (stdout + DB)
+
+### ✉️ Contact & Newsletter
+- 📮 Public contact form → email admins
+- 📬 Newsletter subscription with duplicate handling
+
+### 🧱 Rate Limiting
+- 🚦 Upstash Redis on public form endpoints
+- ☁️ Serverless-compatible — enforced on contact, newsletter, blog, auth
+
+### 💖 Donations
+- 💳 PayPal-integrated donation page with impact tiers
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🧰 Tech Stack
+
+<div align="center">
+
+| 🏗️ Layer | ⚡ Technology |
+|:---|:---|
+| **Framework** | Next.js 16 · App Router · Server Components · Route Handlers |
+| **Language** | TypeScript 5 (strict) |
+| **UI** | React 19 · Tailwind CSS 4 · Swiper · TipTap |
+| **State** | Zustand |
 | **Forms & Validation** | React Hook Form + Zod |
-| **Database** | PostgreSQL (via Supabase) |
-| **Auth** | Supabase Auth (email/password, OTP, PKCE) |
-| **Storage** | Supabase Storage (5 buckets: profiles, events, gallery, blogs, vision2035) |
+| **Database** | PostgreSQL (Supabase) |
+| **Auth** | Supabase Auth — email/password · OTP · PKCE |
+| **Storage** | Supabase Storage — 5 buckets |
 | **Rate Limiting** | Upstash Redis |
 | **Email** | Nodemailer (SMTP) |
-| **PDF Generation** | jsPDF |
-| **Date Utilities** | date-fns, nepali-date-converter |
+| **PDF** | jsPDF |
+| **Dates** | date-fns · nepali-date-converter |
 | **Sanitization** | isomorphic-dompurify |
 | **Testing** | Vitest |
-| **Linting** | ESLint 9 + eslint-config-next (Core Web Vitals + TypeScript) |
+| **Linting** | ESLint 9 + eslint-config-next |
 | **Deployment** | Vercel |
+
+</div>
 
 ---
 
-## Project Architecture
+## 🏛️ Architecture
 
 GYAN 2.0 follows the **Next.js App Router** architecture with a clean separation between server and client concerns:
 
 ```
-Browser ──► Next.js Middleware (auth guards) ──► App Router
-                                                    │
-                    ┌───────────────────────────────┼───────────────────────────────┐
-                    │                               │                               │
-              Server Components              Route Handlers               Client Components
-              (pages, layouts)              (src/app/api/**)            ('use client' files)
-                    │                               │                               │
-                    └───────────────────────────────┼───────────────────────────────┘
-                                                    │
-                                              Supabase SDK
-                                     ┌──────────────┼──────────────┐
-                                     │              │              │
-                                   Auth        PostgreSQL       Storage
-                                  (PKCE)     (with RLS)       (5 buckets)
+                    ┌─────────────┐
+                    │   Browser   │
+                    └──────┬──────┘
+                           │
+                           ▼
+              ┌───────────────────────────┐
+              │  Next.js Middleware       │  ◄── auth guards
+              │  (middleware.ts)          │
+              └──────────────┬────────────┘
+                             │
+                 ┌───────────┴───────────┐
+                 ▼                       ▼
+       ┌──────────────────┐    ┌──────────────────┐
+       │ Server Components│    │  Route Handlers  │
+       │  (pages/layouts) │    │ (src/app/api/**) │
+       └────────┬─────────┘    └────────┬─────────┘
+                │                       │
+                └───────────┬───────────┘
+                            ▼
+                   ┌─────────────────┐
+                   │  Supabase SDK   │
+                   └────────┬────────┘
+         ┌──────────────────┼──────────────────┐
+         ▼                  ▼                  ▼
+    ┌─────────┐       ┌──────────┐       ┌──────────┐
+    │  Auth   │       │ Postgres │       │ Storage  │
+    │ (PKCE)  │       │ (w/ RLS) │       │ 5 buckets│
+    └─────────┘       └──────────┘       └──────────┘
 ```
 
-**Key architectural decisions:**
+### 🧭 Key Architectural Decisions
 
-- **Server Components by default** — pages fetch data on the server with the Supabase server client, minimizing client-side JavaScript.
-- **Route Handlers as API layer** — all mutations go through `src/app/api/` endpoints with server-side validation and authorization.
-- **Middleware for route protection** — `middleware.ts` guards protected and admin routes before any page/API code executes.
-- **Row-Level Security (RLS)** — every database table enforces access control at the PostgreSQL level as a defense-in-depth layer.
-- **Database triggers** — prevent privilege escalation at the database level.
-- **Zustand for client state** — lightweight global store for auth state and flash messages.
+> 🖥️ **Server Components by default** — pages fetch data on the server with the Supabase server client, minimizing client-side JavaScript.
+>
+> 🛣️ **Route Handlers as API layer** — all mutations go through `src/app/api/` endpoints with server-side validation and authorization.
+>
+> 🛡️ **Middleware for route protection** — [`middleware.ts`](middleware.ts) guards protected and admin routes before any page/API code executes.
+>
+> 🔐 **Row-Level Security (RLS)** — every database table enforces access control at the PostgreSQL level as defense-in-depth.
+>
+> 🧱 **Database triggers** — prevent privilege escalation at the database level.
+>
+> 🧪 **Zustand for client state** — lightweight global store for auth state and flash messages.
 
 ---
 
-## Project Structure
+## 📂 Project Structure
 
 ```
 gyan-2.0/
-├── middleware.ts          # Route protection (auth + admin guards)
-├── next.config.ts         # Security headers, CSP, image domains
-├── vercel.json            # Cron job configuration
-├── public/img/            # Static images
+├── 📄 middleware.ts          → Route protection (auth + admin guards)
+├── ⚙️  next.config.ts         → Security headers, CSP, image domains
+├── ⏰ vercel.json             → Cron job configuration
+├── 🖼️  public/img/            → Static images
 │
-├── src/
-│   ├── app/               # Next.js App Router (pages + API routes)
-│   │   ├── auth/          # Auth pages (login, register, verify, reset)
-│   │   ├── admin/         # Admin panel (server-verified)
-│   │   ├── api/           # API route handlers
-│   │   └── ...            # Public pages (blog, events, gallery, directory, etc.)
+├── 📁 src/
+│   ├── 📁 app/               → Next.js App Router (pages + API)
+│   │   ├── 🔐 auth/          → Login, register, verify, reset
+│   │   ├── 👑 admin/         → Admin panel (server-verified)
+│   │   ├── 🔌 api/           → API route handlers
+│   │   └── 🌐 ...            → Public pages (blog, events, etc.)
 │   │
-│   ├── components/        # React components organized by feature
-│   ├── hooks/             # Custom hooks (auth state)
-│   ├── lib/               # Utilities, email service, Supabase clients, audit logging
-│   ├── store/             # Zustand state management
-│   └── types/             # TypeScript interfaces for all DB tables
+│   ├── 🧩 components/        → Feature-organized React components
+│   ├── 🪝 hooks/             → Custom hooks (auth state)
+│   ├── 📚 lib/               → Utils, email, Supabase clients, audit
+│   ├── 🗂️  store/             → Zustand state management
+│   └── 🏷️  types/             → TypeScript interfaces (DB source of truth)
 │
-└── supabase/              # SQL migrations (schema, RLS, storage policies)
+└── 🗄️  supabase/              → Consolidated schema.sql
 ```
 
 ---
 
-## Setup and Installation
+## ⚙️ Setup & Installation
 
-### Prerequisites
+### 📋 Prerequisites
 
-- **Node.js** 18.17+ (LTS recommended)
-- **npm** (comes with Node.js)
-- A **Supabase** project (free tier works)
-- An **Upstash Redis** database (for rate limiting)
+| Requirement | Notes |
+|:---|:---|
+| 🟢 **Node.js** 18.17+ | LTS recommended |
+| 📦 **npm** | Ships with Node |
+| ⚡ **Supabase project** | Free tier works |
+| 🔴 **Upstash Redis** | Required for rate limiting |
 
-### 1. Clone the Repository
+<br />
+
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone <repository-url>
 cd gyan-2.0
 ```
 
-### 2. Install Dependencies
+### 2️⃣ Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
-
-Copy the example file and fill in your values:
+### 3️⃣ Configure Environment Variables
 
 ```bash
 cp .env.local.example .env.local
 ```
 
-See `.env.local.example` for the full list of required variables with inline documentation.
+> 💡 See `.env.local.example` for the full list of required variables with inline documentation.
 
-### 4. Set Up the Database
+### 4️⃣ Set Up the Database
 
-Run the SQL migration files in order in the **Supabase SQL Editor**:
+> ⚠️ **Before running the schema**, create these five storage buckets in **Supabase Dashboard → Storage**:
 
-1. `supabase/01_schema.sql` — Core tables, indexes, and triggers
-2. `supabase/02_rls_policies.sql` — Row-Level Security policies
-3. `supabase/03_storage_policies.sql` — Storage buckets and access policies
-4. `supabase/04_events_migration.sql` — Extended events columns
-5. `supabase/05_admin_notes_migration.sql` — Admin notes on proposals
-6. `supabase/06_newsletter_migration.sql` — Newsletter subscribers table
-7. `supabase/07_audit_logs_migration.sql` — Audit logs table
-8. `supabase/08_fix_blog_trigger.sql` — Blog trigger fix
+| 🪣 Bucket | 👁️ Visibility |
+|:---|:---:|
+| `profiles` | 🌍 Public |
+| `events` | 🌍 Public |
+| `gallery` | 🌍 Public |
+| `blogs` | 🌍 Public |
+| `vision2035` | 🔒 Private |
 
-### 5. Run the Development Server
+Then run [`supabase/schema.sql`](supabase/schema.sql) in the **Supabase SQL Editor**.
+
+> ✅ It's a single consolidated file containing all tables, indexes, functions, triggers, RLS policies, and storage policies — safe to run on a fresh Supabase project.
+
+### 5️⃣ Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+🔗 Open <http://localhost:3000> to view the application.
 
-### Available Scripts
+<br />
+
+### 🧑‍🔧 Available Scripts
 
 | Command | Description |
-|---|---|
-| `npm run dev` | Start the development server with hot reload |
-| `npm run build` | Create an optimized production build |
-| `npm run start` | Serve the production build locally |
-| `npm run lint` | Run ESLint checks |
-| `npm run test` | Run tests with Vitest |
-| `npm run test:watch` | Run tests in watch mode |
+|:---|:---|
+| 🟢 `npm run dev` | Start dev server with hot reload |
+| 🏗️ `npm run build` | Create optimized production build |
+| 🚀 `npm run start` | Serve production build locally |
+| 🧹 `npm run lint` | Run ESLint checks |
+| 🧪 `npm run test` | Run tests with Vitest |
+| 👀 `npm run test:watch` | Run tests in watch mode |
 
 ---
 
-## Database Setup
+## 🗄️ Database
 
-The database runs on **Supabase PostgreSQL** with the following key tables:
+Powered by **Supabase PostgreSQL** with Row-Level Security on every table.
+
+<details>
+<summary><b>📋 Core Tables</b> — click to expand</summary>
+
+<br />
 
 | Table | Purpose |
-|---|---|
-| `profiles` | User profiles extending Supabase Auth |
-| `events` | Community events with scheduling metadata |
-| `gallery_images` | Photo albums linked to events |
-| `blogs` | User-submitted blog posts with editorial workflow |
-| `news` | Admin-published news articles |
-| `contact_messages` | Contact form submissions |
-| `vision_proposals` | Vision 2035 development proposals |
-| `vision_notifications` | In-app notifications for proposal updates |
-| `newsletter_subscribers` | Newsletter email subscriptions |
-| `audit_logs` | Admin action and auth event audit trail |
+|:---|:---|
+| 👤 `profiles` | User profiles extending Supabase Auth |
+| 📅 `events` | Community events with scheduling metadata |
+| 🖼️ `gallery_images` | Photo albums linked to events |
+| 📝 `blogs` | User-submitted blog posts + editorial workflow |
+| 📰 `news` | Admin-published news articles |
+| 💬 `contact_messages` | Contact form submissions |
+| 🎯 `vision_proposals` | Vision 2035 development proposals |
+| 🔔 `vision_notifications` | In-app notifications for proposal updates |
+| 📬 `newsletter_subscribers` | Newsletter subscriptions |
+| 📝 `audit_logs` | Admin action + auth event audit trail |
 
-### Storage Buckets
+</details>
+
+<details>
+<summary><b>🪣 Storage Buckets</b> — click to expand</summary>
+
+<br />
 
 | Bucket | Visibility | Purpose |
-|---|---|---|
-| `profiles` | Public | User avatar images |
-| `events` | Public | Event cover images |
-| `gallery` | Public | Gallery photos |
-| `blogs` | Public | Blog featured images |
-| `vision2035` | **Private** | Proposal attachments (served via signed URLs) |
+|:---|:---:|:---|
+| `profiles` | 🌍 Public | User avatar images |
+| `events` | 🌍 Public | Event cover images |
+| `gallery` | 🌍 Public | Gallery photos |
+| `blogs` | 🌍 Public | Blog featured images |
+| `vision2035` | 🔒 **Private** | Proposal attachments (signed URLs) |
+
+</details>
 
 ---
 
-## Deployment
+## 🚢 Deployment
 
-The platform is designed for deployment on **Vercel**.
+<div align="center">
+
+🚀 **The platform is designed for deployment on Vercel.**
+
+</div>
 
 ### Vercel Deployment Steps
 
-1. Connect the repository to a Vercel project.
-2. Add all environment variables from `.env.local.example` in the Vercel project settings. Set `NEXT_PUBLIC_APP_URL` to the production domain and `NEXT_PUBLIC_ENVIRONMENT` to `production`.
-3. Deploy. Vercel automatically detects Next.js and handles builds.
+1. 🔗 Connect the repository to a Vercel project.
+2. 🔑 Add all environment variables from `.env.local.example` in Vercel project settings.
+   - Set `NEXT_PUBLIC_APP_URL` to the production domain.
+   - Set `NEXT_PUBLIC_ENVIRONMENT` to `production`.
+3. 🚀 Deploy — Vercel auto-detects Next.js.
 
-### Cron Job
+### ⏰ Cron Job
 
-The `vercel.json` file configures a daily cron job that transitions `upcoming` events past their date to `past` status. This endpoint is protected by a secret Bearer token.
-
----
-
-## Development Workflow
-
-### Branching
-
-- Work on feature branches and submit pull requests for review.
-- Run `npm run build` locally before pushing to catch type errors and build issues.
-
-### Code Conventions
-
-- **TypeScript strict mode** is enforced.
-- **ESLint** with Core Web Vitals and TypeScript rules via `eslint-config-next`.
-- Server Components are the default; add `'use client'` only when interactivity is needed.
-- All database types are defined in `src/types/index.ts` as the single source of truth.
-- Path alias `@/*` maps to `./src/*` for clean imports.
-
-### Adding a New Feature
-
-1. **Database**: If a new table is needed, create a migration file in `supabase/` and add RLS policies.
-2. **Types**: Add the TypeScript interface to `src/types/index.ts`.
-3. **API**: Create route handlers in `src/app/api/` with proper auth checks.
-4. **UI**: Build page in `src/app/` and extract reusable components to `src/components/`.
-5. **Validation**: Use Zod schemas for server-side input validation.
+[`vercel.json`](vercel.json) configures a daily cron that transitions `upcoming` events past their date to `past` status. The endpoint is protected by a Bearer token secret.
 
 ---
 
-## Future Improvements
+## 🧑‍💻 Development Workflow
 
-- **Internationalization**: Support for Nepali language content.
-- **Real-time Notifications**: Push notifications via Supabase Realtime.
-- **Dynamic About Page**: Move team/partner data from static code to a database-driven admin interface.
+### 🌿 Branching
+
+- Work on feature branches and submit PRs for review.
+- Run `npm run build` locally before pushing to catch type errors.
+
+### 📐 Code Conventions
+
+| Convention | Rule |
+|:---|:---|
+| 🔒 **TypeScript** | Strict mode enforced |
+| 🧹 **Linting** | ESLint with Core Web Vitals + TS rules |
+| 🖥️ **Components** | Server by default; `'use client'` only when needed |
+| 🏷️ **Types** | Single source of truth — `src/types/index.ts` |
+| 📦 **Imports** | Path alias `@/*` → `./src/*` |
+
+### ➕ Adding a New Feature
+
+```
+1. 🗄️  Database  →  Add table/migration in supabase/ + RLS policies
+2. 🏷️  Types     →  Add TypeScript interface to src/types/index.ts
+3. 🔌 API       →  Create route handler in src/app/api/ with auth checks
+4. 🎨 UI        →  Build page in src/app/, extract to src/components/
+5. ✅ Validate  →  Zod schemas for server-side input validation
+```
 
 ---
 
-**© 2026 GYAN — Global Youth Alliance for Nepal. Built for National Impact.**
+## 🔭 Future Improvements
+
+- 🌐 **Internationalization** — Nepali language content support
+- 🔔 **Real-time Notifications** — Supabase Realtime push notifications
+- 🛠️ **Dynamic About Page** — Move team/partner data to a DB-driven admin interface
+
+---
+
+<div align="center">
+
+<br />
+
+**🏔️ © 2026 GYAN — Global Youth Alliance for Nepal**
+
+_Built for National Impact._
+
+<br />
+
+⭐ **If this project inspires you, star the repo!** ⭐
+
+</div>

@@ -12,7 +12,8 @@ export interface Profile {
   bio: string | null
   profession: string | null
   country: string | null
-  skills: string | null    // Comma-separated
+  skills: string[] | null
+  skills_text: string | null  // Trigger-maintained, used for search
   photo_url: string | null
   social_links: SocialLinks | null  // JSONB
   email: string
@@ -48,6 +49,7 @@ export interface Event {
   event_status: 'upcoming' | 'past'
   posted_date: string | null
   created_at: string
+  updated_at: string
 }
 
 // ─── Gallery ───────────────────────────────────────────────────────────────
@@ -58,6 +60,7 @@ export interface GalleryImage {
   title: string | null
   image_url: string
   uploaded_at: string
+  updated_at: string
 }
 
 // ─── Blogs ─────────────────────────────────────────────────────────────────
@@ -82,6 +85,7 @@ export interface Blog {
 
 export interface News {
   id: number
+  user_id: string | null
   title: string
   slug: string
   excerpt: string | null
@@ -103,6 +107,7 @@ export interface ContactMessage {
   message: string
   status: 'new' | 'read' | 'replied'
   created_at: string
+  updated_at: string
   user_id: string | null  // UUID — references auth.users.id, null for anonymous visitors
 }
 
@@ -126,7 +131,7 @@ export type ProposalStatus =
   | 'Submitted'
   | 'Under review'
   | 'Rejected'
-  | 'Check Your Mail'
+  | 'responded'
 
 export interface ProposalAttachment {
   name: string        // Original filename

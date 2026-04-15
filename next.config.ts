@@ -15,25 +15,41 @@ const nextConfig: NextConfig = {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
           },
-          // CSP is set dynamically in middleware.ts with a per-request nonce
-          // (replaces the static 'unsafe-inline' policy that was here before)
+        ],
+      },
+      {
+        // Static assets — cache at edge for 1 year (immutable, fingerprinted by Next.js)
+        source: '/_next/static/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        // Public images — cache at edge for 30 days, revalidate in background
+        source: '/img/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        // Optimized images from Next.js Image component
+        source: '/_next/image',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
         ],
       },
     ]
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 768, 1024, 1280, 1536],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
+    minimumCacheTTL: 2592000, // 30 days — Vercel edge caches optimized images
     remotePatterns: [
       {
-        // Supabase Storage — profile photos, event images, gallery, blogs
         protocol: 'https',
         hostname: '*.supabase.co',
         pathname: '/storage/v1/object/**',
-      },
-      {
-        // Supabase Storage (public bucket shorthand)
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
       },
     ],
   },

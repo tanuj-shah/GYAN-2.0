@@ -131,7 +131,7 @@ export function calculateProfileStrength(profile: {
   bio?: string | null
   profession?: string | null
   country?: string | null
-  skills?: string | null
+  skills?: string[] | null
   social_links?: Record<string, string | undefined> | null
 }): number {
   let score = 0
@@ -139,7 +139,7 @@ export function calculateProfileStrength(profile: {
   if (profile.bio)         score += 20
   if (profile.profession)  score += 20
   if (profile.country)     score += 20
-  if (profile.skills)      score += 10
+  if (profile.skills?.length) score += 10
   if (profile.social_links && Object.values(profile.social_links).some(v => v)) score += 10
   return Math.min(100, score)
 }
@@ -266,7 +266,7 @@ export function getStatusBadgeClass(status: string): string {
     Submitted: 'badge-submitted',
     'Under review': 'badge-review',
     Rejected: 'badge-rejected',
-    'Check Your Mail': 'badge-approved',
+    'responded': 'badge-approved',
   }
   return map[status] ?? 'badge-pending'
 }

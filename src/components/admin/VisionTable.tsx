@@ -17,13 +17,13 @@ interface VisionTableProps {
   proposals: ProposalWithAuthor[]
 }
 
-const ALL_STATUSES: ProposalStatus[] = ['Submitted', 'Under review', 'Rejected', 'Check Your Mail']
+const ALL_STATUSES: ProposalStatus[] = ['Submitted', 'Under review', 'Rejected', 'responded']
 
 const statusColors: Record<string, string> = {
   'Submitted': 'bg-blue-100 text-blue-700',
   'Under review': 'bg-amber-100 text-amber-700',
   'Rejected': 'bg-red-100 text-red-600',
-  'Check Your Mail': 'bg-green-100 text-green-700',
+  'responded': 'bg-green-100 text-green-700',
 }
 
 const priorityColors: Record<string, string> = {

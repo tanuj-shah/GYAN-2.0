@@ -30,20 +30,50 @@ function formatDate(dateStr: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://gyan.org.np'
   const supabase = await createClient()
   const { data: blog } = await supabase
     .from('blogs')
-    .select('title, excerpt, featured_image')
+    .select('title, excerpt, featured_image, created_at, updated_at, user_id')
     .eq('slug', slug)
     .eq('status', 'approved')
     .single()
 
   if (!blog) return { title: 'Article Not Found — GYAN' }
 
+  const { data: author } = await supabase
+    .from('profiles')
+    .select('full_name')
+    .eq('user_id', blog.user_id)
+    .single()
+
+  const pageUrl = `${siteUrl}/blog/${slug}`
+  const authorName = author?.full_name ?? 'GYAN Member'
+
   return {
     title: `${blog.title} — GYAN Blog`,
     description: blog.excerpt ?? undefined,
-    openGraph: blog.featured_image ? { images: [blog.featured_image] } : undefined,
+    authors: [{ name: authorName }],
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      title: blog.title,
+      description: blog.excerpt ?? undefined,
+      type: 'article',
+      url: pageUrl,
+      siteName: 'GYAN',
+      publishedTime: blog.created_at,
+      modifiedTime: blog.updated_at,
+      authors: [authorName],
+      images: blog.featured_image
+        ? [{ url: blog.featured_image, width: 1200, height: 630, alt: blog.title }]
+        : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: blog.title,
+      description: blog.excerpt ?? undefined,
+      images: blog.featured_image ? [blog.featured_image] : undefined,
+    },
   }
 }
 
@@ -76,8 +106,49 @@ export default async function BlogViewPage({ params }: Props) {
   const authorBio = authorProfile?.bio ?? null
   const authorPhoto = authorProfile?.photo_url ?? null
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://gyan.org.np'
+  const pageUrl = `${siteUrl}/blog/${blog.slug}`
+
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: blog.title,
+    description: blog.excerpt ?? undefined,
+    image: blog.featured_image ?? undefined,
+    datePublished: blog.created_at,
+    dateModified: blog.updated_at,
+    author: {
+      '@type': 'Person',
+      name: authorName,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'GYAN — Global Youth Alliance for Nepal',
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/img/GYAN_Logo.png` },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  }
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+      { '@type': 'ListItem', position: 3, name: blog.title, item: pageUrl },
+    ],
+  }
+
   return (
       <article className="min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
 
         {/* ── Breadcrumb ─────────────────────────────────────── */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">

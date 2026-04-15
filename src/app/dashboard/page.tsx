@@ -38,7 +38,7 @@ function getStatusBadge(status: string) {
     Submitted: 'bg-blue-100 text-blue-700',
     'Under review': 'bg-purple-100 text-purple-700',
     Rejected: 'bg-red-100 text-red-700',
-    'Check Your Mail': 'bg-green-100 text-green-700',
+    'responded': 'bg-green-100 text-green-700',
     pending: 'bg-amber-100 text-amber-700',
     approved: 'bg-green-100 text-green-700',
     rejected: 'bg-red-100 text-red-700',

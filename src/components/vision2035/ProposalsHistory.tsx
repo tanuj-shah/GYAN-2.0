@@ -18,7 +18,7 @@ const STATUS_STYLES: Record<string, string> = {
   'Submitted':       'bg-blue-50 text-blue-700 border border-blue-200',
   'Under review':    'bg-purple-50 text-purple-700 border border-purple-200',
   'Rejected':        'bg-red-50 text-red-700 border border-red-200',
-  'Check Your Mail': 'bg-green-50 text-green-700 border border-green-200',
+  'responded': 'bg-green-50 text-green-700 border border-green-200',
 }
 
 const PRIORITY_STYLES: Record<string, string> = {

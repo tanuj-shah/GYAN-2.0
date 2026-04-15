@@ -19,18 +19,39 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://gyan.org.np'
   const supabase = await createClient()
   const { data: event } = await supabase
     .from('events')
-    .select('title, description')
+    .select('title, description, image_url, event_date, location')
     .eq('slug', slug)
     .single()
 
   if (!event) return { title: 'Event Not Found — GYAN' }
 
+  const pageUrl = `${siteUrl}/events/${slug}`
+  const description = event.description?.slice(0, 160)
+
   return {
     title: `${event.title} — GYAN Events`,
-    description: event.description?.slice(0, 160),
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      title: event.title,
+      description,
+      type: 'website',
+      url: pageUrl,
+      siteName: 'GYAN',
+      images: event.image_url
+        ? [{ url: event.image_url, width: 1200, height: 630, alt: event.title }]
+        : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: event.title,
+      description,
+      images: event.image_url ? [event.image_url] : undefined,
+    },
   }
 }
 
@@ -70,8 +91,39 @@ export default async function EventPage({ params }: Props) {
 
   const isPast = new Date(event.event_date) < new Date()
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://gyan.org.np'
+
+  const eventJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.title,
+    description: event.description,
+    startDate: event.event_date,
+    ...(event.location && {
+      location: {
+        '@type': 'Place',
+        name: event.location,
+      },
+    }),
+    image: event.image_url ?? undefined,
+    url: `${siteUrl}/events/${event.slug}`,
+    organizer: {
+      '@type': 'Organization',
+      name: 'GYAN — Global Youth Alliance for Nepal',
+      url: siteUrl,
+    },
+    eventStatus: isPast
+      ? 'https://schema.org/EventScheduled'
+      : 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  }
+
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+      />
 
       {/* ── Hero Header ──────────────────────────────────────── */}
       <div className="relative h-[50vh] md:h-[60vh] overflow-hidden">
