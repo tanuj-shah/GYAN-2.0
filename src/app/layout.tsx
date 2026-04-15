@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import AuthProvider from '@/components/providers/AuthProvider'
 import FlashMessage from '@/components/ui/FlashMessage'
+import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const inter = Inter({
@@ -124,6 +125,7 @@ export default function RootLayout({
           {/* Global flash toast — replaces PHP getFlashMessage() in header.php */}
           <FlashMessage />
         </AuthProvider>
+        <Analytics />
         <SpeedInsights />
       </body>
     </html>
