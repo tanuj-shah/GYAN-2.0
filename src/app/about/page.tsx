@@ -62,27 +62,6 @@ const PRINCIPLES = [
   },
 ]
 
-const TEAM = [
-  {
-    name: 'Aarav Sharma',
-    role: 'Chairman',
-    bio: 'A visionary leader with 15 years of international development experience, driving GYAN\'s global strategy.',
-    image: '/img/aarav.PNG',
-  },
-  {
-    name: 'Priya Karki',
-    role: 'Director',
-    bio: 'Award-winning social entrepreneur and advocate for Nepali youth empowerment across three continents.',
-    image: '/img/priya.PNG',
-  },
-  {
-    name: 'Bibek Thapa',
-    role: 'Coordinator',
-    bio: 'Community builder and tech innovator, connecting thousands of Nepali professionals worldwide.',
-    image: '/img/bibek.PNG',
-  },
-]
-
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
@@ -175,33 +154,6 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-2xl font-black text-gray-900 mb-4 uppercase tracking-tight">{title}</h3>
                 <p className="text-gray-500 leading-relaxed">{description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Leadership Team ──────────────────────────────────── */}
-      <section className="py-16 md:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">The People Behind GYAN</span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Leadership Team</h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-10">
-            {TEAM.map(({ name, role, bio, image }) => (
-              <div key={name} className="group text-center">
-                <div className="relative w-48 h-48 mx-auto mb-6 rounded-[2rem] overflow-hidden shadow-lg border-4 border-white ring-2 ring-maroon">
-                  <Image
-                    src={image}
-                    alt={name}
-                    fill
-                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight">{name}</h3>
-                <span className="text-xs font-black text-primary uppercase tracking-widest block mt-1 mb-3">{role}</span>
-                <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">{bio}</p>
               </div>
             ))}
           </div>
