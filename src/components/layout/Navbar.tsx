@@ -107,7 +107,7 @@ export default function Navbar() {
 
               {/* Logo */}
               <Link href="/" className="flex items-center group flex-shrink-0">
-                <Image src="/img/GYAN_Logo.png" alt="GYAN Logo" width={70} height={70}
+                <Image src="/img/GYAN_Logo.png" alt="GYAN — Global Youth Alliance for Nepal" width={70} height={70}
                   className="h-[40px] lg:h-[70px] w-auto object-contain" />
                 <div className="ml-[15px] flex flex-col justify-center pointer-events-none">
                   <span className="font-heading font-bold text-[18px] lg:text-[24px] text-primary leading-none tracking-tight group-hover:opacity-90 transition-opacity">

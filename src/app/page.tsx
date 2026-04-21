@@ -16,9 +16,10 @@ import type { Metadata } from 'next'
 import type { Event, Blog } from '@/types'
 
 export const metadata: Metadata = {
-  title: 'GYAN — Global Youth Alliance for Nepal',
+  title: 'GYAN | Global Youth Alliance for Nepal — Official Website',
   description:
-    'Connecting, Inspiring, & Channeling the global community of Nepali youth directly into the mainstream development of Nepal.',
+    'GYAN (Global Youth Alliance for Nepal) is the official global platform uniting Nepali youth worldwide. Connecting, inspiring, and channeling global Nepali youth into Nepal\'s national development. Join GYAN today.',
+  alternates: { canonical: '/' },
 }
 
 type AuthorProfile = { full_name: string | null; photo_url: string | null }

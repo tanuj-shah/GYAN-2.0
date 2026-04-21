@@ -77,13 +77,16 @@ export default function Footer() {
 
           {/* ── Brand Column ────────────────────────────────────────── */}
           <div className="space-y-8 xl:col-span-1">
-            <Link href="/" className="flex items-center gap-2 group">
-              <Image src="/img/GYAN_Logo.png" alt="GYAN Logo" width={40} height={40}
+            <Link href="/" className="flex items-center gap-2 group" aria-label="GYAN — Global Youth Alliance for Nepal Homepage">
+              <Image src="/img/GYAN_Logo.png" alt="GYAN — Global Youth Alliance for Nepal Logo" width={40} height={40}
                 className="h-10 w-auto object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity" />
               <span className="font-heading font-bold text-2xl tracking-tight text-white transition-colors group-hover:text-primary-light">
                 GYAN
               </span>
             </Link>
+            <p className="text-sm text-gray-500 font-medium">
+              <abbr title="Global Youth Alliance for Nepal" className="no-underline">GYAN</abbr> stands for <strong className="text-gray-300">Global Youth Alliance for Nepal</strong>.
+            </p>
             <p className="text-base text-gray-400 max-w-sm">
               Connecting the brightest Nepali minds globally. Empowering youth, fostering innovation,
               and building a stronger future for Nepal.
@@ -204,7 +207,7 @@ export default function Footer() {
         <div className="mt-12 border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-base text-gray-500">
-              &copy; {year} Global Youth Alliance for Nepal. All rights reserved.
+              &copy; {year} <strong className="font-semibold text-gray-400">GYAN</strong> — Global Youth Alliance for Nepal. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm text-gray-500">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
