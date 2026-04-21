@@ -140,7 +140,7 @@ export default function EventCreateForm() {
         <div>
           <label className={labelCls}>Location</label>
           <input type="text" value={location} onChange={e => setLocation(e.target.value)}
-            className={inputCls} placeholder="Kathmandu, Nepal or Online" />
+            className={inputCls} placeholder="City, Country or Online" />
         </div>
 
         {/* Registration Toggle */}

@@ -65,39 +65,6 @@ const PILLARS = [
   },
 ]
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Joining GYAN opened doors I didn't know existed. The mentorship program connected me with industry leaders who helped shape my career.",
-    name: 'Priya Adhikari',
-    title: 'Entrepreneur',
-    image: '/img/person_1.png',
-    bubbleBg: 'bg-primary',
-  },
-  {
-    quote: 'The network here is unparalleled. I found my co-founder through a GYAN community event in Kathmandu.',
-    name: 'Aarav Sharma',
-    title: 'Tech Lead',
-    image: '/img/person_2.png',
-    bubbleBg: 'bg-secondary',
-  },
-  {
-    quote:
-      "GYAN allows us to give back to our homeland in a structured, impactful way. It's more than just a community; it's a movement.",
-    name: 'Bibek Thapa',
-    title: 'Social Worker',
-    image: '/img/person_3.png',
-    bubbleBg: 'bg-gold',
-  },
-  {
-    quote: 'As a student abroad, GYAN gave me a sense of belonging and purpose. The educational resources are top-notch.',
-    name: 'Aman Karki',
-    title: 'Researcher',
-    image: '/img/person_4.png',
-    bubbleBg: 'bg-gray-900',
-  },
-]
-
 export default async function HomePage() {
   const supabase = await createClient()
 
@@ -275,33 +242,6 @@ export default async function HomePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Testimonials ───────────────────────────────────── */}
-      <section className="py-12 md:py-24 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-10 md:mb-20">
-            <span className="text-gold font-black uppercase tracking-widest text-xs mb-4 block">Community Voices</span>
-            <h2 className="text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter">Impact Stories</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {TESTIMONIALS.map(({ quote, name, title, image, bubbleBg }) => (
-              <div key={name} className="bg-white rounded-2xl p-6 md:p-8 border-[3px] border-maroon relative group hover:shadow-xl transition-all">
-                <div className={`absolute -top-6 left-8 w-12 h-12 ${bubbleBg} text-white rounded-full flex items-center justify-center text-3xl shadow-lg leading-none font-serif`}>
-                  &ldquo;
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed mb-6 mt-4 italic">{quote}</p>
-                <div className="flex items-center gap-4 border-t border-gray-200 pt-6">
-                  <Image src={image} alt={name} width={40} height={40} className="w-10 h-10 rounded-full object-cover ring-2 ring-white shadow-md" />
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-sm leading-none">{name}</h4>
-                    <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider">{title}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

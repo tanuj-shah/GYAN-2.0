@@ -83,10 +83,6 @@ const TEAM = [
   },
 ]
 
-const PARTNERS = [
-  'Nepal Rastra Bank', 'Ministry of Youth & Sports', 'UN Nepal', 'World Bank Nepal', 'NRN Association',
-]
-
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
@@ -208,24 +204,6 @@ export default function AboutPage() {
                 <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">{bio}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Partners ─────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gray-100/50 backdrop-blur-md rounded-2xl md:rounded-[3rem] p-6 md:p-24 border border-gray-100 text-center">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 uppercase tracking-widest mb-8 md:mb-12">
-              Our Partners
-            </h2>
-            <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-12 md:gap-20">
-              {PARTNERS.map(partner => (
-                <span key={partner} className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tighter uppercase whitespace-nowrap grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
-                  {partner}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </section>

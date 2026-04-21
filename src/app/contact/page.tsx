@@ -32,32 +32,9 @@ const INFO_CARDS = [
     bg: 'bg-red-50',
   },
   {
-    title: 'Our Office',
-    value: '123 Innovation Drive',
-    sub: 'Kathmandu, Nepal',
-    icon: (
-      <>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-        />
-      </>
-    ),
-    color: 'text-secondary',
-    bg: 'bg-blue-50',
-  },
-  {
-    title: 'Working Hours',
-    value: 'Mon – Fri',
-    sub: '9:00 AM – 6:00 PM NPT',
+    title: 'Support',
+    value: '24/7 Available',
+    sub: 'Always here to help',
     icon: (
       <path
         strokeLinecap="round"
